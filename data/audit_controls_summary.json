@@ -1,0 +1,1547 @@
+{
+  "meta": {
+    "indus_seals": 951,
+    "seal_dirs_unconditionally_reversed": {
+      "R/L": 1306,
+      "L/R": 35
+    },
+    "tamil_names": 1125,
+    "tamil_celems": 350,
+    "tamil_pic_mean_opts": 2.52,
+    "sanskrit_names": 1367,
+    "sanskrit_celems": 269,
+    "sanskrit_pic_mean_opts": 1.06
+  },
+  "suite1_ablations": {
+    "headline_tamil": {
+      "mean": 223.0,
+      "sd": 103.0,
+      "above_control": 10,
+      "real_mean": 214.1,
+      "null_mean": -9.0,
+      "per_seed": [
+        103.8,
+        237.5,
+        158.2,
+        255.0,
+        192.4,
+        244.4,
+        185.3,
+        175.9,
+        487.0,
+        190.6
+      ],
+      "per_seed_real": [
+        217.05,
+        210.52,
+        192.07,
+        222.71,
+        243.05,
+        120.85,
+        258.76,
+        308.94,
+        221.26,
+        145.41
+      ],
+      "per_seed_null": [
+        113.22,
+        -27.0,
+        33.88,
+        -32.31,
+        50.66,
+        -123.59,
+        73.43,
+        133.05,
+        -265.69,
+        -45.18
+      ],
+      "boundary_mean": 162.6,
+      "internal_mean": 60.4
+    },
+    "headline_sanskrit": {
+      "mean": -13.3,
+      "sd": 44.7,
+      "above_control": 4,
+      "real_mean": -16.5,
+      "null_mean": -3.2,
+      "per_seed": [
+        -6.4,
+        -45.6,
+        26.6,
+        -66.1,
+        -13.0,
+        44.5,
+        45.8,
+        -59.8,
+        -68.3,
+        9.1
+      ],
+      "per_seed_real": [
+        -27.96,
+        -79.46,
+        13.17,
+        -44.79,
+        21.15,
+        19.68,
+        14.61,
+        -35.45,
+        -8.07,
+        -37.95
+      ],
+      "per_seed_null": [
+        -21.55,
+        -33.9,
+        -13.39,
+        21.29,
+        34.12,
+        -24.79,
+        -31.18,
+        24.39,
+        60.2,
+        -47.07
+      ],
+      "boundary_mean": -16.4,
+      "internal_mean": 3.1
+    },
+    "numsign_only_tamil": {
+      "mean": 61.8,
+      "sd": 32.3,
+      "above_control": 10,
+      "real_mean": 53.7,
+      "null_mean": -8.1,
+      "per_seed": [
+        45.2,
+        27.7,
+        100.2,
+        67.9,
+        109.1,
+        84.4,
+        6.0,
+        67.5,
+        69.5,
+        40.1
+      ],
+      "per_seed_real": [
+        63.75,
+        37.8,
+        59.82,
+        51.92,
+        64.01,
+        65.47,
+        28.2,
+        67.86,
+        43.73,
+        54.13
+      ],
+      "per_seed_null": [
+        18.56,
+        10.05,
+        -40.36,
+        -15.97,
+        -45.06,
+        -18.94,
+        22.21,
+        0.36,
+        -25.81,
+        14.07
+      ]
+    },
+    "numsign_only_sanskrit": {
+      "mean": -18.1,
+      "sd": 13.8,
+      "above_control": 1,
+      "real_mean": -20.0,
+      "null_mean": -1.9,
+      "per_seed": [
+        3.3,
+        -21.8,
+        -17.9,
+        -11.7,
+        -5.5,
+        -3.0,
+        -38.1,
+        -24.2,
+        -27.2,
+        -35.4
+      ],
+      "per_seed_real": [
+        -7.86,
+        -42.87,
+        -25.08,
+        -12.25,
+        -4.98,
+        -10.03,
+        -18.71,
+        -23.17,
+        -17.42,
+        -38.07
+      ],
+      "per_seed_null": [
+        -11.16,
+        -21.1,
+        -7.14,
+        -0.51,
+        0.47,
+        -7.04,
+        19.36,
+        1.03,
+        9.82,
+        -2.7
+      ]
+    },
+    "no_numsign_tamil": {
+      "mean": 144.4,
+      "sd": 127.9,
+      "above_control": 9,
+      "real_mean": 134.0,
+      "null_mean": -10.4,
+      "per_seed": [
+        59.6,
+        151.3,
+        88.9,
+        121.0,
+        119.1,
+        278.9,
+        -71.0,
+        66.6,
+        374.3,
+        255.3
+      ],
+      "per_seed_real": [
+        154.2,
+        107.2,
+        164.71,
+        126.39,
+        214.39,
+        76.36,
+        -14.74,
+        196.67,
+        169.43,
+        145.49
+      ],
+      "per_seed_null": [
+        94.58,
+        -44.08,
+        75.82,
+        5.39,
+        95.24,
+        -202.58,
+        56.26,
+        130.11,
+        -204.83,
+        -109.85
+      ],
+      "boundary_mean": 138.3,
+      "internal_mean": 6.1
+    },
+    "no_numsign_sanskrit": {
+      "mean": 6.0,
+      "sd": 47.7,
+      "above_control": 5,
+      "real_mean": -2.1,
+      "null_mean": -8.1,
+      "per_seed": [
+        -50.9,
+        -62.8,
+        -24.3,
+        -1.2,
+        32.3,
+        41.4,
+        91.9,
+        -26.2,
+        28.2,
+        31.7
+      ],
+      "per_seed_real": [
+        -41.0,
+        -52.01,
+        -22.49,
+        6.29,
+        10.19,
+        21.61,
+        43.94,
+        -18.22,
+        25.53,
+        5.38
+      ],
+      "per_seed_null": [
+        9.88,
+        10.84,
+        1.79,
+        7.51,
+        -22.11,
+        -19.81,
+        -47.97,
+        7.99,
+        -2.72,
+        -26.36
+      ],
+      "boundary_mean": 5.3,
+      "internal_mean": 0.7
+    },
+    "backwards_seals_tamil": {
+      "mean": 307.2,
+      "sd": 92.8,
+      "above_control": 10,
+      "real_mean": 272.9,
+      "null_mean": -34.3,
+      "per_seed": [
+        339.9,
+        131.9,
+        239.6,
+        209.4,
+        275.7,
+        430.4,
+        335.0,
+        327.8,
+        387.3,
+        395.3
+      ],
+      "per_seed_real": [
+        344.79,
+        292.34,
+        173.38,
+        298.61,
+        194.57,
+        235.24,
+        339.54,
+        267.75,
+        289.55,
+        293.0
+      ],
+      "per_seed_null": [
+        4.92,
+        160.43,
+        -66.22,
+        89.2,
+        -81.09,
+        -195.13,
+        4.56,
+        -60.08,
+        -97.71,
+        -102.25
+      ]
+    },
+    "backwards_seals_sanskrit": {
+      "mean": -97.4,
+      "sd": 36.5,
+      "above_control": 0,
+      "real_mean": -125.2,
+      "null_mean": -27.9,
+      "per_seed": [
+        -127.8,
+        -145.0,
+        -96.6,
+        -31.9,
+        -136.4,
+        -50.7,
+        -106.7,
+        -76.7,
+        -89.3,
+        -112.5
+      ],
+      "per_seed_real": [
+        -167.45,
+        -220.95,
+        -104.29,
+        -69.1,
+        -78.12,
+        -89.09,
+        -100.65,
+        -152.39,
+        -77.19,
+        -192.94
+      ],
+      "per_seed_null": [
+        -39.62,
+        -75.93,
+        -7.73,
+        -37.22,
+        58.24,
+        -38.4,
+        6.02,
+        -75.65,
+        12.14,
+        -80.46
+      ]
+    },
+    "backwards_seals_no_numsign_tamil": {
+      "mean": 304.5,
+      "sd": 92.3,
+      "above_control": 10,
+      "real_mean": 265.4,
+      "null_mean": -39.1,
+      "per_seed": [
+        317.2,
+        163.2,
+        277.9,
+        158.8,
+        336.8,
+        378.3,
+        443.4,
+        252.1,
+        367.8,
+        349.5
+      ],
+      "per_seed_real": [
+        313.17,
+        285.67,
+        197.22,
+        279.86,
+        239.14,
+        227.11,
+        343.12,
+        210.87,
+        269.22,
+        288.95
+      ],
+      "per_seed_null": [
+        -4.05,
+        122.45,
+        -80.68,
+        121.09,
+        -97.65,
+        -151.14,
+        -100.29,
+        -41.2,
+        -98.63,
+        -60.54
+      ]
+    },
+    "backwards_seals_no_numsign_sanskrit": {
+      "mean": 37.1,
+      "sd": 29.2,
+      "above_control": 9,
+      "real_mean": 20.5,
+      "null_mean": -16.6,
+      "per_seed": [
+        23.0,
+        49.3,
+        60.5,
+        78.4,
+        -16.2,
+        4.0,
+        18.3,
+        59.0,
+        41.7,
+        53.5
+      ],
+      "per_seed_real": [
+        -4.75,
+        5.69,
+        48.88,
+        39.98,
+        27.37,
+        16.19,
+        42.29,
+        37.26,
+        18.78,
+        -26.42
+      ],
+      "per_seed_null": [
+        -27.76,
+        -43.64,
+        -11.59,
+        -38.43,
+        43.59,
+        12.23,
+        24.0,
+        -21.76,
+        -22.91,
+        -79.96
+      ]
+    },
+    "no_categories_tamil": {
+      "mean": 62.4,
+      "sd": 96.1,
+      "above_control": 8,
+      "real_mean": 80.1,
+      "null_mean": 17.7,
+      "per_seed": [
+        60.4,
+        128.4,
+        -29.2,
+        66.2,
+        53.4,
+        27.9,
+        -100.8,
+        12.9,
+        222.0,
+        182.8
+      ],
+      "per_seed_real": [
+        120.92,
+        87.55,
+        64.49,
+        79.9,
+        121.89,
+        79.55,
+        -34.5,
+        119.06,
+        67.45,
+        94.76
+      ],
+      "per_seed_null": [
+        60.52,
+        -40.84,
+        93.73,
+        13.7,
+        68.44,
+        51.61,
+        66.34,
+        106.12,
+        -154.51,
+        -88.02
+      ]
+    },
+    "no_categories_no_numsign_tamil": {
+      "mean": 46.2,
+      "sd": 105.1,
+      "above_control": 6,
+      "real_mean": 66.7,
+      "null_mean": 20.5,
+      "per_seed": [
+        47.4,
+        102.0,
+        -60.3,
+        44.1,
+        38.5,
+        -10.2,
+        -102.5,
+        -21.0,
+        218.9,
+        205.1
+      ],
+      "per_seed_real": [
+        94.88,
+        64.3,
+        65.69,
+        67.2,
+        129.35,
+        35.96,
+        -60.52,
+        99.63,
+        72.12,
+        98.83
+      ],
+      "per_seed_null": [
+        47.52,
+        -37.74,
+        126.03,
+        23.06,
+        90.87,
+        46.11,
+        41.95,
+        120.67,
+        -146.83,
+        -106.24
+      ]
+    },
+    "no_categories_no_numsign_sanskrit": {
+      "mean": 8.4,
+      "sd": 46.1,
+      "above_control": 6,
+      "real_mean": -7.2,
+      "null_mean": -15.6,
+      "per_seed": [
+        -36.9,
+        -62.0,
+        -41.7,
+        -9.2,
+        34.7,
+        72.9,
+        73.2,
+        18.1,
+        20.6,
+        14.4
+      ],
+      "per_seed_real": [
+        -40.63,
+        -47.49,
+        -39.9,
+        -5.34,
+        14.81,
+        21.61,
+        17.09,
+        12.34,
+        7.88,
+        -12.13
+      ],
+      "per_seed_null": [
+        -3.73,
+        14.52,
+        1.8,
+        3.89,
+        -19.92,
+        -51.28,
+        -56.08,
+        -5.78,
+        -12.71,
+        -26.51
+      ]
+    }
+  },
+  "suite2_picture_and_options": {
+    "derangements_N30_with_numsign": {
+      "n_draws": 30,
+      "mean": 237.9,
+      "sd": 92.8,
+      "median": 225.6,
+      "min": 82.4,
+      "max": 417.3,
+      "ge_headline": 15
+    },
+    "derangements_N30_no_numsign": {
+      "n_draws": 30,
+      "mean": 153.6,
+      "sd": 82.9,
+      "median": 165.5,
+      "min": 18.6,
+      "max": 358.2,
+      "ge_nonum_headline": 18
+    },
+    "tamil_random_celems_2p5_with_numsign": {
+      "n_draws": 20,
+      "mean": 253.7,
+      "sd": 116.8,
+      "median": 254.5,
+      "min": 51.1,
+      "max": 480.4
+    },
+    "tamil_random_celems_2p5_no_numsign": {
+      "n_draws": 20,
+      "mean": 188.9,
+      "sd": 104.4,
+      "median": 195.2,
+      "min": -16.1,
+      "max": 381.8
+    },
+    "tamil_random_celems_2p5_nocat_no_numsign": {
+      "n_draws": 20,
+      "mean": 80.9,
+      "sd": 71.5,
+      "median": 95.2,
+      "min": -45.8,
+      "max": 204.5
+    },
+    "tamil_pic_downsampled_1p1_with_numsign": {
+      "n_draws": 20,
+      "mean": 88.2,
+      "sd": 10.7,
+      "median": 88.8,
+      "min": 66.0,
+      "max": 106.5
+    },
+    "tamil_pic_downsampled_1p1_no_numsign": {
+      "n_draws": 20,
+      "mean": 29.6,
+      "sd": 9.6,
+      "median": 31.4,
+      "min": 11.1,
+      "max": 42.5
+    },
+    "sanskrit_random_celems_2p5_with_numsign": {
+      "n_draws": 20,
+      "mean": 30.3,
+      "sd": 75.0,
+      "median": 28.2,
+      "min": -103.2,
+      "max": 207.4
+    },
+    "sanskrit_random_celems_2p5_no_numsign": {
+      "n_draws": 20,
+      "mean": 55.8,
+      "sd": 62.2,
+      "median": 55.1,
+      "min": -84.8,
+      "max": 193.4
+    },
+    "sanskrit_random_celems_2p5_nocat_no_numsign": {
+      "n_draws": 20,
+      "mean": -8.5,
+      "sd": 61.3,
+      "median": 14.9,
+      "min": -161.3,
+      "max": 114.6
+    }
+  },
+  "suite3_symmetrization": {
+    "sanskrit_retagged_prefixes_count": 31,
+    "sanskrit_fixed_cats_and_nums_real_pic": {
+      "mean": 16.2,
+      "sd": 41.5,
+      "above_control": 6,
+      "real_mean": 10.7,
+      "null_mean": -5.4,
+      "per_seed": [
+        21.9,
+        -19.3,
+        58.0,
+        -23.3,
+        0.8,
+        59.4,
+        82.9,
+        -11.7,
+        -40.7,
+        33.6
+      ],
+      "per_seed_real": [
+        0.93,
+        -53.9,
+        44.5,
+        -5.4,
+        59.26,
+        29.02,
+        49.88,
+        -4.76,
+        8.38,
+        -20.69
+      ],
+      "per_seed_null": [
+        -20.99,
+        -34.62,
+        -13.48,
+        17.92,
+        58.5,
+        -30.36,
+        -33.02,
+        6.92,
+        49.08,
+        -54.33
+      ]
+    },
+    "sanskrit_fixed_cats_no_numsign_real_pic": {
+      "mean": 8.7,
+      "sd": 46.4,
+      "above_control": 5,
+      "real_mean": -0.6,
+      "null_mean": -9.3,
+      "per_seed": [
+        -50.9,
+        -47.0,
+        -24.3,
+        -2.4,
+        33.3,
+        50.9,
+        92.8,
+        -25.6,
+        28.4,
+        31.7
+      ],
+      "per_seed_real": [
+        -40.94,
+        -36.32,
+        -22.47,
+        5.22,
+        10.33,
+        21.87,
+        44.1,
+        -18.46,
+        25.53,
+        5.38
+      ],
+      "per_seed_null": [
+        9.99,
+        10.67,
+        1.84,
+        7.65,
+        -22.93,
+        -29.05,
+        -48.67,
+        7.14,
+        -2.84,
+        -26.29
+      ]
+    },
+    "sanskrit_fixed_cats_no_numsign_2p5_opts": {
+      "n_draws": 20,
+      "mean": 56.4,
+      "sd": 63.5,
+      "median": 53.2,
+      "min": -88.1,
+      "max": 195.6
+    },
+    "tamil_clean_unsplit_57pct_with_numsign": {
+      "n_draws": 5,
+      "mean": 119.5,
+      "sd": 47.8,
+      "median": 109.3,
+      "min": 65.9,
+      "max": 176.6
+    },
+    "tamil_clean_unsplit_57pct_no_numsign": {
+      "n_draws": 5,
+      "mean": 78.0,
+      "sd": 53.6,
+      "median": 84.5,
+      "min": 15.2,
+      "max": 138.5
+    }
+  },
+  "suite4_hurrian": {
+    "hurrian_morph_names": 1026,
+    "hurrian_morph_single_pct": 16.2,
+    "hurrian_morph_celems": 250,
+    "hurrian_compound_single_pct": 47.7,
+    "hurrian_compound_celems": 171,
+    "hurrian_morph_mech_2cat_no_numsign_2p5_opts": {
+      "n_draws": 20,
+      "mean": 119.6,
+      "sd": 103.8,
+      "median": 96.7,
+      "min": -23.1,
+      "max": 328.3,
+      "mean_seeds_above": 7.6
+    },
+    "hurrian_morph_nocat_no_numsign_2p5_opts": {
+      "n_draws": 20,
+      "mean": 67.1,
+      "sd": 66.8,
+      "median": 69.4,
+      "min": -45.8,
+      "max": 202.9,
+      "mean_seeds_above": 6.8
+    },
+    "hurrian_compound_nocat_no_numsign_2p5_opts": {
+      "n_draws": 20,
+      "mean": 58.3,
+      "sd": 48.3,
+      "median": 66.6,
+      "min": -50.0,
+      "max": 151.7
+    }
+  },
+  "suite5_sumerian_control": {
+    "sumerian_tail_rankmap_tamil_no_numsign": {
+      "mean": 52.3,
+      "sd": 62.1,
+      "above_control": 7,
+      "real_mean": 42.2,
+      "null_mean": -10.1,
+      "per_seed": [
+        -25.2,
+        19.6,
+        70.4,
+        16.4,
+        90.7,
+        -11.6,
+        117.9,
+        104.1,
+        -9.7,
+        150.4
+      ],
+      "per_seed_real": [
+        5.43,
+        36.18,
+        53.42,
+        23.72,
+        53.28,
+        68.66,
+        89.89,
+        44.99,
+        -41.96,
+        87.93
+      ],
+      "per_seed_null": [
+        30.67,
+        16.61,
+        -16.94,
+        7.34,
+        -37.45,
+        80.23,
+        -28.03,
+        -59.11,
+        -32.25,
+        -62.42
+      ]
+    },
+    "sumerian_tail_rankmap_sanskrit_no_numsign": {
+      "mean": -2.6,
+      "sd": 26.8,
+      "above_control": 6,
+      "real_mean": -5.5,
+      "null_mean": -2.9,
+      "per_seed": [
+        32.7,
+        -46.8,
+        7.5,
+        13.9,
+        -12.9,
+        14.2,
+        -16.8,
+        19.8,
+        -44.1,
+        6.2
+      ],
+      "per_seed_real": [
+        -4.69,
+        -38.23,
+        6.05,
+        -2.7,
+        18.79,
+        -8.18,
+        -19.74,
+        20.25,
+        0.36,
+        -27.4
+      ],
+      "per_seed_null": [
+        -37.42,
+        8.53,
+        -1.43,
+        -16.65,
+        31.72,
+        -22.34,
+        -2.95,
+        0.46,
+        44.43,
+        -33.65
+      ]
+    },
+    "sumerian_tail_randmap_N10_tamil_no_numsign": {
+      "n_draws": 10,
+      "mean": 99.5,
+      "sd": 115.6,
+      "median": 75.4,
+      "min": -32.5,
+      "max": 409.0
+    },
+    "sumerian_tail_randmap_N10_sanskrit_no_numsign": {
+      "n_draws": 10,
+      "mean": 4.8,
+      "sd": 25.6,
+      "median": 10.8,
+      "min": -46.4,
+      "max": 30.3
+    },
+    "sumerian_head_rankmap_tamil_no_numsign": {
+      "mean": 53.1,
+      "sd": 83.2,
+      "above_control": 8,
+      "real_mean": 42.1,
+      "null_mean": -11.0,
+      "per_seed": [
+        26.9,
+        -93.2,
+        -34.7,
+        32.6,
+        3.8,
+        138.1,
+        175.3,
+        54.6,
+        107.1,
+        120.8
+      ],
+      "per_seed_real": [
+        67.22,
+        -21.59,
+        -43.76,
+        82.1,
+        21.43,
+        30.51,
+        142.0,
+        71.04,
+        38.92,
+        33.26
+      ],
+      "per_seed_null": [
+        40.35,
+        71.66,
+        -9.09,
+        49.46,
+        17.67,
+        -107.6,
+        -33.29,
+        16.42,
+        -68.22,
+        -87.51
+      ]
+    },
+    "sumerian_head_rankmap_sanskrit_no_numsign": {
+      "mean": 12.9,
+      "sd": 21.6,
+      "above_control": 7,
+      "real_mean": 7.1,
+      "null_mean": -5.8,
+      "per_seed": [
+        55.3,
+        -3.2,
+        16.7,
+        36.9,
+        -1.1,
+        25.1,
+        4.6,
+        7.0,
+        -20.0,
+        7.6
+      ],
+      "per_seed_real": [
+        4.93,
+        -7.48,
+        30.91,
+        1.45,
+        11.8,
+        13.63,
+        0.96,
+        20.17,
+        19.66,
+        -25.3
+      ],
+      "per_seed_null": [
+        -50.39,
+        -4.33,
+        14.24,
+        -35.45,
+        12.91,
+        -11.43,
+        -3.61,
+        13.18,
+        39.62,
+        -32.92
+      ]
+    },
+    "sumerian_head_randmap_N10_tamil_no_numsign": {
+      "n_draws": 10,
+      "mean": 77.9,
+      "sd": 62.4,
+      "median": 69.5,
+      "min": 11.6,
+      "max": 233.0
+    },
+    "sumerian_head_randmap_N10_sanskrit_no_numsign": {
+      "n_draws": 10,
+      "mean": -0.1,
+      "sd": 23.8,
+      "median": -8.7,
+      "min": -27.5,
+      "max": 46.0
+    }
+  },
+  "suite6_exact_gibberish_and_lr": {
+    "tamil_pic_slots": {
+      "exact": 52,
+      "fuzzy": 122,
+      "total": 174
+    },
+    "sanskrit_pic_slots": {
+      "exact": 49,
+      "fuzzy": 24,
+      "total": 73
+    },
+    "exact_only_tamil_with_numsign": {
+      "mean": 89.8,
+      "sd": 41.7,
+      "above_control": 10,
+      "real_mean": 72.8,
+      "null_mean": -17.1,
+      "per_seed": [
+        47.7,
+        60.0,
+        96.9,
+        126.2,
+        105.1,
+        152.4,
+        6.2,
+        104.4,
+        104.3,
+        95.2
+      ],
+      "per_seed_real": [
+        125.86,
+        91.22,
+        59.07,
+        74.19,
+        58.59,
+        52.89,
+        32.01,
+        88.7,
+        79.03,
+        66.06
+      ],
+      "per_seed_null": [
+        78.19,
+        31.23,
+        -37.81,
+        -51.99,
+        -46.49,
+        -99.46,
+        25.82,
+        -15.68,
+        -25.27,
+        -29.14
+      ]
+    },
+    "exact_only_sanskrit_with_numsign": {
+      "mean": 3.8,
+      "sd": 43.4,
+      "above_control": 6,
+      "real_mean": -7.5,
+      "null_mean": -11.3,
+      "per_seed": [
+        -14.9,
+        0.3,
+        26.9,
+        -65.4,
+        67.1,
+        38.3,
+        15.3,
+        -5.0,
+        -64.1,
+        39.7
+      ],
+      "per_seed_real": [
+        -27.1,
+        -25.45,
+        15.89,
+        -37.79,
+        31.46,
+        8.5,
+        -0.47,
+        -8.0,
+        -21.55,
+        -10.36
+      ],
+      "per_seed_null": [
+        -12.22,
+        -25.7,
+        -11.01,
+        27.58,
+        -35.62,
+        -29.82,
+        -15.73,
+        -3.04,
+        42.51,
+        -50.1
+      ]
+    },
+    "exact_only_tamil_no_numsign": {
+      "mean": 12.4,
+      "sd": 34.4,
+      "above_control": 7,
+      "real_mean": 5.4,
+      "null_mean": -7.0,
+      "per_seed": [
+        -46.4,
+        11.5,
+        -13.9,
+        25.3,
+        -16.0,
+        59.4,
+        0.2,
+        20.3,
+        15.3,
+        68.2
+      ],
+      "per_seed_real": [
+        16.04,
+        10.3,
+        -6.84,
+        -5.57,
+        -3.27,
+        2.45,
+        -2.35,
+        1.09,
+        29.0,
+        12.95
+      ],
+      "per_seed_null": [
+        62.49,
+        -1.19,
+        7.11,
+        -30.82,
+        12.69,
+        -56.96,
+        -2.51,
+        -19.23,
+        13.73,
+        -55.21
+      ]
+    },
+    "exact_only_sanskrit_no_numsign": {
+      "mean": 17.9,
+      "sd": 51.0,
+      "above_control": 5,
+      "real_mean": 7.5,
+      "null_mean": -10.4,
+      "per_seed": [
+        -43.5,
+        -32.1,
+        -11.6,
+        -4.4,
+        68.5,
+        101.0,
+        66.4,
+        6.4,
+        -29.6,
+        57.9
+      ],
+      "per_seed_real": [
+        -32.58,
+        -16.86,
+        -12.83,
+        18.05,
+        24.83,
+        20.21,
+        36.13,
+        6.27,
+        7.38,
+        24.49
+      ],
+      "per_seed_null": [
+        10.9,
+        15.2,
+        -1.19,
+        22.41,
+        -43.69,
+        -80.83,
+        -30.3,
+        -0.13,
+        36.96,
+        -33.38
+      ]
+    },
+    "gibberish_names": 1125,
+    "gibberish_celems": 222,
+    "gibberish_3cat_no_numsign_2p5_opts": {
+      "n_draws": 20,
+      "mean": 75.9,
+      "sd": 128.8,
+      "median": 44.8,
+      "min": -117.1,
+      "max": 349.3,
+      "draws_above_zero": 15
+    },
+    "gibberish_nocat_no_numsign_2p5_opts": {
+      "n_draws": 20,
+      "mean": 27.0,
+      "sd": 60.5,
+      "median": 21.9,
+      "min": -62.8,
+      "max": 139.4,
+      "draws_above_zero": 13
+    },
+    "lr_fixed_headline_tamil": {
+      "mean": 216.3,
+      "sd": 99.1,
+      "above_control": 10,
+      "real_mean": 206.3,
+      "null_mean": -10.0,
+      "per_seed": [
+        91.1,
+        231.2,
+        144.7,
+        239.3,
+        185.3,
+        246.0,
+        166.1,
+        166.7,
+        460.7,
+        232.2
+      ],
+      "per_seed_real": [
+        205.38,
+        205.62,
+        177.74,
+        209.02,
+        234.38,
+        125.78,
+        238.53,
+        295.94,
+        199.65,
+        171.09
+      ],
+      "per_seed_null": [
+        114.24,
+        -25.61,
+        32.99,
+        -30.24,
+        49.1,
+        -120.18,
+        72.48,
+        129.22,
+        -261.09,
+        -61.07
+      ]
+    },
+    "lr_fixed_headline_sanskrit": {
+      "mean": -21.8,
+      "sd": 44.2,
+      "above_control": 4,
+      "real_mean": -22.9,
+      "null_mean": -1.1,
+      "per_seed": [
+        -18.7,
+        -56.9,
+        17.0,
+        -64.0,
+        -35.8,
+        24.8,
+        42.1,
+        -61.6,
+        -81.0,
+        16.5
+      ],
+      "per_seed_real": [
+        -34.49,
+        -88.46,
+        4.41,
+        -45.39,
+        15.94,
+        0.78,
+        10.74,
+        -40.61,
+        -21.45,
+        -30.06
+      ],
+      "per_seed_null": [
+        -15.76,
+        -31.58,
+        -12.62,
+        18.6,
+        51.76,
+        -24.05,
+        -31.4,
+        21.01,
+        59.57,
+        -46.58
+      ]
+    },
+    "lr_fixed_backwards_tamil": {
+      "mean": 280.0,
+      "sd": 89.5,
+      "above_control": 10,
+      "real_mean": 245.2,
+      "null_mean": -34.8,
+      "per_seed": [
+        306.7,
+        102.9,
+        221.4,
+        179.5,
+        273.4,
+        393.5,
+        306.3,
+        298.6,
+        353.4,
+        364.1
+      ],
+      "per_seed_real": [
+        312.46,
+        265.27,
+        155.0,
+        263.79,
+        190.69,
+        192.04,
+        310.54,
+        240.43,
+        257.25,
+        264.46
+      ],
+      "per_seed_null": [
+        5.81,
+        162.36,
+        -66.38,
+        84.3,
+        -82.69,
+        -201.44,
+        4.28,
+        -58.16,
+        -96.18,
+        -99.69
+      ]
+    }
+  },
+  "suite7_other_contests": {
+    "rep3_akkadian": {
+      "headline_tamil": {
+        "n_seeds": 10,
+        "mean": 247.4,
+        "sd": 98.6,
+        "se": 31.2,
+        "above_control": 10,
+        "exact_opts_mean": 52,
+        "fuzzy_opts_mean": 122
+      },
+      "headline_akkadian": {
+        "n_seeds": 10,
+        "mean": -2.1,
+        "sd": 34.2,
+        "se": 10.8,
+        "above_control": 5,
+        "exact_opts_mean": 17.8,
+        "fuzzy_opts_mean": 16.3
+      },
+      "numsign_only_tamil": {
+        "n_seeds": 10,
+        "mean": 52.8,
+        "sd": 21.9,
+        "se": 6.9,
+        "above_control": 10,
+        "exact_opts_mean": 52,
+        "fuzzy_opts_mean": 122
+      },
+      "numsign_only_akkadian": {
+        "n_seeds": 10,
+        "mean": -33.8,
+        "sd": 14.0,
+        "se": 4.4,
+        "above_control": 0,
+        "exact_opts_mean": 17.8,
+        "fuzzy_opts_mean": 16.3
+      },
+      "no_numsign_tamil": {
+        "n_seeds": 10,
+        "mean": 186.0,
+        "sd": 114.1,
+        "se": 36.1,
+        "above_control": 10,
+        "exact_opts_mean": 53,
+        "fuzzy_opts_mean": 122
+      },
+      "no_numsign_akkadian": {
+        "n_seeds": 10,
+        "mean": 9.3,
+        "sd": 15.1,
+        "se": 4.8,
+        "above_control": 7,
+        "exact_opts_mean": 17.8,
+        "fuzzy_opts_mean": 16.3
+      },
+      "backwards_tamil": {
+        "n_seeds": 10,
+        "mean": 223.6,
+        "sd": 92.6,
+        "se": 29.3,
+        "above_control": 10,
+        "exact_opts_mean": 52,
+        "fuzzy_opts_mean": 122
+      },
+      "exact_only_no_numsign_tamil": {
+        "n_seeds": 10,
+        "mean": 15.9,
+        "sd": 34.3,
+        "se": 10.8,
+        "above_control": 7,
+        "exact_opts_mean": 53,
+        "fuzzy_opts_mean": 0
+      },
+      "exact_only_no_numsign_akkadian": {
+        "n_seeds": 10,
+        "mean": 9.9,
+        "sd": 13.5,
+        "se": 4.3,
+        "above_control": 8,
+        "exact_opts_mean": 17.8,
+        "fuzzy_opts_mean": 0
+      }
+    },
+    "x_munda_contest": {
+      "headline_tamil": {
+        "n_seeds": 100,
+        "mean": 89.4,
+        "sd": 64.7,
+        "se": 6.5,
+        "above_control": 96,
+        "exact_opts_mean": 5.6,
+        "fuzzy_opts_mean": 23.1
+      },
+      "headline_munda": {
+        "n_seeds": 100,
+        "mean": 7.2,
+        "sd": 15.9,
+        "se": 1.6,
+        "above_control": 73,
+        "exact_opts_mean": 7,
+        "fuzzy_opts_mean": 8
+      },
+      "numsign_only_tamil": {
+        "n_seeds": 100,
+        "mean": 0.4,
+        "sd": 4.5,
+        "se": 0.4,
+        "above_control": 37,
+        "exact_opts_mean": 5.6,
+        "fuzzy_opts_mean": 23.1
+      },
+      "numsign_only_munda": {
+        "n_seeds": 100,
+        "mean": 0.0,
+        "sd": 0.0,
+        "se": 0.0,
+        "above_control": 0,
+        "exact_opts_mean": 7,
+        "fuzzy_opts_mean": 8
+      },
+      "no_numsign_tamil": {
+        "n_seeds": 100,
+        "mean": 89.5,
+        "sd": 66.4,
+        "se": 6.6,
+        "above_control": 95,
+        "exact_opts_mean": 5.6,
+        "fuzzy_opts_mean": 23.1
+      },
+      "no_numsign_munda": {
+        "n_seeds": 100,
+        "mean": 7.6,
+        "sd": 15.2,
+        "se": 1.5,
+        "above_control": 78,
+        "exact_opts_mean": 7,
+        "fuzzy_opts_mean": 8
+      },
+      "backwards_tamil": {
+        "n_seeds": 100,
+        "mean": 12.2,
+        "sd": 56.2,
+        "se": 5.6,
+        "above_control": 71,
+        "exact_opts_mean": 5.6,
+        "fuzzy_opts_mean": 23.1
+      },
+      "backwards_munda": {
+        "n_seeds": 100,
+        "mean": 13.9,
+        "sd": 17.8,
+        "se": 1.8,
+        "above_control": 78,
+        "exact_opts_mean": 7,
+        "fuzzy_opts_mean": 8
+      },
+      "exact_only_no_numsign_tamil": {
+        "n_seeds": 100,
+        "mean": 2.7,
+        "sd": 3.7,
+        "se": 0.4,
+        "above_control": 82,
+        "exact_opts_mean": 5.6,
+        "fuzzy_opts_mean": 0
+      },
+      "exact_only_no_numsign_munda": {
+        "n_seeds": 100,
+        "mean": 3.9,
+        "sd": 4.0,
+        "se": 0.4,
+        "above_control": 84,
+        "exact_opts_mean": 7,
+        "fuzzy_opts_mean": 0
+      },
+      "tamil_drop_sign740_fuzzy_kuti": {
+        "n_seeds": 100,
+        "mean": 1.6,
+        "sd": 67.7,
+        "se": 6.8,
+        "above_control": 56,
+        "exact_opts_mean": 5.6,
+        "fuzzy_opts_mean": 22.1
+      },
+      "derangements_N10_20rds_tamil": {
+        "n_draws": 10,
+        "mean": 45.5,
+        "sd": 43.1,
+        "median": 22.5,
+        "min": 1.0,
+        "max": 103.2
+      }
+    }
+  }
+}

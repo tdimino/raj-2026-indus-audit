@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indus Script Audit—Replication &amp; Controls on Raj 2026 (REP-1, REP-3, Munda &amp; §8.3 X7)</title>
+<meta name="description" content="Bit-for-bit replication, seven negative-control suites, and a §8.3 Structural Fit circularity audit of Raj 2026 (v0.7)'s Indus script language contests.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='4' fill='%230f1012'/%3E%3Crect x='3' y='3' width='22' height='22' rx='2' fill='none' stroke='%23eaeaea' stroke-width='2'/%3E%3Cline x1='7' y1='9' x2='21' y2='9' stroke='%23eaeaea' stroke-width='1.8'/%3E%3Cline x1='9' y1='14' x2='9' y2='21' stroke='%23eaeaea' stroke-width='1.8'/%3E%3Cline x1='14' y1='14' x2='14' y2='21' stroke='%23eaeaea' stroke-width='1.8'/%3E%3Cline x1='19' y1='14' x2='19' y2='21' stroke='%23eaeaea' stroke-width='1.8'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tdimino.github.io/raj-2026-indus-audit/">
+<meta property="og:title" content="Audit of Raj 2026’s Indus Script Contests &amp; §8.3 Structural Fit">
+<meta property="og:description" content="Exact 0.00 reproduction across 80 contest files and 203,732 X7 scores: shuffled pictures (+238), backwards seals (+307), Hurrian (+120), synthetic gibberish (+76), −98% from one fuzzy pun, and Ur III Sumerian beating X7 held-out (36% vs 24%).">
+<meta property="og:image" content="https://indus.knossot.org/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://indus.knossot.org/og-card.png">
+<style>
+:root {
+  --bg: #0f1012;
+  --bg-elev: #15171a;
+  --bg-card: #121417;
+  --line: rgba(255, 255, 255, 0.12);
+  --line-2: rgba(255, 255, 255, 0.22);
+  --fg: #eaeaea;
+  --fg-2: #b4b4b8;
+  --fg-3: #85858a;
+  --accent: #e4e4e7;
+  --neg: #7a7d85;
+  --pos: #eaeaea;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+  --sans: 'Neue Haas Grotesk', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, system-ui, sans-serif;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--fg); }
+body {
+  font: 400 17px/1.65 var(--sans);
+  color: var(--fg-2);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.022) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+a { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--line-2); transition: border-color .15s, opacity .15s; }
+a:hover { border-bottom-color: var(--fg); }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+/* Top Nav */
+.nav {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(15, 16, 18, 0.90);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  max-width: 1080px; margin: 0 auto; padding: 15px 28px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 11px;
+  font: 400 20px/1 var(--serif); color: var(--fg); border: 0;
+}
+.nav-links { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+.nav-links a {
+  font: 500 12px/1 var(--sans); letter-spacing: .13em; text-transform: uppercase;
+  color: var(--fg-3); border: 0;
+}
+.nav-links a:hover { color: var(--fg); }
+
+/* Hero */
+.hero { padding: 72px 0 48px; border-bottom: 1px solid var(--line); }
+.kicker {
+  font: 500 12px/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase;
+  color: var(--fg-3); margin-bottom: 18px;
+}
+h1 {
+  font: 400 clamp(36px, 5.2vw, 60px)/1.08 var(--serif);
+  letter-spacing: -0.02em; color: var(--fg); max-width: 900px;
+}
+.lede {
+  font: 400 20px/1.55 var(--sans); color: var(--fg-2);
+  margin-top: 22px; max-width: 820px;
+}
+.lede strong { color: var(--fg); font-weight: 500; }
+
+.pill-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 500 12px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--fg-2); border: 1px solid var(--line-2); border-radius: 999px;
+  padding: 9px 14px; background: rgba(255,255,255,0.02);
+}
+.pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--fg-3); }
+.pill.strong::before { background: var(--fg); }
+
+.cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 500 13px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase;
+  padding: 13px 20px; border-radius: 4px; border: 1px solid var(--line-2);
+  color: var(--fg); background: transparent; cursor: pointer;
+}
+.btn.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.btn:hover { opacity: 0.88; }
+
+/* Headline 4-Stat Strip */
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+}
+.kpi {
+  padding: 28px 20px 26px 0; border-right: 1px solid var(--line);
+}
+.kpi:not(:first-child) { padding-left: 22px; }
+.kpi:last-child { border-right: 0; padding-right: 0; }
+.kpi-num {
+  font: 400 48px/1 var(--serif); color: var(--fg);
+  font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.02em;
+}
+.kpi-label { font: 500 14px/1.35 var(--sans); color: var(--fg); margin-top: 10px; }
+.kpi-sub { font: 400 13px/1.4 var(--sans); color: var(--fg-3); margin-top: 4px; }
+
+/* Sections */
+section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+section:last-of-type { border-bottom: 0; }
+h2 {
+  font: 400 clamp(28px, 3.4vw, 38px)/1.14 var(--serif);
+  color: var(--fg); letter-spacing: -0.015em; margin-bottom: 14px;
+}
+h3 {
+  font: 400 23px/1.25 var(--serif); color: var(--fg); margin: 36px 0 12px;
+}
+.sec-intro { max-width: 780px; margin-bottom: 28px; color: var(--fg-2); }
+
+/* Key Finding Callout List */
+.findings {
+  list-style: none; border-left: 2px solid var(--line); margin-top: 24px;
+}
+.findings li {
+  position: relative; padding: 0 0 24px 30px;
+}
+.findings li:last-child { padding-bottom: 0; }
+.findings li::before {
+  content: ''; position: absolute; left: -7px; top: 8px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--fg-3);
+}
+.findings li.lead::before { background: var(--fg); border-color: var(--fg); }
+.findings .ftitle { font: 400 22px/1.25 var(--serif); color: var(--fg); }
+.findings .ftag {
+  font: 500 11px/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--fg-3); margin: 5px 0 6px;
+}
+.findings p { max-width: 820px; }
+
+/* Charts */
+.chart-box {
+  background: var(--bg-card); border: 1px solid var(--line);
+  border-radius: 6px; padding: 26px 28px 22px; margin-top: 24px;
+}
+.chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.chart-title { font: 400 22px/1.2 var(--serif); color: var(--fg); }
+.chart-meta { font: 500 11px/1.2 var(--sans); letter-spacing: .13em; text-transform: uppercase; color: var(--fg-3); }
+.chart-cap { font: 400 13px/1.5 var(--sans); color: var(--fg-3); margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+svg.bar-chart { width: 100%; height: auto; display: block; overflow: visible; }
+
+/* Cards Gallery */
+.cards-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 24px;
+}
+.card-item {
+  background: var(--bg-card); border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.card-item img {
+  width: 100%; aspect-ratio: 16 / 9; display: block; cursor: zoom-in;
+  border-bottom: 1px solid var(--line);
+}
+.card-foot {
+  padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  font: 500 12px/1.2 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--fg-3);
+}
+.card-foot a { color: var(--fg-2); border: 0; }
+.card-foot a:hover { color: var(--fg); }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin-top: 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg-card); }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th {
+  font: 500 11px/1.25 var(--sans); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--fg-3); background: rgba(255,255,255,0.02);
+}
+td.num, th.num { text-align: right; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+td.hi { color: var(--fg); font-weight: 500; }
+tr.emph td { background: rgba(255,255,255,0.035); color: var(--fg); }
+
+/* Tabs */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 4px; }
+.tab-btn {
+  font: 500 12px/1 var(--sans); letter-spacing: .11em; text-transform: uppercase;
+  padding: 10px 14px; border-radius: 4px; border: 1px solid var(--line);
+  background: transparent; color: var(--fg-3); cursor: pointer;
+}
+.tab-btn.active { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Code block */
+.code-box {
+  position: relative; background: #0a0b0d; border: 1px solid var(--line);
+  border-radius: 6px; padding: 20px 22px; margin-top: 18px; overflow-x: auto;
+}
+pre { font: 400 13.5px/1.6 var(--mono); color: var(--fg); }
+.copy-btn {
+  position: absolute; top: 12px; right: 12px;
+  font: 500 11px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase;
+  padding: 7px 11px; border-radius: 4px; border: 1px solid var(--line-2);
+  background: var(--bg-elev); color: var(--fg-2); cursor: pointer;
+}
+.copy-btn:hover { color: var(--fg); border-color: var(--fg); }
+
+/* Epistemic Note */
+.callout {
+  border: 1px solid var(--line-2); border-left: 3px solid var(--fg);
+  background: rgba(255,255,255,0.025); border-radius: 4px;
+  padding: 20px 24px; margin-top: 26px;
+}
+.callout strong { color: var(--fg); }
+
+/* Lightbox */
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 100;
+  background: rgba(8, 9, 11, 0.94); align-items: center; justify-content: center;
+  padding: 24px; cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 96vw; max-height: 92vh; border: 1px solid var(--line-2); border-radius: 4px; }
+
+footer {
+  padding: 40px 0 64px; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px;
+  font: 500 12px/1.4 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-3);
+}
+
+@media (max-width: 820px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi { border-right: 0; border-bottom: 1px solid var(--line); padding: 20px 0 !important; }
+  .cards-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 28 28" width="20" height="20" aria-hidden="true">
+        <rect x="2" y="2" width="24" height="24" rx="2" fill="none" stroke="#eaeaea" stroke-width="2"/>
+        <line x1="7" y1="8" x2="21" y2="8" stroke="#eaeaea" stroke-width="1.6"/>
+        <line x1="9" y1="13" x2="9" y2="21" stroke="#eaeaea" stroke-width="1.6"/>
+        <line x1="14" y1="13" x2="14" y2="21" stroke="#eaeaea" stroke-width="1.6"/>
+        <line x1="19" y1="13" x2="19" y2="21" stroke="#eaeaea" stroke-width="1.6"/>
+      </svg>
+      Indus Script Audit
+    </a>
+    <div class="nav-links">
+      <a href="#findings">Findings</a>
+      <a href="#charts">Charts</a>
+      <a href="#cards">Cards</a>
+      <a href="#tables">Tables</a>
+      <a href="#replicate">Replicate</a>
+      <a href="https://indus.knossot.org/" target="_blank" rel="noopener">Slides ↗</a>
+      <a href="https://github.com/tdimino/raj-2026-indus-audit" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top" class="wrap">
+  <header class="hero">
+    <div class="kicker">Independent Replication &amp; Negative Controls · Raj 2026 (v0.7 · REP-1, REP-3, Munda &amp; §8.3 X7)</div>
+    <h1>Does Raj 2026’s statistical pipeline show the Indus script is Dravidian?</h1>
+    <p class="lede">
+      We reproduced Raj, with Claude (2026, v0.7, Zenodo DOI <code>10.5281/zenodo.24383779</code>)
+      <strong>to 0.00 error across all 80 deposited REP-1/REP-3 files and all 203,732 §8.3 X7 scores</strong>, then
+      ran seven negative-control suites plus a circularity audit of §8.3 “Structural Fit.” <strong>Neither pillar supports Dravidian affiliation:</strong>
+      pictures add nothing, reversed seals score higher, exact picture-word matches tie or flip every contest, Hurrian and pure gibberish score like Tamil, and Ur III Sumerian clay tablets beat forward Indus on both contests and X7.
+    </p>
+    <div class="pill-row">
+      <span class="pill strong">0.00 diff vs 80 REP-1/REP-3 + 203,732 X7 scores</span>
+      <span class="pill">REP-1 · REP-3 · X-MUNDA-CONTEST · §8.3 X7</span>
+      <span class="pill">1,026 Hurrian names (Monti 2017)</span>
+      <span class="pill">951–1,827 Ur III tablets (ORACC ePSD2)</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn primary" href="#replicate">Replicate in 1 Command</a>
+      <a class="btn" href="https://indus.knossot.org/" target="_blank" rel="noopener">Companion Slide Deck ↗</a>
+      <a class="btn" href="https://github.com/tdimino/raj-2026-indus-audit/blob/main/AUDIT_REPORT.md" target="_blank" rel="noopener">Full Markdown Report</a>
+      <a class="btn" href="audit_controls_summary.json" download>Download Contest JSON</a>
+      <a class="btn" href="x7_audit_summary.json" download>Download X7 JSON</a>
+    </div>
+  </header>
+
+  <div class="kpi-grid" aria-label="Headline audit results">
+    <div class="kpi">
+      <div class="kpi-num">+238</div>
+      <div class="kpi-label">Shuffled sign pictures</div>
+      <div class="kpi-sub">30 derangements vs +223 real (15/30 beat real; random parts +254)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">+307</div>
+      <div class="kpi-label">Seals read backwards</div>
+      <div class="kpi-sub">10/10 splits; +84 points higher than forward reading order</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">+120</div>
+      <div class="kpi-label">Bronze Age Hurrian</div>
+      <div class="kpi-sub">Zero pictures, no number signs, 2 mechanical tags (max +328)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">+100 : +5</div>
+      <div class="kpi-label">Ur III Sumerian tablets</div>
+      <div class="kpi-sub">Tamil vs Sanskrit on clay ledgers (10 random sign maps)</div>
+    </div>
+  </div>
+
+  <!-- FINDINGS -->
+  <section id="findings">
+    <div class="kicker">Section 01 · Six Falsifications</div>
+    <h2>Why both statistical pillars collapse under controls</h2>
+    <p class="sec-intro">
+      Raj’s language-contest scorer (<code>contest.py</code> and <code>decoder.py</code>) compares a held-out bigram + 23-category name model against a uniform morpheme scramble that destroys initial and final position bias, while §8.3 “Structural Fit” (<code>X7</code>) evaluates each sign while holding every neighboring sign fixed to Raj’s own pre-filled Tamil readings (<code>CTX=CUR</code>). Six control lines show what both scorers actually track.
+    </p>
+    <ol class="findings">
+      <li class="lead">
+        <div class="ftitle">1. What a sign depicts adds zero signal</div>
+        <div class="ftag">30 FULL DERANGEMENTS (+237.9) · 20 RANDOM CELEMS DRAWS (+253.7)</div>
+        <p>Raj §6 argues that “the things the signs depict are the things Tamil names are built from.” Giving every sign another sign’s picture words (mean overlap 8.1%) averages <strong>+237.9 ± 92.8</strong>, with 15 of 30 derangements beating the real pictures (+223.0). Throwing away picture words altogether and assigning uniformly random recurring name parts at Tamil’s per-sign option counts scores <strong>+253.7 ± 116.8</strong>.</p>
+      </li>
+      <li class="lead">
+        <div class="ftitle">2. Reading every Indus seal backwards makes Tamil score 84 points higher</div>
+        <div class="ftag">REVERSED SEALS: TAMIL +307.2 (10/10) · NO-NUMSIGN SANSKRIT +37.1 (9/10)</div>
+        <p>Reversing every seal flips the frequent closers (signs 740 and 520, 80–90% final) to seal-initial position—inverting stem-plus-ending order. Tamil jumps to <strong>+307.2</strong> because its candidate list holds even more initial-heavy nouns than final-heavy ones, while Sanskrit’s mislabeled initial prefixes suddenly align (<strong>+37.1</strong> without number signs, 9/10).</p>
+      </li>
+      <li>
+        <div class="ftitle">3. Hardcoded number signs, edge placement, and category bugs create the baseline gap</div>
+        <div class="ftag">NUMSIGN ONLY: +61.8 VS −18.1 · BOUNDARY SHARE: 95.8% · NO CATEGORIES: +46.2 ± 105.1</div>
+        <p>Eleven hardcoded number signs alone give Tamil <strong>+61.8</strong> (10/10) and Sanskrit <strong>−18.1</strong> (1/10) with zero picture signs decoded (4 of 8 Sanskrit number words are absent from <code>parts_sanskrit.jsonl</code>). Without number signs, <strong>95.8%</strong> of Tamil’s score comes from <code>&lt;s&gt;</code>/<code>&lt;/s&gt;</code> edge transitions (+138.3 boundary vs +6.1 internal pairs). Removing Raj’s 23 hand-labeled categories (where 31 Sanskrit prefixes like <em>su-</em>, <em>vi-</em>, <em>a-</em>, <em>pra-</em> are tagged <code>grammar_suffix</code>) drops Tamil to <strong>+46.2 ± 105.1</strong> (6/10). Matching candidate counts without number signs flips the contest: Tamil at 1.06 opts/sign scores <strong>+29.6</strong>; Sanskrit at 2.52 opts/sign scores <strong>+55.8</strong> (max +193.4).</p>
+      </li>
+      <li class="lead">
+        <div class="ftitle">4. Unrelated Bronze Age Hurrian scores like Tamil</div>
+        <div class="ftag">MONTI 2017 (1,026 ATTESTED NAMES) · +119.6 (2 TAGS) · +67.1 (ZERO CATEGORIES)</div>
+        <p>Running 1,026 attested Bronze Age Hurrian personal names on the 951 Indus seals with zero picture words, no number signs, and Tamil’s 2.52 options/sign yields <strong>+119.6 ± 103.8</strong> (max +328.3) using only two mechanical punctuation tags (<code>=</code> suffix vs stem)—comparable to Tamil’s +144.4 with real pictures and 23 categories. With zero categories, Hurrian (<strong>+67.1</strong>) matches Tamil under the identical setup (+80.9) and beats Tamil’s real-picture no-category run (+46.2).</p>
+      </li>
+      <li class="lead">
+        <div class="ftitle">5. Tamil defeats Sanskrit on Ur III Sumerian administrative tablets</div>
+        <div class="ftag">ORACC EPSD2 (951 LENGTH-MATCHED TEXTS) · TAIL +99.5 VS +4.8 · HEAD +77.9 VS −0.1</div>
+        <p>Replacing the Indus seals with 951 length-matched Ur III Sumerian GDL sign windows (no number signs, Raj’s real Tamil and Sanskrit picture tables, 10 random sign-to-slot mappings) gives Tamil <strong>+99.5 ± 115.6</strong> vs Sanskrit <strong>+4.8 ± 25.6</strong> on closing colophon windows (max +409.0), and <strong>+77.9 ± 62.4</strong> vs <strong>−0.1 ± 23.8</strong> on opening ledger windows (<strong>10 of 10 random mappings positive</strong>).</p>
+      </li>
+      <li class="lead">
+        <div class="ftitle">6. Exact picture-word matches tie or flip every contest—and §8.3 “Structural Fit” (X7) is circular</div>
+        <div class="ftag">PUNMAX=0: REP-1 +12.4 VS +17.9 · MUNDA +3.9 VS +2.7 · X7 ON HELD-OUT UR III SUMERIAN: 36.3% STRONG VS RAJ 24.2%</div>
+        <p>Tamil’s 2.4× candidate edge in <code>REP-1</code> is 70.1% fuzzy phonetic puns (52 exact + 122 fuzzy vs Sanskrit’s 49 exact + 24 fuzzy). Requiring exact picture-word matches (<code>punmax=0</code>, no <code>NUMSIGN</code>) collapses Tamil below Sanskrit in <code>REP-1</code> (<strong>+12.4 vs +17.9</strong>), below Munda in <code>X-MUNDA-CONTEST</code> (<strong>+2.7 vs +3.9</strong>; Tamil’s +89.4 headline is driven by one fuzzy pun on jar sign <code>740</code>, <em>kuṭam</em>→<em>kuṭi</em>), and behind Akkadian’s win rate in <code>REP-3</code> (<strong>7/10 vs 8/10</strong>, after an 86.6-point <code>NUMSIGN</code> floor gap). On Raj’s second statistical pillar (§8.3 <code>X7</code> Structural Fit, reproduced to <code>0.000000</code> across 203,732 scores), removing circular pre-filled neighbor readings (<code>CTX=GAP</code>) drops strong words from <strong>27 to 5</strong>—and greedily fitting Raj’s 91 Tamil words onto <strong>Ur III Sumerian clay tablets</strong> (fit on half 1, scored by <code>X7</code> on <strong>held-out</strong> half 2, zero pictures) yields <strong>36.3% top-1% / 67.0% top-7.5%</strong>, beating Raj’s forward Indus table (<strong>24.2% / 54.0%</strong>).</p>
+      </li>
+    </ol>
+
+    <div class="callout">
+      <strong>Epistemic boundary:</strong> Falsifying <code>REP-1</code> does <em>not</em> refute the Dravidian hypothesis for the Indus Valley Civilization. Early Dravidian remains a serious working hypothesis on historical, archaeological, genetic, and Meluhha substrate grounds (Parpola, Mahadevan, Krishnamurti)—but it remains unproven, and Raj 2026’s language contest lends it zero statistical support.
+    </div>
+  </section>
+
+  <!-- CHARTS -->
+  <section id="charts">
+    <div class="kicker">Section 02 · Visual Evidence</div>
+    <h2>Score comparisons across all seven control suites &amp; §8.3 X7</h2>
+    <p class="sec-intro">
+      Bars in Figures 1–3 show mean held-out log-likelihood gain (real names minus scrambled names, seeds 0–9) from <code>audit_controls_summary.json</code>; Figure 4 shows §8.3 X7 sign pass rates from <code>x7_audit_summary.json</code>.
+    </p>
+
+    <div class="chart-box">
+      <div class="chart-head">
+        <div class="chart-title">Figure 1: Pictures, random candidates &amp; reversed seals</div>
+        <div class="chart-meta">With NUMSIGN (Raj baseline)</div>
+      </div>
+      <div id="chart1"></div>
+      <div class="chart-cap">Shuffling every sign’s picture words (N=30 derangements), replacing pictures with uniformly random Tamil name parts (N=20), or reversing every Indus seal backwards all equal or exceed Raj’s +223.0 headline score.</div>
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-head">
+        <div class="chart-title">Figure 2: Ablating hardcoded numbers, categories &amp; option counts</div>
+        <div class="chart-meta">Decomposing the +223 vs −13 gap</div>
+      </div>
+      <div id="chart2"></div>
+      <div class="chart-cap">Before reading any picture sign, hardcoded <code>NUMSIGN</code> gives Tamil an 80-point head start (+61.8 vs −18.1). Without <code>NUMSIGN</code>, 95.8% of Tamil’s score sits on <code>&lt;s&gt;</code>/<code>&lt;/s&gt;</code> edges (+138.3 vs +6.1 internal). Equalizing candidate counts without <code>NUMSIGN</code> flips the contest (Sanskrit +55.8 vs Tamil +29.6).</div>
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-head">
+        <div class="chart-title">Figure 3: Unrelated Bronze Age Hurrian &amp; Ur III Sumerian clay tablets</div>
+        <div class="chart-meta">All runs without NUMSIGN (fixed={})</div>
+      </div>
+      <div id="chart3"></div>
+      <div class="chart-cap">Unrelated Hurro-Urartian Hurrian (Monti 2017, 1,026 names, zero pictures) scores +119.6 with two mechanical tags—matching Tamil’s +144.4 with real pictures and 23 categories. On Ur III Sumerian accounting texts (ORACC ePSD2, 10 random sign maps), Tamil still defeats Sanskrit decisively on both opening and closing windows.</div>
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-head">
+        <div class="chart-title">Figure 4: §8.3 “Structural Fit” (X7) top-1% (“strong”) &amp; top-7.5% (“line”) sign pass rates</div>
+        <div class="chart-meta">Zero pictures on all control runs · 1,827 seals &amp; tablets</div>
+      </div>
+      <div id="chart4"></div>
+      <div class="chart-cap">Removing circular pre-filled neighbor readings (<code>CTX=GAP</code>) collapses Raj’s X7 pass rate from 52.4% to 13.7% (27 → 5 strong words). Fitting Raj’s 91 Tamil words with zero pictures onto <strong>Ur III Sumerian clay tablets</strong> or <strong>Backwards Indus</strong>—even when fit on half 1 and scored on <strong>held-out half 2</strong>—matches or beats Raj’s forward Indus table (both vs global shuffles and vs position-preserving shuffles).</div>
+    </div>
+  </section>
+
+  <!-- CARDS -->
+  <section id="cards">
+    <div class="kicker">Section 03 · Shareable Summary Cards</div>
+    <h2>Four-card visual series (2000 × 1125)</h2>
+    <p class="sec-intro">Click any card to inspect full-size, or download the PNG directly.</p>
+    <div class="cards-grid">
+      <figure class="card-item">
+        <img src="cards/indus-audit-1-pictures.png" alt="Card 1 of 4: Scrambling the pictures does not change the score (+223 real, +238 shuffled, +254 random parts)" loading="lazy">
+        <figcaption class="card-foot"><span>1 of 4 · Pictures</span><a href="cards/indus-audit-1-pictures.png" download>Download PNG ↓</a></figcaption>
+      </figure>
+      <figure class="card-item">
+        <img src="cards/indus-audit-2-backwards.png" alt="Card 2 of 4: Reading every Indus seal backwards raises Tamil's score (+307 reversed, +62 vs -18 hardcoded numbers, 96% seal edges)" loading="lazy">
+        <figcaption class="card-foot"><span>2 of 4 · Backwards &amp; Handicaps</span><a href="cards/indus-audit-2-backwards.png" download>Download PNG ↓</a></figcaption>
+      </figure>
+      <figure class="card-item">
+        <img src="cards/indus-audit-3-hurrian-sumerian.png" alt="Card 3 of 4: Hurrian scores like Tamil (+120) and Tamil beats Sanskrit on Ur III Sumerian (+100 vs +5)" loading="lazy">
+        <figcaption class="card-foot"><span>3 of 4 · Hurrian &amp; Sumerian</span><a href="cards/indus-audit-3-hurrian-sumerian.png" download>Download PNG ↓</a></figcaption>
+      </figure>
+      <figure class="card-item">
+        <img src="cards/indus-audit-4-verdict.png" alt="Card 4 of 4: What this refutes (Raj 2026 REP-1) and what remains open (the Dravidian hypothesis)" loading="lazy">
+        <figcaption class="card-foot"><span>4 of 4 · Verdict</span><a href="cards/indus-audit-4-verdict.png" download>Download PNG ↓</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- TABLES -->
+  <section id="tables">
+    <div class="kicker">Section 04 · Complete Evidence Tables</div>
+    <h2>All suites, ablations &amp; seed-by-seed verification</h2>
+    <p class="sec-intro">Exact figures from <code>data/audit_controls_summary.json</code>. Switch tabs to inspect each suite.</p>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="t-s1">Suite 1 · Ablations</button>
+      <button class="tab-btn" data-tab="t-s2">Suite 2 · Pictures &amp; Parity</button>
+      <button class="tab-btn" data-tab="t-s3">Suite 3 · Symmetrization</button>
+      <button class="tab-btn" data-tab="t-s4">Suite 4 · Hurrian</button>
+      <button class="tab-btn" data-tab="t-s5">Suite 5 · Ur III Sumerian</button>
+      <button class="tab-btn" data-tab="t-s6">Suite 6 · Exact &amp; Gibberish</button>
+      <button class="tab-btn" data-tab="t-s7">Suite 7 · REP-3 &amp; Munda</button>
+      <button class="tab-btn" data-tab="t-x7">§8.3 X7 Structural Fit</button>
+      <button class="tab-btn" data-tab="t-seeds">Exact 10-Seed Match</button>
+    </div>
+
+    <div id="t-s1" class="tab-panel active">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Arm (seeds 0–9)</th><th class="num">Mean ± SD</th><th class="num">&gt; 0</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td class="hi">Headline Tamil</td><td class="num hi">+223.0 ± 103.0</td><td class="num">10/10</td><td>Boundary +162.6 (72.9%); internal +60.4 (27.1%); 0.00 diff vs deposited</td></tr>
+            <tr><td>Headline Sanskrit</td><td class="num">−13.3 ± 44.7</td><td class="num">4/10</td><td>Boundary −16.4; internal +3.1; 0.00 diff vs deposited</td></tr>
+            <tr class="emph"><td class="hi">NUMSIGN only (0 picture signs read), Tamil</td><td class="num hi">+61.8 ± 32.3</td><td class="num">10/10</td><td>7 of 8 Tamil numbers tagged <code>number</code> (stab 3)</td></tr>
+            <tr class="emph"><td class="hi">NUMSIGN only (0 picture signs read), Sanskrit</td><td class="num hi">−18.1 ± 13.8</td><td class="num">1/10</td><td>4 of 8 Sanskrit numbers missing from <code>parts_sanskrit.jsonl</code></td></tr>
+            <tr><td class="hi">No NUMSIGN (<code>fixed={}</code>), Tamil</td><td class="num hi">+144.4 ± 127.9</td><td class="num">9/10</td><td>Boundary <strong>+138.3 (95.8%)</strong>; internal <strong>+6.1 (4.2%)</strong></td></tr>
+            <tr><td>No NUMSIGN (<code>fixed={}</code>), Sanskrit</td><td class="num">+6.0 ± 47.7</td><td class="num">5/10</td><td>Boundary +5.3; internal +0.7</td></tr>
+            <tr class="emph"><td class="hi">Backwards seals (reversed), Tamil</td><td class="num hi">+307.2 ± 92.8</td><td class="num">10/10</td><td>+84.2 higher than forward order (without NUMSIGN: +304.5, 10/10)</td></tr>
+            <tr><td>Backwards seals (reversed), Sanskrit</td><td class="num">−97.4 ± 36.5</td><td class="num">0/10</td><td>Without NUMSIGN: <strong>+37.1 ± 29.2 (9/10)</strong></td></tr>
+            <tr><td class="hi">No category table (<code>info={}</code>), Tamil</td><td class="num">+62.4 ± 96.1</td><td class="num">8/10</td><td>With NUMSIGN</td></tr>
+            <tr class="emph"><td class="hi">No categories &amp; no NUMSIGN, Tamil</td><td class="num hi">+46.2 ± 105.1</td><td class="num">6/10</td><td>Indistinguishable from zero (<em>t</em> = 1.39)</td></tr>
+            <tr><td>No categories &amp; no NUMSIGN, Sanskrit</td><td class="num">+8.4 ± 46.1</td><td class="num">6/10</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="t-s2" class="tab-panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Arm</th><th class="num">Draws</th><th class="num">Mean ± SD</th><th class="num">Median</th><th class="num">Range</th></tr></thead>
+          <tbody>
+            <tr class="emph"><td class="hi">Tamil, picture derangements (9100–9129, 8.1% overlap), with NUMSIGN</td><td class="num">30</td><td class="num hi">+237.9 ± 92.8</td><td class="num">+225.6</td><td class="num">+82.4 to +417.3 (15/30 ≥ +223)</td></tr>
+            <tr><td>Same, no NUMSIGN (<code>fixed={}</code>)</td><td class="num">30</td><td class="num">+153.6 ± 82.9</td><td class="num">+165.5</td><td class="num">+18.6 to +358.2 (18/30 ≥ +144.4)</td></tr>
+            <tr class="emph"><td class="hi">Tamil, random <code>celems</code> (no pictures, 2.52 opts/sign), with NUMSIGN</td><td class="num">20</td><td class="num hi">+253.7 ± 116.8</td><td class="num">+254.5</td><td class="num">+51.1 to +480.4</td></tr>
+            <tr><td>Same, no NUMSIGN</td><td class="num">20</td><td class="num">+188.9 ± 104.4</td><td class="num">+195.2</td><td class="num">−16.1 to +381.8</td></tr>
+            <tr><td>Same, no categories &amp; no NUMSIGN</td><td class="num">20</td><td class="num">+80.9 ± 71.5</td><td class="num">+95.2</td><td class="num">−45.8 to +204.5</td></tr>
+            <tr><td>Tamil real PIC downsampled to Sanskrit’s 1.06 opts/sign, with NUMSIGN</td><td class="num">20</td><td class="num">+88.2 ± 10.7</td><td class="num">+88.8</td><td class="num">+66.0 to +106.5</td></tr>
+            <tr class="emph"><td class="hi">Tamil real PIC downsampled to 1.06 opts/sign, no NUMSIGN</td><td class="num">20</td><td class="num hi">+29.6 ± 9.6</td><td class="num">+31.4</td><td class="num">+11.1 to +42.5</td></tr>
+            <tr><td>Sanskrit, random <code>celems</code> at Tamil’s 2.52 opts/sign, with NUMSIGN</td><td class="num">20</td><td class="num">+30.3 ± 75.0</td><td class="num">+28.2</td><td class="num">−103.2 to +207.4</td></tr>
+            <tr class="emph"><td class="hi">Sanskrit, random <code>celems</code> at Tamil’s 2.52 opts/sign, no NUMSIGN</td><td class="num">20</td><td class="num hi">+55.8 ± 62.2</td><td class="num">+55.1</td><td class="num">−84.8 to +193.4</td></tr>
+            <tr><td>Same, no categories &amp; no NUMSIGN</td><td class="num">20</td><td class="num">−8.5 ± 61.3</td><td class="num">+14.9</td><td class="num">−161.3 to +114.6</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="t-s3" class="tab-panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Symmetrization Arm</th><th class="num">Draws</th><th class="num">Mean ± SD</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td class="hi">Sanskrit: 31 mislabeled prefixes retagged + 4 missing numbers added, real PIC</td><td class="num">1 (10 seeds)</td><td class="num">+16.2 ± 41.5</td><td>6/10 above control (up from −13.3, 4/10)</td></tr>
+            <tr><td>Same, no NUMSIGN, real PIC</td><td class="num">1 (10 seeds)</td><td class="num">+8.7 ± 46.4</td><td>5/10 above control</td></tr>
+            <tr class="emph"><td class="hi">Same, no NUMSIGN, random <code>celems</code> at 2.52 opts/sign</td><td class="num">20</td><td class="num hi">+56.4 ± 63.5</td><td>Range −88.1 to +195.6</td></tr>
+            <tr><td>Tamil: post-<code>clean()</code> unsplit to 57.1%, with NUMSIGN</td><td class="num">5</td><td class="num">+119.5 ± 47.8</td><td>Range +65.9 to +176.6 (preserves category tags &amp; loanword filter)</td></tr>
+            <tr class="emph"><td class="hi">Tamil: post-<code>clean()</code> unsplit to 57.1%, no NUMSIGN</td><td class="num">5</td><td class="num hi">+78.0 ± 53.6</td><td>Range +15.2 to +138.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="t-s4" class="tab-panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Bronze Age Hurrian (Monti 2017 · 1,026 names · no NUMSIGN · zero pictures)</th><th class="num">Single %</th><th class="num"><code>celems</code></th><th class="num">Mean ± SD</th><th class="num">Range</th></tr></thead>
+          <tbody>
+            <tr class="emph"><td class="hi">Hurrian (morph split <code>-</code>/<code>=</code>, 2 mechanical tags: <code>grammar_suffix</code> vs <code>other</code>)</td><td class="num">16.2%</td><td class="num">250</td><td class="num hi">+119.6 ± 103.8</td><td class="num">−23.1 to +328.3</td></tr>
+            <tr class="emph"><td class="hi">Hurrian (morph split <code>-</code>/<code>=</code>, zero categories <code>info={}</code>)</td><td class="num">16.2%</td><td class="num">250</td><td class="num hi">+67.1 ± 66.8</td><td class="num">−45.8 to +202.9</td></tr>
+            <tr><td>Hurrian (compound split <code>-</code> only, zero categories <code>info={}</code>)</td><td class="num">47.7%</td><td class="num">171</td><td class="num">+58.3 ± 48.3</td><td class="num">−50.0 to +151.7</td></tr>
+            <tr><td><em>Reference: Tamil real PIC, 23 categories, no NUMSIGN</em></td><td class="num">19.9%</td><td class="num">350</td><td class="num">+144.4 ± 127.9</td><td class="num">9/10 seeds</td></tr>
+            <tr><td><em>Reference: Tamil real PIC, zero categories, no NUMSIGN</em></td><td class="num">19.9%</td><td class="num">350</td><td class="num">+46.2 ± 105.1</td><td class="num">6/10 seeds</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="t-s5" class="tab-panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ur III Sumerian (951 length-matched ORACC texts · no NUMSIGN · real PIC)</th><th class="num">Old Tamil</th><th class="num">Vedic Sanskrit</th></tr></thead>
+          <tbody>
+            <tr><td>Closing colophon windows (<code>tail</code>), rank-frequency map</td><td class="num hi">+52.3 ± 62.1 (7/10)</td><td class="num">−2.6 ± 26.8 (6/10)</td></tr>
+            <tr class="emph"><td class="hi">Closing colophon windows (<code>tail</code>), 10 random sign maps</td><td class="num hi">+99.5 ± 115.6 (−32.5 to +409.0)</td><td class="num">+4.8 ± 25.6 (−46.4 to +30.3)</td></tr>
+            <tr><td>Opening ledger windows (<code>head</code>), rank-frequency map</td><td class="num hi">+53.1 ± 83.2 (8/10)</td><td class="num">+12.9 ± 21.6 (7/10)</td></tr>
+            <tr class="emph"><td class="hi">Opening ledger windows (<code>head</code>), 10 random sign maps</td><td class="num hi">+77.9 ± 62.4 (+11.6 to +233.0, 10/10 &gt; 0)</td><td class="num">−0.1 ± 23.8 (−27.5 to +46.0)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="t-s6" class="tab-panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Exact Picture Matches (<code>punmax=0</code>), Open Gibberish &amp; Corpus Checks</th><th class="num">Mean ± SD</th><th class="num">&gt; 0</th><th>Diagnostic Finding</th></tr></thead>
+          <tbody>
+            <tr><td class="hi"><code>REP-1</code> Exact-only (<code>punmax=0</code>, with NUMSIGN) · Tamil</td><td class="num">+89.8 ± 41.7</td><td class="num">10/10</td><td>52 exact + 122 fuzzy slots (70.1% fuzzy); +61.8 is NUMSIGN alone</td></tr>
+            <tr><td><code>REP-1</code> Exact-only (<code>punmax=0</code>, with NUMSIGN) · Sanskrit</td><td class="num">+3.8 ± 43.4</td><td class="num">6/10</td><td>49 exact + 24 fuzzy slots (32.9% fuzzy)</td></tr>
+            <tr class="emph"><td class="hi"><code>REP-1</code> Exact-only (<code>punmax=0</code>, no NUMSIGN) · Tamil</td><td class="num hi">+12.4 ± 34.4</td><td class="num">7/10</td><td>Collapses by 94% once fuzzy puns &amp; NUMSIGN are removed</td></tr>
+            <tr class="emph"><td class="hi"><code>REP-1</code> Exact-only (<code>punmax=0</code>, no NUMSIGN) · Sanskrit</td><td class="num hi">+17.9 ± 51.0</td><td class="num">5/10</td><td><strong>Slightly exceeds Tamil</strong> on exact picture-word matches</td></tr>
+            <tr class="emph"><td class="hi">Pure synthetic gibberish (1,125 names, 222 <code>celems</code>, 3 tags, no NUM, N=20)</td><td class="num hi">+75.9 ± 128.8</td><td class="num">15/20</td><td>Range −117.1 to <strong>+349.3</strong> (100% open; zero real words)</td></tr>
+            <tr><td>Pure synthetic gibberish (zero categories <code>info={}</code>, no NUM, N=20)</td><td class="num">+27.0 ± 60.5</td><td class="num">13/20</td><td>Range −62.8 to +139.4</td></tr>
+            <tr><td class="hi"><code>L/R</code> direction fix (only reverse 1,306 <code>R/L</code>, preserve 35 <code>L/R</code>)</td><td class="num">+216.3 ± 99.1</td><td class="num">10/10</td><td>Sanskrit −21.8 ± 44.2 (4/10); Backwards Tamil <strong>+280.0 ± 89.5</strong> (10/10)</td></tr>
+            <tr><td class="hi">Clean ICIT corpus (<code>icit_corpus_raw.json</code>, 883 filtered seals)</td><td class="num">+141.6 ± 128.7</td><td class="num">9/10</td><td>Backwards Tamil <strong>+281.7 ± 93.4</strong> (10/10); 10 derangements <strong>+156.8 ± 72.2</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="t-s7" class="tab-panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Other Deposited Contests (<code>tests_archive.zip</code>)</th><th class="num">Old Tamil</th><th class="num">Rival Language</th><th>Diagnostic Finding</th></tr></thead>
+          <tbody>
+            <tr><td class="hi"><code>REP-3</code> Headline (seeds 20–29)</td><td class="num">+247.4 ± 98.6 (10/10)</td><td class="num">Akkadian −2.1 ± 34.2 (5/10)</td><td>Tamil 52 exact + 122 fuzzy vs Akkadian 17.8 exact + 16.3 fuzzy</td></tr>
+            <tr class="emph"><td class="hi"><code>REP-3</code> NUMSIGN only (0 picture signs)</td><td class="num hi">+52.8 ± 21.9 (10/10)</td><td class="num hi">Akkadian −33.8 ± 14.0 (0/10)</td><td><strong>86.6-point floor gap</strong> before any picture sign is decoded</td></tr>
+            <tr><td><code>REP-3</code> No NUMSIGN (<code>fixed={}</code>)</td><td class="num">+186.0 ± 114.1 (10/10)</td><td class="num">Akkadian +9.3 ± 15.1 (7/10)</td><td>Akkadian turns positive once NUMSIGN penalty is removed</td></tr>
+            <tr><td><code>REP-3</code> Backwards seals</td><td class="num">+223.6 ± 92.6 (10/10)</td><td class="num">—</td><td>Reversed seals remain 10/10 positive</td></tr>
+            <tr class="emph"><td class="hi"><code>REP-3</code> Exact-only (<code>punmax=0</code>, no NUMSIGN)</td><td class="num hi">+15.9 ± 34.3 (7/10)</td><td class="num hi">Akkadian +9.9 ± 13.5 (8/10)</td><td>Akkadian beats control in <strong>more seeds</strong> (8/10 vs 7/10) with 3× fewer options</td></tr>
+            <tr><td class="hi"><code>X-MUNDA-CONTEST</code> Headline (100 rounds)</td><td class="num">+89.4 ± 64.7 (96/100)</td><td class="num">Munda +7.2 ± 15.9 (73/100)</td><td>Tamil 5.6 exact + 23.1 fuzzy vs Munda 7.0 exact + 8.0 fuzzy</td></tr>
+            <tr class="emph"><td class="hi"><code>X-MUNDA-CONTEST</code> Exact-only (<code>punmax=0</code>, no NUMSIGN)</td><td class="num hi">+2.7 ± 3.7 (82/100)</td><td class="num hi">Munda +3.9 ± 4.0 (84/100)</td><td><strong>Munda beats Tamil</strong> on exact picture-word matches</td></tr>
+            <tr class="emph"><td class="hi"><code>X-MUNDA-CONTEST</code> Drop ONE fuzzy pun (<code>740</code> <em>kuṭam</em>→<em>kuṭi</em>)</td><td class="num hi">+1.6 ± 67.7 (56/100)</td><td class="num">—</td><td><strong>98.2% collapse</strong> (+89.4 → +1.6, below Munda’s +7.2) leaving all other 27.7 options intact</td></tr>
+            <tr><td><code>X-MUNDA-CONTEST</code> Backwards seals (100 rounds)</td><td class="num">+12.2 ± 56.2 (71/100)</td><td class="num">Munda +13.9 ± 17.8 (78/100)</td><td>—</td></tr>
+            <tr><td><code>X-MUNDA-CONTEST</code> 10 picture derangements (20 rds each)</td><td class="num">+45.5 ± 43.1</td><td class="num">—</td><td>Range +1.0 to +103.2</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="t-x7" class="tab-panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>§8.3 “Structural Fit” (<code>X6</code>/<code>X7</code> · 1,827 seals &amp; tablets)</th><th class="num">Active Signs</th><th class="num">vs Global (≤1% / ≤7.5%)</th><th class="num">vs PosShuf (≤1% / ≤7.5%)</th></tr></thead>
+          <tbody>
+            <tr><td class="hi">Raj X7 Headline (Real Indus, <code>CTX=CUR</code>, 20 global shuffles)</td><td class="num">124</td><td class="num hi">25.0% / 52.4% (27 strong, 25 line)</td><td class="num">19.4% / 54.0% (22 strong, 30 line)</td></tr>
+            <tr class="emph"><td class="hi">Zero neighbors (Real Indus, <code>CTX=GAP</code>, no pre-filled CUR)</td><td class="num">124</td><td class="num hi">4.0% / 13.7% (5 strong, 11 line)</td><td class="num">— (25.1% of total own-reading gain)</td></tr>
+            <tr><td>Fake collocations (20 position-preserving shuffles vs global)</td><td class="num">124</td><td class="num">3.9 ± 2.1 strong words</td><td class="num">— (28.2% of total own-reading gain)</td></tr>
+            <tr><td>Reference (10 shuffles): Raj <code>CUR</code> on Real Indus</td><td class="num">124</td><td class="num">24.2% (30) / 54.0% (67)</td><td class="num">21.0% (26) / 53.2% (66)</td></tr>
+            <tr class="emph"><td class="hi">Ur III Sumerian + 2-sweep greedy fit (Raj’s 91 words, 0 pictures)</td><td class="num">90</td><td class="num hi">42.2% (38) / 78.9% (71)</td><td class="num hi">41.1% (37) / 77.8% (70)</td></tr>
+            <tr class="emph"><td class="hi">Ur III Sumerian (fit half 1, X7 on HELD-OUT half 2, 0 pictures)</td><td class="num">91</td><td class="num hi">36.3% (33) / 67.0% (61)</td><td class="num hi">34.1% (31) / 63.7% (58)</td></tr>
+            <tr class="emph"><td class="hi">Backwards Indus + 2-sweep greedy fit (Raj’s 91 words, 0 pictures)</td><td class="num">87</td><td class="num hi">33.3% (29) / 78.2% (68)</td><td class="num hi">32.2% (28) / 73.6% (64)</td></tr>
+            <tr><td class="hi">Backwards Indus (fit half 1, X7 on HELD-OUT half 2, 0 pictures)</td><td class="num">88</td><td class="num">25.0% (22) / 48.9% (43)</td><td class="num">22.7% (20) / 53.4% (47)</td></tr>
+            <tr><td>Ur III Sumerian + 3 random Tamil words/sign (0 pictures)</td><td class="num">92</td><td class="num">4.3% (4) / 48.9% (45)</td><td class="num">5.4% (5) / 47.8% (44)</td></tr>
+            <tr><td>Real Indus + 3 random Tamil words/sign (0 pictures)</td><td class="num">92</td><td class="num">6.5% (6) / 42.4% (39)</td><td class="num">7.6% (7) / 40.2% (37)</td></tr>
+            <tr class="emph"><td class="hi">Raj <code>X7/groups.json</code> picture-line audit (<code>p=0</code> vs <code>p=1</code>)</td><td class="num">81 words</td><td class="num hi">18/27 (66.7%) strong have <code>p=0</code></td><td class="num hi"><code>p=0</code> strong 47.4% vs <code>p=1</code> 20.9% (2.26×)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="t-seeds" class="tab-panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th class="num">Seed</th><th class="num">Tamil Real</th><th class="num">Tamil Null</th><th class="num">Tamil Δ</th><th class="num">Raj RESULT.md</th><th class="num">Sanskrit Real</th><th class="num">Sanskrit Null</th><th class="num">Sanskrit Δ</th><th class="num">Raj RESULT.md</th></tr></thead>
+          <tbody>
+            <tr><td class="num">0</td><td class="num">+217.05</td><td class="num">+113.22</td><td class="num hi">+103.8</td><td class="num">+104</td><td class="num">−27.96</td><td class="num">−21.55</td><td class="num">−6.4</td><td class="num">−6</td></tr>
+            <tr><td class="num">1</td><td class="num">+210.52</td><td class="num">−27.00</td><td class="num hi">+237.5</td><td class="num">+238</td><td class="num">−79.46</td><td class="num">−33.90</td><td class="num">−45.6</td><td class="num">−46</td></tr>
+            <tr><td class="num">2</td><td class="num">+192.07</td><td class="num">+33.88</td><td class="num hi">+158.2</td><td class="num">+158</td><td class="num">+13.17</td><td class="num">−13.39</td><td class="num">+26.6</td><td class="num">+27</td></tr>
+            <tr><td class="num">3</td><td class="num">+222.71</td><td class="num">−32.31</td><td class="num hi">+255.0</td><td class="num">+255</td><td class="num">−44.79</td><td class="num">+21.29</td><td class="num">−66.1</td><td class="num">−66</td></tr>
+            <tr><td class="num">4</td><td class="num">+243.05</td><td class="num">+50.66</td><td class="num hi">+192.4</td><td class="num">+192</td><td class="num">+21.15</td><td class="num">+34.12</td><td class="num">−13.0</td><td class="num">−13</td></tr>
+            <tr><td class="num">5</td><td class="num">+120.85</td><td class="num">−123.59</td><td class="num hi">+244.4</td><td class="num">+244</td><td class="num">+19.68</td><td class="num">−24.79</td><td class="num">+44.5</td><td class="num">+44</td></tr>
+            <tr><td class="num">6</td><td class="num">+258.76</td><td class="num">+73.43</td><td class="num hi">+185.3</td><td class="num">+185</td><td class="num">+14.61</td><td class="num">−31.18</td><td class="num">+45.8</td><td class="num">+46</td></tr>
+            <tr><td class="num">7</td><td class="num">+308.94</td><td class="num">+133.05</td><td class="num hi">+175.9</td><td class="num">+176</td><td class="num">−35.45</td><td class="num">+24.39</td><td class="num">−59.8</td><td class="num">−60</td></tr>
+            <tr><td class="num">8</td><td class="num">+221.26</td><td class="num">−265.69</td><td class="num hi">+487.0</td><td class="num">+487</td><td class="num">−8.07</td><td class="num">+60.20</td><td class="num">−68.3</td><td class="num">−68</td></tr>
+            <tr><td class="num">9</td><td class="num">+145.41</td><td class="num">−45.18</td><td class="num hi">+190.6</td><td class="num">+191</td><td class="num">−37.95</td><td class="num">−47.07</td><td class="num">+9.1</td><td class="num">+9</td></tr>
+            <tr class="emph"><td class="num hi">Mean</td><td class="num">+214.1</td><td class="num">−9.0</td><td class="num hi">+223.0 ± 103.0</td><td class="num">+223 ± 103</td><td class="num">−16.5</td><td class="num">−3.2</td><td class="num">−13.3 ± 44.7</td><td class="num">−13 ± 45</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPLICATE -->
+  <section id="replicate">
+    <div class="kicker">Section 05 · Open Replication</div>
+    <h2>Reproduce every figure on your own machine</h2>
+    <p class="sec-intro">
+      Standard Python 3 library only—zero third-party dependencies. <code>scripts/reproduce.py</code> fetches Raj 2026’s Zenodo deposit (CC BY 4.0) and pins <code>yajnadevam/lipi</code>’s <code>inscriptions.csv</code> against its exact SHA-256 checksum, then runs Test 1B, the initial controls, and Suites 1, 2, 3, and 5 (using the bundled CC BY-SA 3.0 Ur III Sumerian sequences from ORACC ePSD2).
+    </p>
+
+    <div class="code-box">
+      <button class="copy-btn" data-copy="cmd-block">Copy</button>
+      <pre id="cmd-block">git clone https://github.com/tdimino/raj-2026-indus-audit.git
+cd raj-2026-indus-audit
+
+# Run Test 1B, REP-1, REP-3, X-MUNDA-CONTEST, exact punmax=0, open synthetic gibberish &amp; Ur III
+python3 scripts/reproduce.py
+
+# Also fetch statistics.zip (~47 MB) and run the §8.3 X7 Structural Fit audit
+python3 scripts/reproduce.py --with-x7
+
+# Optional: include Suite 4 using a local Monti 2017 Hurrian JSONL
+python3 scripts/reproduce.py --hurrian /path/to/monti_2017.jsonl</pre>
+    </div>
+
+    <h3>Provenance &amp; Licensing</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Resource</th><th>Source / Checksum</th><th>Redistribution</th></tr></thead>
+        <tbody>
+          <tr><td class="hi">Raj 2026 (v0.7) <code>tests_archive.zip</code></td><td>Zenodo DOI <code>10.5281/zenodo.24383779</code> · REP-1 plan SHA-256 <code>50a6ecf0…c985</code></td><td>Fetched on run (CC BY 4.0)</td></tr>
+          <tr><td class="hi">Raj 2026 (v0.7) <code>statistics.zip</code></td><td>Zenodo DOI <code>10.5281/zenodo.24383779</code> · <code>v06_lines/</code> (§8.3 X6/X7)</td><td>Fetched on <code>--with-x7</code> (CC BY 4.0)</td></tr>
+          <tr><td class="hi">Indus corpus (<code>inscriptions.csv</code>)</td><td><code>yajnadevam/lipi</code> @ <code>fc8813a</code> · SHA-256 <code>b8dcb325…5ee4</code></td><td>Fetched on run; never redistributed</td></tr>
+          <tr><td class="hi">Ur III Sumerian control</td><td>ORACC ePSD2 <code>admin/ur3</code> (4,994 texts, GDL sign sequences)</td><td>Bundled in <code>data/ur3_gdl_sequences.json.gz</code> (CC BY-SA 3.0)</td></tr>
+          <tr><td class="hi">Hurrian personal names</td><td>Monti 2017 (1,026 distinct clean names)</td><td>All rights reserved; pass locally via <code>--hurrian</code></td></tr>
+          <tr><td class="hi">Audit scripts &amp; report</td><td>di Mino &amp; Claude (2026-11-30)</td><td>Scripts MIT · Prose &amp; figures CC BY 4.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer>
+    <span>Tom di Mino · Indus Script Audit (2026-11-29)</span>
+    <span><a href="https://github.com/tdimino/raj-2026-indus-audit" target="_blank" rel="noopener">github.com/tdimino/raj-2026-indus-audit</a></span>
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-size card preview">
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+// Render clean horizontal diverging SVG bar charts
+function drawBarChart(targetId, rows, opts) {
+  const W = 980, rowH = 44, padT = 10, padB = 34, labelW = 370, valW = 86;
+  const plotW = W - labelW - valW;
+  const minV = opts.min, maxV = opts.max;
+  const scaleX = v => labelW + ((v - minV) / (maxV - minV)) * plotW;
+  const zeroX = scaleX(0);
+  const H = padT + rows.length * rowH + padB;
+
+  const ticks = opts.ticks || [-100, 0, 100, 200, 300];
+  let svg = `<svg class="bar-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.aria}">`;
+
+  // Grid lines and axis labels
+  ticks.forEach(t => {
+    const x = scaleX(t).toFixed(1);
+    const isZero = t === 0;
+    svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="${isZero ? 'rgba(255,255,255,0.38)' : 'rgba(255,255,255,0.08)'}" stroke-width="${isZero ? 1.5 : 1}"/>`;
+    svg += `<text x="${x}" y="${H - 10}" text-anchor="middle" fill="#85858a" font-family="var(--sans)" font-size="11.5">${opts.suffix ? t + opts.suffix : (t > 0 ? '+' + t : t)}</text>`;
+  });
+
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  rows.forEach((r, i) => {
+    const y = padT + i * rowH;
+    const cy = y + rowH / 2;
+    const bx = r.v >= 0 ? zeroX : scaleX(r.v);
+    const bw = Math.max(2, Math.abs(scaleX(r.v) - zeroX));
+    const fill = r.highlight ? '#eaeaea' : (r.v < 0 ? '#5c6068' : '#8e929b');
+    const txtColor = r.highlight ? '#eaeaea' : '#b4b4b8';
+
+    // Row label
+    svg += `<text x="${labelW - 16}" y="${cy + 4}" text-anchor="end" fill="${txtColor}" font-family="var(--sans)" font-size="13.5" font-weight="${r.highlight ? 500 : 400}">${esc(r.label)}</text>`;
+    // Bar
+    svg += `<rect x="${bx.toFixed(1)}" y="${(cy - 11).toFixed(1)}" width="${bw.toFixed(1)}" height="22" rx="2" fill="${fill}"/>`;
+    // Value label
+    const vx = W - 6;
+    const signStr = opts.suffix ? `${r.v.toFixed(1)}${opts.suffix}` : (r.v > 0 ? `+${r.v.toFixed(1)}` : r.v.toFixed(1));
+    svg += `<text x="${vx}" y="${cy + 4}" text-anchor="end" fill="${txtColor}" font-family="var(--serif)" font-size="15.5" font-weight="400">${signStr}</text>`;
+  });
+
+  svg += '</svg>';
+  document.getElementById(targetId).innerHTML = svg;
+}
+
+drawBarChart('chart1', [
+  { label: 'Headline Tamil (real pictures)', v: 223.0, highlight: false },
+  { label: 'Tamil · 30 picture derangements (8% overlap)', v: 237.9, highlight: true },
+  { label: 'Tamil · 20 random name-part draws (no pictures)', v: 253.7, highlight: true },
+  { label: 'Tamil · Indus seals read BACKWARDS', v: 307.2, highlight: true },
+  { label: 'Headline Sanskrit (real pictures)', v: -13.3, highlight: false },
+  { label: 'Sanskrit · Indus seals read BACKWARDS', v: -97.4, highlight: false }
+], { min: -120, max: 340, ticks: [-100, 0, 100, 200, 300], aria: 'Bar chart comparing headline scores against picture derangements, random name parts, and backwards seals' });
+
+drawBarChart('chart2', [
+  { label: 'NUMSIGN only (0 picture signs) · Tamil', v: 61.8, highlight: true },
+  { label: 'NUMSIGN only (0 picture signs) · Sanskrit', v: -18.1, highlight: false },
+  { label: 'No NUMSIGN · Tamil boundary (<s> / </s>, 95.8%)', v: 138.3, highlight: true },
+  { label: 'No NUMSIGN · Tamil internal sign pairs (4.2%)', v: 6.1, highlight: false },
+  { label: 'No NUMSIGN & no 23 categories · Tamil (6/10)', v: 46.2, highlight: false },
+  { label: 'Option parity (no NUMSIGN) · Tamil at 1.1 opts', v: 29.6, highlight: false },
+  { label: 'Option parity (no NUMSIGN) · Sanskrit at 2.5 opts', v: 55.8, highlight: true }
+], { min: -40, max: 160, ticks: [-25, 0, 50, 100, 150], aria: 'Bar chart decomposing NUMSIGN baseline, edge placement, category ablation, and option-count parity' });
+
+drawBarChart('chart3', [
+  { label: 'Indus seals · Tamil (real PIC, 23 categories)', v: 144.4, highlight: false },
+  { label: 'Indus seals · Hurrian (no PIC, 2 mechanical tags)', v: 119.6, highlight: true },
+  { label: 'Indus seals · Hurrian (no PIC, zero categories)', v: 67.1, highlight: true },
+  { label: 'Indus seals · Tamil (real PIC, zero categories)', v: 46.2, highlight: false },
+  { label: 'Ur III Sumerian (tail, 10 rand maps) · Tamil', v: 99.5, highlight: true },
+  { label: 'Ur III Sumerian (tail, 10 rand maps) · Sanskrit', v: 4.8, highlight: false },
+  { label: 'Ur III Sumerian (head, 10 rand maps) · Tamil', v: 77.9, highlight: true },
+  { label: 'Ur III Sumerian (head, 10 rand maps) · Sanskrit', v: -0.1, highlight: false }
+], { min: -20, max: 165, ticks: [0, 50, 100, 150], aria: 'Bar chart comparing Bronze Age Hurrian on Indus seals and Tamil vs Sanskrit on Ur III Sumerian clay tablets' });
+
+drawBarChart('chart4', [
+  { label: 'Raj X7 · Real Indus (CTX=CUR, <=7.5%)', v: 54.0, highlight: false },
+  { label: 'Raj X7 · Zero neighbors (CTX=GAP, <=7.5%)', v: 13.7, highlight: false },
+  { label: 'Ur III Sumerian · Greedy 91 words (<=7.5%)', v: 78.9, highlight: true },
+  { label: 'Ur III Sumerian · HELD-OUT 50/50 split (<=7.5%)', v: 67.0, highlight: true },
+  { label: 'Backwards Indus · Greedy 91 words (<=7.5%)', v: 78.2, highlight: true },
+  { label: 'Backwards Indus · HELD-OUT 50/50 split (<=7.5%)', v: 48.9, highlight: true },
+  { label: 'Ur III Sumerian · 3 random words/sign (<=7.5%)', v: 48.9, highlight: true }
+], { min: 0, max: 90, ticks: [0, 20, 40, 60, 80], suffix: '%', aria: 'Bar chart of X7 Structural Fit top-7.5% pass rates across Raj CUR, zero-neighbor ablation, Ur III Sumerian, and Backwards Indus' });
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Copy button
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const text = document.getElementById(btn.dataset.copy).textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const old = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = old; }, 1400);
+    });
+  });
+});
+
+// Lightbox
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lightbox-img');
+document.querySelectorAll('.card-item img').forEach(img => {
+  img.addEventListener('click', () => {
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lb.classList.add('open');
+  });
+});
+lb.addEventListener('click', () => lb.classList.remove('open'));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>

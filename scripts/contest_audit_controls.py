@@ -1,7 +1,7 @@
 """Extended audit controls for Raj 2026's language contest (REP-1, register M1).
 
 di Mino & Claude (2026-11-29). Reproduces Raj's contest.py math exactly (verified 0.0 diff on
-all 40 deposited real/null headline files), then runs five diagnostic suites:
+all 40 deposited REP-1 and 40 deposited REP-3 real/null headline files), then runs seven diagnostic suites:
 
   1. Baseline ablations: NUMSIGN-only (zero picture signs read), NO-NUMSIGN (fixed={}),
      backwards seals (reversed reading order), boundary vs internal bigram decomposition,
@@ -22,8 +22,9 @@ Prints and writes aggregate statistics only (no raw corpus sign sequences).
 
 Usage:
     python3 -I contest_audit_controls.py --rep1 <REP-1 folder> --lipi <inscriptions.csv> \
+        [--rep3 <REP-3 folder>] [--munda <X-MUNDA folder>] \
         [--sumerian data/ur3_gdl_sequences.json.gz] [--hurrian monti_2017.jsonl] \
-        [--out audit_controls_summary.json]
+        [--out work/audit_controls_summary.reproduced.json]
 """
 
 import argparse
@@ -648,8 +649,8 @@ def main():
     max_diff = 0.0
     for lang, hl in [("tamil", hl_tam), ("sanskrit", hl_skt)]:
         for s in SEEDS:
-            r0 = json.loads((rep1 / "outputs" / "headline" / f"{lang}_real_{s}.json").read_text())["heldout"]
-            n0 = json.loads((rep1 / "outputs" / "headline" / f"{lang}_null_{s}.json").read_text())["heldout"]
+            r0 = json.loads((rep1 / "outputs" / "headline" / f"{lang}_real_{s}.json").read_text(encoding="utf-8"))["heldout"]
+            n0 = json.loads((rep1 / "outputs" / "headline" / f"{lang}_null_{s}.json").read_text(encoding="utf-8"))["heldout"]
             max_diff = max(max_diff, abs(r0 - hl["per_seed_real"][s]), abs(n0 - hl["per_seed_null"][s]))
     assert max_diff == 0.0, f"Mismatch vs deposited headline: {max_diff}"
 
@@ -952,8 +953,8 @@ def main():
             rep3_diff = 0.0
             for lang, key in [("tamil", "headline_tamil"), ("akkadian", "headline_akkadian")]:
                 for idx_s, s in enumerate(s20):
-                    r0 = json.loads((rep3_out / f"{lang}_real_{s}.json").read_text())["heldout"]
-                    n0 = json.loads((rep3_out / f"{lang}_null_{s}.json").read_text())["heldout"]
+                    r0 = json.loads((rep3_out / f"{lang}_real_{s}.json").read_text(encoding="utf-8"))["heldout"]
+                    n0 = json.loads((rep3_out / f"{lang}_null_{s}.json").read_text(encoding="utf-8"))["heldout"]
                     rep3_diff = max(rep3_diff, abs(r0 - rep3_res[key]["per_seed_real"][idx_s]), abs(n0 - rep3_res[key]["per_seed_null"][idx_s]))
             assert rep3_diff == 0.0, f"Mismatch vs deposited REP-3 outputs: {rep3_diff}"
             print(f"  Verified REP-3 exact match vs 40 deposited files: max |diff| = {rep3_diff:.2f}", flush=True)
@@ -998,6 +999,7 @@ def main():
         summary["suite7_other_contests"] = suite7
 
     if out_json:
+        out_json.parent.mkdir(parents=True, exist_ok=True)
         out_json.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"\nWrote summary to {out_json}", flush=True)
 

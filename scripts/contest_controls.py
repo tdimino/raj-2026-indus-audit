@@ -25,8 +25,13 @@ SANSKRIT_SINGLE = 0.57  # Raj, REP-1 RESULT.md: "57% of the Sanskrit names are a
 
 
 def run(work: Path, cfg: Path, seed: int, mode: str, out: Path) -> float:
-    subprocess.run([sys.executable, "-I", str(work / "code" / "contest.py"), str(cfg), str(seed), mode, str(out)],
-                   check=True, capture_output=True, cwd=work)
+    proc = subprocess.run(
+        [sys.executable, "-I", str(work / "code" / "contest.py"), str(cfg), str(seed), mode, str(out)],
+        capture_output=True, text=True, cwd=work,
+    )
+    if proc.returncode != 0:
+        sys.stderr.write(proc.stderr or proc.stdout)
+        proc.check_returncode()
     lang = json.loads(cfg.read_text(encoding="utf-8"))["lang"]
     return json.loads((out / f"{lang}_{mode}_{seed}.json").read_text(encoding="utf-8"))["heldout"]
 
@@ -80,6 +85,11 @@ def unsplit_names(work: Path, seed: int) -> str:
 
 
 def main(rep1: Path, lipi: Path, work: Path) -> None:
+    rep1 = rep1.resolve()
+    lipi = lipi.resolve()
+    work = work.resolve()
+    if work in (Path("/"), Path.cwd().resolve(), Path(__file__).resolve().parent.parent):
+        sys.exit(f"Refusing to overwrite protected work directory: {work}")
     if work.exists():
         shutil.rmtree(work)
     shutil.copytree(rep1, work, ignore=shutil.ignore_patterns("__pycache__", "outputs", "step0"))
@@ -97,4 +107,6 @@ def main(rep1: Path, lipi: Path, work: Path) -> None:
 
 
 if __name__ == "__main__":
+    if len(sys.argv) != 4 or sys.argv[1] in ("-h", "--help"):
+        sys.exit("Usage: python3 -I scripts/contest_controls.py <REP-1 folder> <lipi inscriptions.csv> <work dir>")
     main(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]))

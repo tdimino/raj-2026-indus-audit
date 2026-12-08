@@ -533,6 +533,7 @@ def main():
         "picture_line_audit": pic_audit,
     }
     if args.out:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"\nWrote X7 audit summary to {args.out}", flush=True)
 

@@ -5,13 +5,15 @@
 **Target:** Siva Raj, with Claude (Anthropic), *Indus Script Read as Early Dravidian, with AI Assistance*, v0.7 (19 Nov 2026), Zenodo DOI `10.5281/zenodo.24383779` (`tests_archive.zip` → `REP-1_tamil_vs_sanskrit/`, `REP-3_akkadian/`, `X-MUNDA-CONTEST_tamil_vs_munda/`; and `statistics.zip` → `v06_lines/`).  
 **Corpus policy:** Counts and aggregate statistics only; no raw ICIT/lipi sign sequences are reproduced.
 
+> **Version note (Dec 2026):** This report audits **v0.7** (`19 Nov 2026`). In **v0.8–v0.9.1** (`2–3 Dec 2026`, DOI `10.5281/zenodo.24811580`), Raj withdrew the picture-match claim from §6 and replaced `REP-1`/`REP-3` with the 6-language shuffled-picture **Pattern Match Test**, while leaving §8.3 `X7` (`statistics.zip`) unchanged. For the v0.7 → v0.9.1 diff and the v0.9.1 Pattern Match Test audit, see [V07_TO_V091_CHANGES.md](V07_TO_V091_CHANGES.md) and [V09_PATTERN_MATCH_AUDIT.md](V09_PATTERN_MATCH_AUDIT.md).
+
 ---
 
 ## 1. Executive Summary
 
 Raj 2026’s central statistical argument for Dravidian affiliation in §6 (`REP-1`, register `M1`) is a language contest on 951 Indus seals: Old Tamil names score **`+223.0 ± 103.0`** (10/10 splits above scrambled names) while Vedic Sanskrit names score **`−13.3 ± 44.7`** (4/10). The paper attributes this gap to pictorial rebus fit (*“The things the signs depict are the things Tamil names are built from”*, p. 27) combined with Tamil name structure.
 
-We reproduced Raj’s deposited headline results **bit-for-bit** (`0.00` maximum absolute difference across all 40 deposited `real`/`null` seed outputs in `REP-1` and `REP-3`, and `0.000000` across all 203,732 deposited `x6_real` scores in §8.3 `X7`) and then ran seven suites of negative controls and ablations plus the §8.3 `X7` Structural Fit circularity audit ([scripts/contest_audit_controls.py](scripts/contest_audit_controls.py), [scripts/x7_structural_fit_audit.py](scripts/x7_structural_fit_audit.py); raw aggregate outputs in [data/audit_controls_summary.json](data/audit_controls_summary.json) and [data/x7_audit_summary.json](data/x7_audit_summary.json)).
+We reproduced Raj’s deposited headline results **bit-for-bit** (`0.00` maximum absolute difference across all 80 deposited `real`/`null` seed outputs—40 in `REP-1` and 40 in `REP-3`—and `0.000000` across all 203,732 deposited `x6_real` scores in §8.3 `X7`) and then ran seven suites of negative controls and ablations plus the §8.3 `X7` Structural Fit circularity audit ([scripts/contest_audit_controls.py](scripts/contest_audit_controls.py), [scripts/x7_structural_fit_audit.py](scripts/x7_structural_fit_audit.py); raw aggregate outputs in [data/audit_controls_summary.json](data/audit_controls_summary.json) and [data/x7_audit_summary.json](data/x7_audit_summary.json)).
 
 **Verdict:** Raj 2026’s language contest provides **no evidence that the Indus script encodes Dravidian**. Every claim made for the `+223` score fails its control:
 
@@ -21,12 +23,12 @@ We reproduced Raj’s deposited headline results **bit-for-bit** (`0.00` maximum
    - Eleven hardcoded number signs (`NUMSIGN`) alone give Tamil **`+61.8 ± 32.3` (10/10)** and put Sanskrit at **`−18.1 ± 13.8` (1/10)** with **zero** picture signs decoded (4 of 8 Sanskrit number words are absent from `parts_sanskrit.jsonl`).
    - Without `NUMSIGN`, **95.8%** of Tamil’s score comes from start/end boundaries (`+138.3` `<s>`/`</s>` edges vs **`+6.1`** internal sign-to-sign bigrams).
    - Removing both `NUMSIGN` and Raj’s 23 hand-labeled categories (`info={}`) collapses Tamil to **`+46.2 ± 105.1` (6/10)**—indistinguishable from noise.
-   - Matching per-sign candidate counts without `NUMSIGN` flips the contest: Tamil’s real `PIC` downsampled to Sanskrit’s 1.06 options/sign drops to **`+29.6 ± 9.6`**, while Sanskrit at Tamil’s 2.52 options/sign rises to **`+55.8 ± 62.2`** (max `+193.4`).
+   - Matching per-sign candidate counts without `NUMSIGN` flips the contest: Tamil’s real `PIC` capped per sign at `min(Tamil, Sanskrit)` (≤1.06 options/sign) drops to **`+29.6 ± 9.6`**, while Sanskrit at Tamil’s 2.52 options/sign rises to **`+55.8 ± 62.2`** (max `+193.4`).
 4. **An unrelated Bronze Age language scores like Tamil.** Running 1,026 attested Bronze Age **Hurrian** personal names (Monti 2017) on the Indus seals with zero picture words, no `NUMSIGN`, and Tamil’s 2.52 options/sign yields **`+119.6 ± 103.8`** (max `+328.3`) using only two mechanical tags from Monti’s punctuation (`=` suffix vs stem)—comparable to Tamil’s `+144.4` with real pictures and 23 categories. With zero categories, Hurrian (`+67.1 ± 66.8`) tracks Tamil under the identical setup (`+80.9 ± 71.5`) and beats Tamil’s real-picture no-category run (`+46.2`).
 5. **Tamil beats Sanskrit on Ur III Sumerian clay tablets.** Swapping the Indus seals for 951 length-matched Ur III Sumerian administrative sequences (ORACC ePSD2, no `NUMSIGN`, real Tamil and Sanskrit `PIC` tables) yields **Tamil `+99.5 ± 115.6` vs Sanskrit `+4.8 ± 25.6`** on closing colophon windows (10 random sign maps, max `+409.0`) and **Tamil `+77.9 ± 62.4` vs Sanskrit `−0.1 ± 23.8`** on opening ledger windows (**10 of 10 random sign maps positive**).
-6. **Exact picture-word matches (`punmax = 0.0`) collapse or flip all three contests, and §8.3 “Structural Fit” (`X7`) is circular.** Requiring exact picture-word matches without `NUMSIGN` leaves Tamil behind Sanskrit in `REP-1` (`+12.4` vs `+17.9`), behind Munda in `X-MUNDA-CONTEST` (`+2.7` vs `+3.9`; Tamil’s `+89.4` headline is driven by a single fuzzy pun on jar sign `740`, *kuṭam*→*kuṭi*), and behind Akkadian’s win rate in `REP-3` (`7/10` vs `8/10`, after an 86.6-point `NUMSIGN` floor gap). On Raj’s per-sign Structural Fit scorer (§8.3 `X7`, reproduced to `0.000000` across 203,732 scores), removing circular pre-filled neighbor readings (`CTX = GAP`) collapses strong words from `27 → 5`, while fitting Raj’s 91 Tamil words with zero pictures onto **Ur III Sumerian clay tablets** (fit on half 1, scored by `X7` on **held-out** half 2) yields **`36.3%` top-1% / `67.0%` top-7.5%**, beating Raj’s forward Indus table (`24.2%` / `54.0%`).
+6. **Exact picture-word matches (`punmax = 0.0`) collapse or flip all three contests, and §8.3 “Structural Fit” (`X7`) is circular.** Requiring exact picture-word matches without `NUMSIGN` leaves Tamil behind Sanskrit in `REP-1` (`+12.4` vs `+17.9`), behind Munda in `X-MUNDA-CONTEST` (`+2.7` vs `+3.9`; Tamil’s `+89.4` headline is driven by a single fuzzy pun on jar sign `740`, *kuṭam*→*kuṭi*), and behind Akkadian’s win rate in `REP-3` (`+15.9` [`7/10`] vs `+9.9` [`8/10`], after an 86.6-point `NUMSIGN` floor gap). On Raj’s per-sign Structural Fit scorer (§8.3 `X7`, reproduced to `0.000000` across 203,732 scores), removing circular pre-filled neighbor readings (`CTX = GAP`) collapses strong words from `27 → 5`, while fitting Raj’s 91 Tamil words with zero pictures onto **Ur III Sumerian clay tablets** (fit on half 1, scored by `X7` on **held-out** half 2) yields **`36.3%` top-1% / `67.0%` top-7.5%**, beating Raj’s forward Indus table (`24.2%` / `54.0%` 10-shuffle reference; `25.0%` / `52.4%` 20-shuffle headline).
 
-**Epistemic boundary:** Falsifying `REP-1` does **not** refute the Dravidian hypothesis for the Indus Valley Civilization. Early Dravidian remains a serious scholarly hypothesis on archaeological, genetic, and substrate/Meluhha grounds (Parpola, Mahadevan, Krishnamurti), but it remains unproven and receives zero statistical support from this contest.
+**Epistemic boundary:** Falsifying Raj 2026’s v0.7 language contests (`REP-1`, `REP-3`, `X-MUNDA-CONTEST`) and §8.3 `X7` scorer does **not** refute the Dravidian hypothesis for the Indus Valley Civilization. Early Dravidian remains a serious scholarly hypothesis on archaeological, genetic, and substrate/Meluhha grounds (Parpola, Mahadevan, Krishnamurti), but it remains unproven and receives zero statistical support from these tests.
 
 ---
 
@@ -36,10 +38,10 @@ We reproduced Raj’s deposited headline results **bit-for-bit** (`0.00` maximum
 
 | Asset | Source / Version | Verification |
 |---|---|---|
-| Methodology paper | `Indus_Methodology_v0.7.pdf` / `raj-2026-methodology-v0.7.txt` | DOI `10.5281/zenodo.24383779`; §6 quote verified at lines 987–988 |
+| Methodology paper | `Indus_Methodology_v0.7.pdf` | DOI `10.5281/zenodo.24383779`; §6 quote verified on p. 27 |
 | Language contest deposit | `tests_archive.zip` → `REP-1_tamil_vs_sanskrit/` | Plan SHA-256 `50a6ecf0ed3fe2ec0933c1c02e3ad04f339eee700aa70519c31c7cb11df6c985` |
-| Indus corpus (`inscriptions.csv`) | `yajnadevam/lipi` @ `fc8813a52e183d19c441631dc26c33a4dccbea39` | SHA-256 `b8dcb325…5ee4` (cross-checked against the clean ICIT corpus in §9.1) |
-| Bronze Age Hurrian onomasticon | Monti 2017 (*src_713*, optional local JSONL via `--hurrian`) | 3,632 rows; 1,026 distinct clean Hurrian names (open synthetic companion in Suite 6) |
+| Indus corpus (`inscriptions.csv`) | `yajnadevam/lipi` @ `fc8813a52e183d19c441631dc26c33a4dccbea39` | SHA-256 `b8dcb325…5ee4` (cross-checked against a local clean ICIT dump in §9.1) |
+| Bronze Age Hurrian onomasticon | Monti 2017 (optional local JSONL via `--hurrian`) | 3,632 rows; 1,026 distinct clean Hurrian names (open synthetic companion in Suite 6) |
 | Ur III Sumerian control corpus | [data/ur3_gdl_sequences.json.gz](data/ur3_gdl_sequences.json.gz) | 4,994 Ur III administrative texts (ORACC ePSD2 `admin/ur3`, 240,959 tokens) |
 
 ### 2.2 Corpus Filter & Test 1B Check
@@ -113,8 +115,8 @@ To test whether sign depictions drive Tamil’s score, we expanded the initial 3
 | Tamil, **random `celems`** (no pictures; 2.52 opts/sign, with `NUMSIGN`) | 20 | **+253.7 ± 116.8** | +254.5 | +51.1 to +480.4 | Beats real pictures by +30.7 |
 | Tamil, **random `celems`** (no pictures; 2.52 opts/sign, no `NUMSIGN`) | 20 | **+188.9 ± 104.4** | +195.2 | −16.1 to +381.8 | Beats real no-`NUMSIGN` pictures (+144.4) by +44.5 |
 | Tamil, **random `celems`** (no pictures, no categories, no `NUMSIGN`) | 20 | **+80.9 ± 71.5** | +95.2 | −45.8 to +204.5 | Beats real no-cat no-`NUMSIGN` pictures (+46.2) |
-| Tamil real `PIC` **downsampled to Sanskrit’s 1.06 opts/sign** (with `NUMSIGN`) | 20 | **+88.2 ± 10.7** | +88.8 | +66.0 to +106.5 | Only +26.4 above `+61.8` `NUMSIGN`-only floor |
-| Tamil real `PIC` **downsampled to Sanskrit’s 1.06 opts/sign** (no `NUMSIGN`) | 20 | **+29.6 ± 9.6** | +31.4 | +11.1 to +42.5 | Collapses by 87% from headline |
+| Tamil real `PIC` **capped per sign at `min(Tamil, Sanskrit)` (≤1.06 opts/sign)** (with `NUMSIGN`) | 20 | **+88.2 ± 10.7** | +88.8 | +66.0 to +106.5 | Only +26.4 above `+61.8` `NUMSIGN`-only floor |
+| Tamil real `PIC` **capped per sign at `min(Tamil, Sanskrit)` (≤1.06 opts/sign)** (no `NUMSIGN`) | 20 | **+29.6 ± 9.6** | +31.4 | +11.1 to +42.5 | Collapses 87% from headline (−79.5% vs no-`NUMSIGN` `+144.4`) |
 | Sanskrit, **random `celems` at Tamil’s 2.52 opts/sign** (with `NUMSIGN`) | 20 | **+30.3 ± 75.0** | +28.2 | −103.2 to +207.4 | Turns positive despite `−18.1` `NUMSIGN` penalty |
 | Sanskrit, **random `celems` at Tamil’s 2.52 opts/sign** (no `NUMSIGN`) | 20 | **+55.8 ± 62.2** | +55.1 | −84.8 to +193.4 | **Exceeds Tamil at 1.06 opts (`+29.6`)** |
 
@@ -135,7 +137,7 @@ To test whether sign depictions drive Tamil’s score, we expanded the initial 3
 | **Backwards seals** (all seals reversed, no `NUMSIGN`) | **+304.5 ± 92.3 (10/10)** | **+37.1 ± 29.2 (9/10)** | Reversed seals turn **Sanskrit 9/10 positive** |
 | **No category table (`info={}`)** (with `NUMSIGN`) | +62.4 ± 96.1 (8/10) | — | Hand-labeled categories account for ~72% of Tamil’s score |
 | **No category table (`info={}`)** (no `NUMSIGN`) | **+46.2 ± 105.1 (6/10)** | +8.4 ± 46.1 (6/10) | Statistically indistinguishable from zero (`t = 1.39`) |
-| **Position-preserving scramble** (within I/M/F/S slots, with `NUMSIGN`) | +131.5 ± 81.4 (9/10) | −22.7 ± 18.5 (1/10) | Reflects category-bigram & `NUMSIGN` asymmetry |
+| **Position-preserving scramble** *(supplementary offline check)* (within I/M/F/S slots, with `NUMSIGN`) | +131.5 ± 81.4 (9/10) | −22.7 ± 18.5 (1/10) | Reflects category-bigram & `NUMSIGN` asymmetry |
 
 **Why backwards seals score higher (`+307.2` vs `+223.0`):** Reversing every seal puts the most frequent closers (`740` 80.4% final, `520` 90.0% final) at seal-initial position. Because Tamil’s `PIC` actually holds more initial-heavy candidates (`artefact` 30, `landscape` 26, `quality_size` 24) than final-heavy ones (`place_word` 22, `grammar_suffix` 7), the greedy decoder finds *better* edge matches on reversed Indus seals than on forward seals. Simultaneously, Sanskrit’s mislabeled initial prefixes (`grammar_suffix`, 93.2% initial) align with the reversed seal openers, lifting no-`NUMSIGN` Sanskrit to `+37.1` (9/10). This refutes the hypothesis that `REP-1` measures Dravidian stem-plus-ending order.
 
@@ -216,7 +218,7 @@ As a 100% open, zero-private-data companion to Monti 2017 Hurrian (Suite 4), Sui
 Two corpus-level sensitivity checks confirm that neither `contest.py`’s unconditional reversal of 35 `L/R` seals nor `yajnadevam/lipi`’s 57 curator edits alter any conclusion:
 
 - **`L/R` direction fix** (reversing only the 1,306 `R/L` seals and preserving the 35 `L/R` seals): Headline Tamil `+216.3 ± 99.1` (10/10), Sanskrit `−21.8 ± 44.2` (4/10), Backwards Tamil **`+280.0 ± 89.5`** (10/10).
-- **Clean ICIT corpus** (`icit_corpus_raw.json`, 1,268 complete deduplicated `SEAL*` texts, 1,174 overlap with `lipi`, 883 texts after the `GAP <= 1` filter): Headline Tamil `+141.6 ± 128.7` (9/10), Sanskrit `+3.2 ± 37.5` (6/10), No-`NUMSIGN` Tamil `+89.3 ± 42.2` (10/10), Backwards Tamil **`+281.7 ± 93.4`** (10/10, nearly 2× forward), and 10 picture derangements average **`+156.8 ± 72.2`** (`[+42.4, +248.0]`, again exceeding the real picture list).
+- **Clean ICIT corpus** *(supplementary offline check using a local non-redistributable ICIT dump; 1,268 complete deduplicated `SEAL*` texts, 1,174 overlap with `lipi`, 883 texts after the `GAP <= 1` filter)*: Headline Tamil `+141.6 ± 128.7` (9/10), Sanskrit `+3.2 ± 37.5` (6/10), No-`NUMSIGN` Tamil `+89.3 ± 42.2` (10/10), Backwards Tamil **`+281.7 ± 93.4`** (10/10, nearly 2× forward), and 10 picture derangements average **`+156.8 ± 72.2`** (`[+42.4, +248.0]`, again exceeding the real picture list).
 
 ### 9.2 `REP-3_akkadian` (Tamil vs Akkadian, Seeds 20–29)
 
@@ -258,7 +260,7 @@ Using [scripts/x7_structural_fit_audit.py](scripts/x7_structural_fit_audit.py), 
 
 | `X7` Circularity Control (10 shuffles; zero picture words on controls) | Active signs | vs Global Shuffle (`≤1%` / `≤7.5%`) | vs Position-Preserving Shuffle (`≤1%` / `≤7.5%`) |
 |---|---:|---:|---:|
-| **Reference: Raj `CUR` on Real Indus** | 124 | `24.2%` (30) / `54.0%` (67) | `21.0%` (26) / `53.2%` (66) |
+| **Reference: Raj `CUR` on Real Indus** *(10-shuffle uniform-pool harness; 20-shuffle exact `X7/analyze.py` headline is `25.0%` / `52.4%`)* | 124 | `24.2%` (30) / `54.0%` (67) | `21.0%` (26) / `53.2%` (66) |
 | **Backwards Indus** + 2-sweep greedy fit (Raj’s 91 words) | 87 | **`33.3%` (29) / `78.2%` (68)** | **`32.2%` (28) / `73.6%` (64)** |
 | **Ur III Sumerian tablets** + 2-sweep greedy fit (Raj’s 91 words) | 90 | **`42.2%` (38) / `78.9%` (71)** | **`41.1%` (37) / `77.8%` (70)** |
 | **Real Indus** + greedy fit from **3 random Tamil words/sign** | 92 | `6.5%` (6) / `42.4%` (39) | `7.6%` (7) / `40.2%` (37) |
@@ -266,7 +268,7 @@ Using [scripts/x7_structural_fit_audit.py](scripts/x7_structural_fit_audit.py), 
 | **Ur III Sumerian (fit half 1, `X7` on HELD-OUT half 2)** | 91 | **`36.3%` (33) / `67.0%` (61)** | **`34.1%` (31) / `63.7%` (58)** |
 | **Backwards Indus (fit half 1, `X7` on HELD-OUT half 2)** | 88 | **`25.0%` (22) / `48.9%` (43)** | **`22.7%` (20) / `53.4%` (47)** |
 
-Reading **Ur III Sumerian administrative tablets** as Old Tamil with zero picture words—even when fit on half the tablets and evaluated by `X7` on the **held-out** half—produces **36.3% top-1% (“strong”) and 67.0% top-7.5% (“line”) signs**, beating Raj’s forward Indus readings (`24.2%` / `54.0%`). Reading **Indus texts backwards** on a 50/50 held-out split matches Raj (`25.0%` vs `24.2%`). Thus `X7` measures internal self-consistency of a bigram-fitted reading table (`CTX = CUR`), not Dravidian decipherment.
+Reading **Ur III Sumerian administrative tablets** as Old Tamil with zero picture words—even when fit on half the tablets and evaluated by `X7` on the **held-out** half—produces **36.3% top-1% (“strong”, 33 signs) and 67.0% top-7.5% (“line”, 61 signs)**, beating Raj’s forward Indus readings in both rate (`24.2%` / `54.0%` 10-shuffle reference; `25.0%` / `52.4%` 20-shuffle headline) and raw top-1% sign count (`33` vs `30`). Reading **Indus texts backwards** on a 50/50 held-out split matches Raj (`25.0%` vs `24.2%`). Thus `X7` measures internal self-consistency of a bigram-fitted reading table (`CTX = CUR`), not Dravidian decipherment.
 
 4. **Pre-empting the search-freedom objection (`X7/groups.json` `p = 0` vs `p = 1` audit):** A natural objection to the 91-word greedy control above is that 91 words per sign affords more search freedom than a picture-constrained shortlist (compare the 3 random words/sign rows: `42.4%–48.9%` at `≤7.5%` but `4.3%–6.5%` at `≤1%`). Inspecting Raj’s own deposited `X7/groups.json` shows that **`current_v05.json` was not picture-constrained either**:
    - **18 of Raj’s 27 “strong” (`≤1%`) words (`66.7%`) have `p = 0` (no picture-line support)**—including all three of `plan_X7.md`’s own control words (`valai`, `kuṭa`, `kaṭal`).
@@ -280,39 +282,51 @@ Reading **Ur III Sumerian administrative tablets** as Old Tamil with zero pictur
 
 ### 10.1 What Any Future Language Contest Must Pass
 
-Following Ringe (1992), Kessler (2001), and the negative-control standards of our companion Aegean and Indus computational-linguistics suites, any corpus-level language-identification scorer on the Indus script must demonstrate **all four** properties before its score can be interpreted as linguistic evidence:
+Following Ringe (1992, *On Calculating the Factor of Chance in Language Comparison*, APS), Kessler (2001, *The Significance of Word Lists*, CSLI), and the negative-control standards of our companion Aegean and Indus computational-linguistics suites, any corpus-level language-identification scorer on the Indus script must demonstrate **all four** properties before its score can be interpreted as linguistic evidence:
 
 1. **Picture-derangement sensitivity:** True sign-to-picture pairings must significantly outperform full derangements (`p < 0.01` over ≥ 30 derangements) and cardinality-matched random candidate draws.
 2. **Directional & internal-syntax specificity:** Forward reading order must beat reversed reading order, and held-out gain must survive a **position-preserving null** (scrambling within initial/medial/final slots) with `<s>`/`</s>` boundary terms separated from internal sign-to-sign bigrams.
 3. **Strict input symmetry:** Equal segmentation granularity, equal candidate-set cardinality per sign, ablated or symmetrically populated `NUMSIGN` tables, and either no hand-labeled semantic categories (`info={}`) or an identically constructed mechanical schema across languages.
 4. **Negative controls on rivals and corpora:** Unrelated typologically similar languages (e.g., Hurrian, Kassite, Elamite) must not match the target language’s score under equalized inputs, and the target language must not beat rivals on non-Indus logographic corpora (e.g., Ur III Sumerian).
 
-### 10.2 Reproducing Every Number
+### 10.2 Reproducing the Automated Audit Suite
 
 ```bash
 # One-command replication (fetches Zenodo tests_archive.zip + pinned lipi CSV,
-# verifies SHA-256, and runs Test 1B + initial controls + Suites 1–3 and 5–7)
+# verifies checksums, and runs Test 1B + initial controls + Suites 1–3 and 5–7)
 python3 scripts/reproduce.py
 
 # Also fetch statistics.zip (~47 MB) and run the §8.3 X7 Structural Fit audit:
 python3 scripts/reproduce.py --with-x7
 
+# Run only the v0.9.1 Pattern Match Test audit (Zenodo 24811580 ~23 MB):
+python3 scripts/reproduce.py --only-v09
+
+# Run everything (v0.7 + §8.3 X7 + v0.9.1):
+python3 scripts/reproduce.py --with-x7 --with-v09
+
 # To also run Suite 4 with a local Monti 2017 Hurrian JSONL:
 python3 scripts/reproduce.py --hurrian /path/to/monti_2017.jsonl
 ```
 
+*Note on supplementary offline checks:* All rows in `data/audit_controls_summary.json`, `data/x7_audit_summary.json`, and `data/v09_pattern_match_summary.json` are reproduced directly by `scripts/reproduce.py`. Three supplementary v0.7 sensitivity notes in this report—the 8.1% mean derangement overlap (§4), the position-preserving scramble row (§5), and the clean ICIT corpus cross-check (§9.1, which requires a non-redistributable local ICIT dump)—were run offline and are not emitted by `reproduce.py`.
+
 ### 10.3 Files in This Repository
 
-- [AUDIT_REPORT.md](AUDIT_REPORT.md)—this full evidence report
+- [AUDIT_REPORT.md](AUDIT_REPORT.md)—this full v0.7 & §8.3 `X7` evidence report
+- [V09_PATTERN_MATCH_AUDIT.md](V09_PATTERN_MATCH_AUDIT.md)—v0.9.1 Pattern Match Test technical addendum (Slides 10–11)
+- [V07_TO_V091_CHANGES.md](V07_TO_V091_CHANGES.md)—concise change map from v0.7 to v0.9.1
 - [README.md](README.md)—concise overview and quick-start replication guide
 - [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md), [GEMINI.md](GEMINI.md)—exact agent replication & verification guides
 - [docs/index.html](docs/index.html)—interactive static documentation site (GitHub Pages)
-- [scripts/reproduce.py](scripts/reproduce.py)—one-command pinned fetcher, SHA-256 verifier, and runner
+- [scripts/reproduce.py](scripts/reproduce.py)—one-command pinned fetcher, checksum verifier, and runner
 - [scripts/pair_test.py](scripts/pair_test.py)—independent Test 1B reproduction
 - [scripts/contest_controls.py](scripts/contest_controls.py)—exact `REP-1` rerun + initial 3-shuffle and unsplit controls
 - [scripts/contest_audit_controls.py](scripts/contest_audit_controls.py)—extended 7-suite language-contest audit script
 - [scripts/x7_structural_fit_audit.py](scripts/x7_structural_fit_audit.py)—§8.3 `X6`/`X7` Structural Fit replication and circularity audit
-- [data/audit_controls_summary.json](data/audit_controls_summary.json)—complete aggregate JSON output from all 7 contest suites
+- [scripts/v09_pattern_match_audit.py](scripts/v09_pattern_match_audit.py)—v0.9.1 Pattern Match Test replication and negative-control audit
+- [data/audit_controls_summary.json](data/audit_controls_summary.json)—complete aggregate JSON output from all 7 v0.7 contest suites
 - [data/x7_audit_summary.json](data/x7_audit_summary.json)—complete aggregate JSON output from the §8.3 `X7` Structural Fit audit
+- [data/v09_pattern_match_summary.json](data/v09_pattern_match_summary.json)—complete aggregate JSON output from the v0.9.1 Pattern Match Test audit
 - [data/ur3_gdl_sequences.json.gz](data/ur3_gdl_sequences.json.gz)—compact Ur III Sumerian GDL sign sequences (ORACC ePSD2 `admin/ur3`, CC BY-SA 3.0)
-- [docs/cards/](docs/cards/)—4-card X visual summary series (`2000 × 1125` PNGs)
+- [docs/cards/](docs/cards/)—4-card v0.7 `REP-1` visual summary series (`2000 × 1125` PNGs)

@@ -1,0 +1,815 @@
+{
+  "provenance": {
+    "target_paper": "Raj (2026), Indus Script Read as Early Dravidian, with AI Assistance, v0.9.1",
+    "zenodo_doi": "10.5281/zenodo.24811580",
+    "concept_doi": "10.5281/zenodo.23717285",
+    "baseline_max_abs_diff": 0.0,
+    "deals": 20,
+    "seeds_per_deal": 10
+  },
+  "indus_arms": {
+    "baseline_v09": {
+      "old_tamil": {
+        "mean": 269.3,
+        "min": 98.7,
+        "max": 431.3,
+        "pos": 20,
+        "n_deals": 20,
+        "bnd": 154.0,
+        "int": 115.3,
+        "pic_mean_opts": 2.96
+      },
+      "old_japanese": {
+        "mean": 87.5,
+        "min": -53.8,
+        "max": 240.9,
+        "pos": 17,
+        "n_deals": 20,
+        "bnd": 40.4,
+        "int": 47.1,
+        "pic_mean_opts": 4.17
+      },
+      "finnish": {
+        "mean": 48.6,
+        "min": -17.5,
+        "max": 115.6,
+        "pos": 19,
+        "n_deals": 20,
+        "bnd": 27.0,
+        "int": 21.6,
+        "pic_mean_opts": 0.55
+      },
+      "akkadian": {
+        "mean": 35.8,
+        "min": -37.2,
+        "max": 282.2,
+        "pos": 9,
+        "n_deals": 20,
+        "bnd": 44.1,
+        "int": -8.4,
+        "pic_mean_opts": 0.52
+      },
+      "sumerian": {
+        "mean": 35.1,
+        "min": -144.5,
+        "max": 171.4,
+        "pos": 15,
+        "n_deals": 20,
+        "bnd": 28.6,
+        "int": 6.5,
+        "pic_mean_opts": 1.19
+      },
+      "vedic_sanskrit": {
+        "mean": 14.9,
+        "min": -78.8,
+        "max": 178.1,
+        "pos": 12,
+        "n_deals": 20,
+        "bnd": 9.2,
+        "int": 5.7,
+        "pic_mean_opts": 1.06
+      }
+    },
+    "reversed_seals": {
+      "old_tamil": {
+        "mean": -13.6,
+        "min": -138.7,
+        "max": 95.8,
+        "pos": 11,
+        "n_deals": 20,
+        "bnd": -117.5,
+        "int": 103.9,
+        "pic_mean_opts": 2.96
+      },
+      "old_japanese": {
+        "mean": 115.7,
+        "min": -7.1,
+        "max": 247.0,
+        "pos": 19,
+        "n_deals": 20,
+        "bnd": 59.3,
+        "int": 56.4,
+        "pic_mean_opts": 4.17
+      },
+      "finnish": {
+        "mean": -1.6,
+        "min": -67.0,
+        "max": 107.9,
+        "pos": 7,
+        "n_deals": 20,
+        "bnd": -14.7,
+        "int": 13.2,
+        "pic_mean_opts": 0.55
+      },
+      "akkadian": {
+        "mean": 12.8,
+        "min": -39.1,
+        "max": 142.6,
+        "pos": 8,
+        "n_deals": 20,
+        "bnd": 25.5,
+        "int": -12.7,
+        "pic_mean_opts": 0.52
+      },
+      "sumerian": {
+        "mean": -16.9,
+        "min": -97.6,
+        "max": 127.2,
+        "pos": 5,
+        "n_deals": 20,
+        "bnd": -12.8,
+        "int": -4.1,
+        "pic_mean_opts": 1.19
+      },
+      "vedic_sanskrit": {
+        "mean": -99.5,
+        "min": -176.3,
+        "max": -24.0,
+        "pos": 0,
+        "n_deals": 20,
+        "bnd": -119.3,
+        "int": 19.8,
+        "pic_mean_opts": 1.06
+      }
+    },
+    "reversed_seals_no_numsign": {
+      "old_tamil": {
+        "mean": 203.2,
+        "min": 59.1,
+        "max": 355.3,
+        "pos": 20,
+        "n_deals": 20,
+        "bnd": 153.7,
+        "int": 49.5,
+        "pic_mean_opts": 2.97
+      },
+      "old_japanese": {
+        "mean": 129.0,
+        "min": 24.1,
+        "max": 300.0,
+        "pos": 20,
+        "n_deals": 20,
+        "bnd": 93.2,
+        "int": 35.8,
+        "pic_mean_opts": 4.51
+      },
+      "finnish": {
+        "mean": 34.4,
+        "min": -34.3,
+        "max": 148.6,
+        "pos": 17,
+        "n_deals": 20,
+        "bnd": 31.9,
+        "int": 2.5,
+        "pic_mean_opts": 0.55
+      },
+      "akkadian": {
+        "mean": 64.1,
+        "min": 19.0,
+        "max": 196.9,
+        "pos": 20,
+        "n_deals": 20,
+        "bnd": 63.6,
+        "int": 0.5,
+        "pic_mean_opts": 0.52
+      },
+      "sumerian": {
+        "mean": 34.7,
+        "min": -52.1,
+        "max": 136.6,
+        "pos": 15,
+        "n_deals": 20,
+        "bnd": 25.6,
+        "int": 9.1,
+        "pic_mean_opts": 1.23
+      },
+      "vedic_sanskrit": {
+        "mean": 22.8,
+        "min": -32.2,
+        "max": 108.2,
+        "pos": 12,
+        "n_deals": 20,
+        "bnd": 17.9,
+        "int": 4.9,
+        "pic_mean_opts": 1.07
+      }
+    },
+    "numsign_only": {
+      "old_tamil": {
+        "mean": 10.1,
+        "min": 10.1,
+        "max": 10.1,
+        "pos": 1,
+        "n_deals": 1,
+        "bnd": 11.0,
+        "int": -0.9,
+        "pic_mean_opts": 0.0
+      },
+      "old_japanese": {
+        "mean": -35.9,
+        "min": -35.9,
+        "max": -35.9,
+        "pos": 0,
+        "n_deals": 1,
+        "bnd": -29.2,
+        "int": -6.7,
+        "pic_mean_opts": 0.0
+      },
+      "finnish": {
+        "mean": 18.9,
+        "min": 18.9,
+        "max": 18.9,
+        "pos": 1,
+        "n_deals": 1,
+        "bnd": 7.1,
+        "int": 11.8,
+        "pic_mean_opts": 0.0
+      },
+      "akkadian": {
+        "mean": -34.3,
+        "min": -34.3,
+        "max": -34.3,
+        "pos": 0,
+        "n_deals": 1,
+        "bnd": -18.1,
+        "int": -16.2,
+        "pic_mean_opts": 0.0
+      },
+      "sumerian": {
+        "mean": -4.1,
+        "min": -4.1,
+        "max": -4.1,
+        "pos": 0,
+        "n_deals": 1,
+        "bnd": 2.5,
+        "int": -6.6,
+        "pic_mean_opts": 0.0
+      },
+      "vedic_sanskrit": {
+        "mean": -18.1,
+        "min": -18.1,
+        "max": -18.1,
+        "pos": 0,
+        "n_deals": 1,
+        "bnd": -6.7,
+        "int": -11.5,
+        "pic_mean_opts": 0.0
+      }
+    },
+    "no_numsign": {
+      "old_tamil": {
+        "mean": 208.7,
+        "min": 33.4,
+        "max": 395.6,
+        "pos": 20,
+        "n_deals": 20,
+        "bnd": 157.7,
+        "int": 51.0,
+        "pic_mean_opts": 2.97
+      },
+      "old_japanese": {
+        "mean": 97.0,
+        "min": -46.3,
+        "max": 250.6,
+        "pos": 18,
+        "n_deals": 20,
+        "bnd": 62.0,
+        "int": 35.1,
+        "pic_mean_opts": 4.51
+      },
+      "finnish": {
+        "mean": 27.6,
+        "min": -41.0,
+        "max": 97.3,
+        "pos": 18,
+        "n_deals": 20,
+        "bnd": 24.5,
+        "int": 3.1,
+        "pic_mean_opts": 0.55
+      },
+      "akkadian": {
+        "mean": 67.0,
+        "min": -11.5,
+        "max": 299.7,
+        "pos": 19,
+        "n_deals": 20,
+        "bnd": 64.5,
+        "int": 2.5,
+        "pic_mean_opts": 0.52
+      },
+      "sumerian": {
+        "mean": 40.4,
+        "min": -164.9,
+        "max": 211.1,
+        "pos": 17,
+        "n_deals": 20,
+        "bnd": 21.4,
+        "int": 19.0,
+        "pic_mean_opts": 1.23
+      },
+      "vedic_sanskrit": {
+        "mean": 23.8,
+        "min": -50.1,
+        "max": 154.8,
+        "pos": 15,
+        "n_deals": 20,
+        "bnd": 22.4,
+        "int": 1.4,
+        "pic_mean_opts": 1.07
+      }
+    },
+    "no_cats_keep_numsign": {
+      "old_tamil": {
+        "mean": 142.4,
+        "min": 42.5,
+        "max": 230.6,
+        "pos": 20,
+        "n_deals": 20,
+        "bnd": 137.0,
+        "int": 5.3,
+        "pic_mean_opts": 2.96
+      },
+      "old_japanese": {
+        "mean": 52.0,
+        "min": -55.1,
+        "max": 217.7,
+        "pos": 16,
+        "n_deals": 20,
+        "bnd": 63.1,
+        "int": -11.2,
+        "pic_mean_opts": 4.17
+      },
+      "finnish": {
+        "mean": 26.0,
+        "min": -21.3,
+        "max": 89.8,
+        "pos": 17,
+        "n_deals": 20,
+        "bnd": 27.2,
+        "int": -1.2,
+        "pic_mean_opts": 0.55
+      },
+      "akkadian": {
+        "mean": 49.8,
+        "min": 12.4,
+        "max": 134.1,
+        "pos": 20,
+        "n_deals": 20,
+        "bnd": 51.3,
+        "int": -1.5,
+        "pic_mean_opts": 0.52
+      },
+      "sumerian": {
+        "mean": 42.9,
+        "min": -61.7,
+        "max": 153.9,
+        "pos": 15,
+        "n_deals": 20,
+        "bnd": 29.9,
+        "int": 13.0,
+        "pic_mean_opts": 1.19
+      },
+      "vedic_sanskrit": {
+        "mean": 9.5,
+        "min": -54.3,
+        "max": 115.0,
+        "pos": 12,
+        "n_deals": 20,
+        "bnd": 16.2,
+        "int": -6.7,
+        "pic_mean_opts": 1.06
+      }
+    },
+    "no_cats_no_numsign": {
+      "old_tamil": {
+        "mean": 119.5,
+        "min": 6.1,
+        "max": 219.1,
+        "pos": 20,
+        "n_deals": 20,
+        "bnd": 122.0,
+        "int": -2.5,
+        "pic_mean_opts": 2.97
+      },
+      "old_japanese": {
+        "mean": 78.6,
+        "min": -5.3,
+        "max": 226.0,
+        "pos": 19,
+        "n_deals": 20,
+        "bnd": 79.3,
+        "int": -0.7,
+        "pic_mean_opts": 4.51
+      },
+      "finnish": {
+        "mean": 26.7,
+        "min": -29.0,
+        "max": 91.5,
+        "pos": 17,
+        "n_deals": 20,
+        "bnd": 26.8,
+        "int": -0.1,
+        "pic_mean_opts": 0.55
+      },
+      "akkadian": {
+        "mean": 50.0,
+        "min": 13.5,
+        "max": 137.2,
+        "pos": 20,
+        "n_deals": 20,
+        "bnd": 51.4,
+        "int": -1.5,
+        "pic_mean_opts": 0.52
+      },
+      "sumerian": {
+        "mean": 48.8,
+        "min": -63.2,
+        "max": 154.9,
+        "pos": 15,
+        "n_deals": 20,
+        "bnd": 37.9,
+        "int": 10.9,
+        "pic_mean_opts": 1.23
+      },
+      "vedic_sanskrit": {
+        "mean": 14.7,
+        "min": -42.9,
+        "max": 146.6,
+        "pos": 14,
+        "n_deals": 20,
+        "bnd": 16.2,
+        "int": -1.5,
+        "pic_mean_opts": 1.07
+      }
+    },
+    "exact_pun0_no_numsign": {
+      "old_tamil": {
+        "mean": 51.6,
+        "min": -45.7,
+        "max": 159.3,
+        "pos": 18,
+        "n_deals": 20,
+        "bnd": 40.9,
+        "int": 10.7,
+        "pic_mean_opts": 0.83
+      },
+      "old_japanese": {
+        "mean": 97.5,
+        "min": -33.9,
+        "max": 241.1,
+        "pos": 17,
+        "n_deals": 20,
+        "bnd": 91.9,
+        "int": 5.6,
+        "pic_mean_opts": 1.84
+      },
+      "finnish": {
+        "mean": 26.2,
+        "min": -42.2,
+        "max": 93.6,
+        "pos": 18,
+        "n_deals": 20,
+        "bnd": 23.4,
+        "int": 2.8,
+        "pic_mean_opts": 0.48
+      },
+      "akkadian": {
+        "mean": 47.0,
+        "min": -1.7,
+        "max": 285.6,
+        "pos": 19,
+        "n_deals": 20,
+        "bnd": 47.1,
+        "int": 0.0,
+        "pic_mean_opts": 0.26
+      },
+      "sumerian": {
+        "mean": 65.6,
+        "min": -23.1,
+        "max": 211.2,
+        "pos": 18,
+        "n_deals": 20,
+        "bnd": 46.3,
+        "int": 19.3,
+        "pic_mean_opts": 0.99
+      },
+      "vedic_sanskrit": {
+        "mean": 22.7,
+        "min": -12.1,
+        "max": 169.6,
+        "pos": 17,
+        "n_deals": 20,
+        "bnd": 21.0,
+        "int": 1.7,
+        "pic_mean_opts": 0.72
+      }
+    },
+    "exact_pun0_no_cats_no_numsign": {
+      "old_tamil": {
+        "mean": 31.9,
+        "min": -20.1,
+        "max": 85.7,
+        "pos": 17,
+        "n_deals": 20,
+        "bnd": 32.8,
+        "int": -0.9,
+        "pic_mean_opts": 0.83
+      },
+      "old_japanese": {
+        "mean": 87.3,
+        "min": -14.9,
+        "max": 183.9,
+        "pos": 19,
+        "n_deals": 20,
+        "bnd": 87.9,
+        "int": -0.6,
+        "pic_mean_opts": 1.84
+      },
+      "finnish": {
+        "mean": 28.1,
+        "min": -22.8,
+        "max": 105.0,
+        "pos": 17,
+        "n_deals": 20,
+        "bnd": 28.5,
+        "int": -0.4,
+        "pic_mean_opts": 0.48
+      },
+      "akkadian": {
+        "mean": 28.5,
+        "min": -0.1,
+        "max": 123.5,
+        "pos": 19,
+        "n_deals": 20,
+        "bnd": 28.8,
+        "int": -0.3,
+        "pic_mean_opts": 0.26
+      },
+      "sumerian": {
+        "mean": 51.6,
+        "min": -40.5,
+        "max": 151.3,
+        "pos": 18,
+        "n_deals": 20,
+        "bnd": 40.4,
+        "int": 11.3,
+        "pic_mean_opts": 0.99
+      },
+      "vedic_sanskrit": {
+        "mean": 17.8,
+        "min": -16.6,
+        "max": 145.1,
+        "pos": 13,
+        "n_deals": 20,
+        "bnd": 18.5,
+        "int": -0.7,
+        "pic_mean_opts": 0.72
+      }
+    }
+  },
+  "clean_ablation_tamil_drop_pct": 88.2,
+  "ur3_sumerian": {
+    "ur3_sumerian_head_no_numsign": {
+      "n_texts": 592,
+      "old_tamil": {
+        "mean": 57.3,
+        "pos": 20,
+        "n_deals": 20
+      },
+      "old_japanese": {
+        "mean": 37.8,
+        "pos": 19,
+        "n_deals": 20
+      },
+      "finnish": {
+        "mean": 6.3,
+        "pos": 16,
+        "n_deals": 20
+      },
+      "akkadian": {
+        "mean": 22.7,
+        "pos": 20,
+        "n_deals": 20
+      },
+      "sumerian": {
+        "mean": 2.4,
+        "pos": 10,
+        "n_deals": 20
+      },
+      "vedic_sanskrit": {
+        "mean": -0.3,
+        "pos": 12,
+        "n_deals": 20
+      }
+    },
+    "ur3_sumerian_tail_no_numsign": {
+      "n_texts": 576,
+      "old_tamil": {
+        "mean": 59.7,
+        "pos": 19,
+        "n_deals": 20
+      },
+      "old_japanese": {
+        "mean": 23.7,
+        "pos": 16,
+        "n_deals": 20
+      },
+      "finnish": {
+        "mean": 7.4,
+        "pos": 16,
+        "n_deals": 20
+      },
+      "akkadian": {
+        "mean": 18.6,
+        "pos": 18,
+        "n_deals": 20
+      },
+      "sumerian": {
+        "mean": 5.8,
+        "pos": 16,
+        "n_deals": 20
+      },
+      "vedic_sanskrit": {
+        "mean": 3.0,
+        "pos": 11,
+        "n_deals": 20
+      }
+    }
+  },
+  "input_diagnostics": {
+    "old_tamil": {
+      "names": 1174,
+      "nphon_dropped_chars": 2,
+      "nphon_total_chars": 12224,
+      "nphon_dropped_pct": 0.0,
+      "nphon_top_dropped": [
+        [
+          "ḵ",
+          1
+        ],
+        [
+          "…",
+          1
+        ]
+      ],
+      "numsign_words_present": 7,
+      "numsign_words_tagged_number": 7,
+      "numsign_words_total": 8,
+      "grammar_suffix_pos": {
+        "F": 196,
+        "M": 22,
+        "I": 2
+      },
+      "place_word_pos": {
+        "M": 11,
+        "F": 132,
+        "I": 5
+      }
+    },
+    "old_japanese": {
+      "names": 1119,
+      "nphon_dropped_chars": 284,
+      "nphon_total_chars": 11206,
+      "nphon_dropped_pct": 2.5,
+      "nphon_top_dropped": [
+        [
+          "w",
+          162
+        ],
+        [
+          "z",
+          64
+        ],
+        [
+          "f",
+          58
+        ]
+      ],
+      "numsign_words_present": 6,
+      "numsign_words_tagged_number": 1,
+      "numsign_words_total": 8,
+      "grammar_suffix_pos": {
+        "M": 1,
+        "F": 24
+      },
+      "place_word_pos": {
+        "M": 18,
+        "I": 16,
+        "F": 20
+      }
+    },
+    "finnish": {
+      "names": 1097,
+      "nphon_dropped_chars": 0,
+      "nphon_total_chars": 8721,
+      "nphon_dropped_pct": 0.0,
+      "nphon_top_dropped": [],
+      "numsign_words_present": 1,
+      "numsign_words_tagged_number": 0,
+      "numsign_words_total": 8,
+      "grammar_suffix_pos": {
+        "F": 191,
+        "M": 10
+      },
+      "place_word_pos": {
+        "F": 6,
+        "I": 1
+      }
+    },
+    "akkadian": {
+      "names": 1207,
+      "nphon_dropped_chars": 1246,
+      "nphon_total_chars": 10980,
+      "nphon_dropped_pct": 11.3,
+      "nphon_top_dropped": [
+        [
+          "š",
+          666
+        ],
+        [
+          "î",
+          135
+        ],
+        [
+          "w",
+          99
+        ],
+        [
+          "ḫ",
+          95
+        ],
+        [
+          "û",
+          91
+        ],
+        [
+          "q",
+          90
+        ],
+        [
+          "z",
+          59
+        ],
+        [
+          "ʾ",
+          9
+        ]
+      ],
+      "numsign_words_present": 0,
+      "numsign_words_tagged_number": 0,
+      "numsign_words_total": 8,
+      "grammar_suffix_pos": {
+        "M": 27,
+        "I": 86,
+        "F": 4
+      },
+      "place_word_pos": {
+        "F": 7
+      }
+    },
+    "sumerian": {
+      "names": 1018,
+      "nphon_dropped_chars": 130,
+      "nphon_total_chars": 7986,
+      "nphon_dropped_pct": 1.6,
+      "nphon_top_dropped": [
+        [
+          "z",
+          130
+        ]
+      ],
+      "numsign_words_present": 2,
+      "numsign_words_tagged_number": 1,
+      "numsign_words_total": 8,
+      "grammar_suffix_pos": {
+        "M": 16,
+        "F": 45,
+        "I": 5
+      },
+      "place_word_pos": {
+        "I": 75,
+        "F": 43,
+        "M": 29
+      }
+    },
+    "vedic_sanskrit": {
+      "names": 1367,
+      "nphon_dropped_chars": 0,
+      "nphon_total_chars": 10195,
+      "nphon_dropped_pct": 0.0,
+      "nphon_top_dropped": [],
+      "numsign_words_present": 4,
+      "numsign_words_tagged_number": 4,
+      "numsign_words_total": 8,
+      "grammar_suffix_pos": {
+        "I": 123,
+        "F": 4,
+        "M": 5
+      },
+      "place_word_pos": {
+        "I": 2,
+        "F": 17
+      }
+    }
+  }
+}

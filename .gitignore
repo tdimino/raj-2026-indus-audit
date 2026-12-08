@@ -1,4 +1,12 @@
 work/
 __pycache__/
 *.pyc
+*.pyo
 .DS_Store
+
+# Defensive guardrails against accidentally committing restricted third-party corpora
+inscriptions.csv
+tests_archive*.zip
+statistics.zip
+*monti*.jsonl
+icit_corpus_raw.json

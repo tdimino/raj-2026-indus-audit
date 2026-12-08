@@ -1,5 +1,7 @@
-Text, figures, and audit tables in this repository are licensed under
-Creative Commons Attribution 4.0 International (CC BY 4.0).
+Text, figures, web documentation (`docs/index.html`), and aggregate audit tables/JSON
+(`data/*.json`, `docs/*.json`) in this repository are licensed under
+Creative Commons Attribution 4.0 International (CC BY 4.0), except where third-party
+licenses are noted below.
 https://creativecommons.org/licenses/by/4.0/
 
 Python scripts in scripts/ are licensed under the MIT License:
@@ -26,9 +28,11 @@ SOFTWARE.
 
 Third-party data:
 - data/ur3_gdl_sequences.json.gz is derived from ORACC ePSD2 admin/ur3
-  (http://oracc.ub.uni-muenchen.de/json/epsd2-admin-ur3.zip), licensed under
-  CC BY-SA 3.0.
-- Raj 2026 (v0.7, DOI 10.5281/zenodo.24383779, CC BY 4.0) and yajnadevam/lipi
-  (commit fc8813a) are fetched by scripts/reproduce.py and not redistributed here.
+  (University of Pennsylvania; http://oracc.ub.uni-muenchen.de/json/epsd2-admin-ur3.zip),
+  licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/).
+- Raj 2026 v0.7 (DOI 10.5281/zenodo.24383779, CC BY 4.0), Raj 2026 v0.9.1
+  (DOI 10.5281/zenodo.24811580, CC BY 4.0; concept DOI 10.5281/zenodo.23717285), and
+  yajnadevam/lipi inscriptions.csv (commit fc8813a) are fetched by scripts/reproduce.py
+  and not redistributed here.
 - Monti 2017 (Hurrian personal names, all rights reserved) is cited for aggregate
   results only and not redistributed here.

@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""One-command independent replication of the Raj 2026 (v0.7, §8.3 X7 & v0.9.1) audit.
+"""One-command independent replication of the Raj 2026 (v0.7, §8.3 X7, v0.9.1 & Typology) audit.
 
 Downloads and checksum-verifies the pinned third-party inputs that are not redistributed here:
   1. Raj 2026 v0.7 tests_archive.zip from Zenodo (DOI 10.5281/zenodo.24383779, CC BY 4.0)
   2. yajnadevam/lipi inscriptions.csv at pinned commit fc8813a52e183d19c441631dc26c33a4dccbea39
      (verified against SHA-256 b8dcb325a2e2cd3cde12ac12e7a418b0348e45713c9ee28aad81b645d2ac5ee4)
   3. Optional (--with-x7): Raj 2026 v0.7 statistics.zip from Zenodo (~47 MB) for the §8.3 X7 audit
-  4. Optional (--with-v09 / --only-v09): Raj 2026 v0.9.1 tests_archive.zip from Zenodo
-     (DOI 10.5281/zenodo.24811580, ~23 MB) for the Pattern Match Test audit (Slides 10–11)
+  4. Optional (--with-v09 / --only-v09 / --with-typology / --only-typology): Raj 2026 v0.9.1
+     tests_archive.zip from Zenodo (DOI 10.5281/zenodo.24811580, ~23 MB) for the Pattern Match
+     Test (Slides 10–11) and Typology/Holdout (Tests T1–T5) audits
 
 Then runs:
   - scripts/pair_test.py (Test 1B worked example)
@@ -17,13 +18,15 @@ Then runs:
     L/R direction fix, REP-3 Akkadian, and X-MUNDA-CONTEST; pass --hurrian for Suite 4)
   - Optional (--with-x7): scripts/x7_structural_fit_audit.py (§8.3 X6/X7 structural fit audit)
   - Optional (--with-v09 / --only-v09): scripts/v09_pattern_match_audit.py (v0.9.1 Pattern Match Test audit)
+  - Optional (--with-typology / --only-typology): scripts/typology_and_holdout_audit.py
+    (5-test typology, Ventris-Kober alignment & geographic site-holdout audit)
 
 Standard library only. Writes fetched files into ./work/ (gitignored).
 
 Usage:
     python3 scripts/reproduce.py [--hurrian /path/to/monti_2017.jsonl] [--with-x7] [--with-v09]
-                                 [--only-v09] [--skip-initial]
-                                 [--out PATH] [--x7-out PATH] [--v09-out PATH]
+                                 [--only-v09] [--with-typology] [--only-typology] [--skip-initial]
+                                 [--out PATH] [--x7-out PATH] [--v09-out PATH] [--typology-out PATH]
 """
 import argparse
 import hashlib
@@ -121,10 +124,13 @@ def main():
     p.add_argument("--with-x7", action="store_true", help="Also fetch statistics.zip (~47 MB) and run the §8.3 X7 Structural Fit audit")
     p.add_argument("--with-v09", action="store_true", help="Also fetch v0.9.1 tests_archive.zip (~23 MB) and run the Pattern Match Test audit")
     p.add_argument("--only-v09", action="store_true", help="Run only the v0.9.1 Pattern Match Test audit (skip v0.7 and X7 suites)")
+    p.add_argument("--with-typology", action="store_true", help="Also run the 5-test typology & geographic site-holdout audit (uses v0.9.1 archive)")
+    p.add_argument("--only-typology", action="store_true", help="Run only the 5-test typology & geographic site-holdout audit")
     p.add_argument("--skip-initial", action="store_true", help="Skip pair_test.py and contest_controls.py")
     p.add_argument("--out", type=Path, default=WORK / "audit_controls_summary.reproduced.json")
     p.add_argument("--x7-out", type=Path, default=WORK / "x7_audit_summary.reproduced.json")
     p.add_argument("--v09-out", type=Path, default=WORK / "v09_pattern_match_summary.reproduced.json")
+    p.add_argument("--typology-out", type=Path, default=WORK / "typology_holdout_summary.reproduced.json")
     args = p.parse_args()
 
     WORK.mkdir(parents=True, exist_ok=True)
@@ -132,7 +138,10 @@ def main():
     download(LIPI_RAW_URL, lipi_csv)
     verify_checksum(lipi_csv, LIPI_SHA256, "sha256", "lipi inscriptions.csv")
 
-    if not args.only_v09:
+    only_mode = args.only_v09 or args.only_typology
+    if only_mode and args.with_x7:
+        p.error("--with-x7 cannot be combined with --only-v09 or --only-typology")
+    if not only_mode:
         archive_zip = WORK / "tests_archive.zip"
         download(ZENODO_TESTS_URL, archive_zip)
         verify_checksum(archive_zip, ZENODO_TESTS_MD5, "md5", "v0.7 tests_archive.zip")
@@ -181,7 +190,7 @@ def main():
             cmd.extend(["--hurrian", str(args.hurrian)])
         subprocess.run(cmd, check=True)
 
-    if args.with_x7 and not args.only_v09:
+    if args.with_x7 and not only_mode:
         print("\n=== Step 4: §8.3 Structural Fit (X6/X7) audit (x7_structural_fit_audit.py) ===")
         stats_zip = WORK / "statistics.zip"
         download(ZENODO_STATS_URL, stats_zip)
@@ -212,19 +221,22 @@ def main():
             check=True,
         )
 
-    if args.with_v09 or args.only_v09:
-        print("\n=== Step 5: v0.9.1 Pattern Match Test audit (v09_pattern_match_audit.py) ===")
+    need_v09_archive = args.with_v09 or args.only_v09 or args.with_typology or args.only_typology
+    if need_v09_archive:
         v09_zip = WORK / "tests_archive_v09.zip"
         download(ZENODO_V09_TESTS_URL, v09_zip)
         verify_checksum(v09_zip, ZENODO_V09_TESTS_MD5, "md5", "v0.9.1 tests_archive.zip")
         verify_checksum(v09_zip, ZENODO_V09_TESTS_SHA256, "sha256", "v0.9.1 tests_archive.zip")
-        pmt_found = find_dirs(WORK / "tests_archive_v09", "pattern_match_test")
+        pmt_found = [d for d in find_dirs(WORK / "tests_archive_v09", "pattern_match_test") if (d / "outputs" / "summary.txt").is_file()]
         if not pmt_found:
             print(f"Extracting pattern_match_test from {v09_zip}...")
             safe_extract(v09_zip, WORK / "tests_archive_v09", lambda m: "pattern_match_test/" in m)
-            pmt_found = find_dirs(WORK / "tests_archive_v09", "pattern_match_test")
+            pmt_found = [d for d in find_dirs(WORK / "tests_archive_v09", "pattern_match_test") if (d / "outputs" / "summary.txt").is_file()]
         if not pmt_found:
             sys.exit("Could not locate pattern_match_test inside tests_archive_v09.zip")
+
+    if args.with_v09 or args.only_v09:
+        print("\n=== Step 5: v0.9.1 Pattern Match Test audit (v09_pattern_match_audit.py) ===")
         subprocess.run(
             [
                 sys.executable, "-I", str(ROOT / "scripts" / "v09_pattern_match_audit.py"),
@@ -232,6 +244,20 @@ def main():
                 "--lipi", str(lipi_csv),
                 "--sumerian", str(ROOT / "data" / "ur3_gdl_sequences.json.gz"),
                 "--out", str(args.v09_out),
+            ],
+            check=True,
+        )
+
+    if args.with_typology or args.only_typology:
+        print("\n=== Step 6: Typology & Geographic Site-Holdout audit (typology_and_holdout_audit.py) ===")
+        subprocess.run(
+            [
+                sys.executable, "-I", str(ROOT / "scripts" / "typology_and_holdout_audit.py"),
+                "--pmt", str(pmt_found[0]),
+                "--v09-zip", str(v09_zip),
+                "--lipi", str(lipi_csv),
+                "--sumerian", str(ROOT / "data" / "ur3_gdl_sequences.json.gz"),
+                "--out", str(args.typology_out),
             ],
             check=True,
         )

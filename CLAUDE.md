@@ -1,10 +1,10 @@
 # Claude Code Instructions (`CLAUDE.md`)
 
-This repository holds an independent replication and negative-control audit of Siva Raj (with Claude) 2026—covering v0.7 (`REP-1`, `REP-3`, `X-MUNDA-CONTEST`, §8.3 `X7`, Zenodo DOI `10.5281/zenodo.24383779`) and v0.9.1 (`pattern_match_test/`, Zenodo DOI `10.5281/zenodo.24811580`; concept DOI `10.5281/zenodo.23717285`). The full agent replication specification lives in [AGENTS.md](AGENTS.md), and [V07_TO_V091_CHANGES.md](V07_TO_V091_CHANGES.md) summarizes the changes from v0.7 to v0.9.1.
+This repository holds an independent replication and negative-control audit of Siva Raj (with Claude) 2026—covering v0.7 (`REP-1`, `REP-3`, `X-MUNDA-CONTEST`, §8.3 `X7`, Zenodo DOI `10.5281/zenodo.24383779`), v0.9.1 (`pattern_match_test/`, Zenodo DOI `10.5281/zenodo.24811580`; concept DOI `10.5281/zenodo.23717285`), and the 5-test Typology & Site-Holdout suite ([TYPOLOGY_AND_HOLDOUT_AUDIT.md](TYPOLOGY_AND_HOLDOUT_AUDIT.md), `tests/T1–T5*.md`). The full agent replication specification lives in [AGENTS.md](AGENTS.md), and [V07_TO_V091_CHANGES.md](V07_TO_V091_CHANGES.md) summarizes the changes from v0.7 to v0.9.1.
 
 ## Quick Replication
 
-Requires Python 3.9+ (standard library only) and network access on the first run to fetch and checksum-verify Raj’s Zenodo deposits (v0.7 `24383779`, v0.9.1 `24811580`) and the pinned `yajnadevam/lipi` corpus (`fc8813a`, SHA-256 `b8dcb325a2e2cd3cde12ac12e7a418b0348e45713c9ee28aad81b645d2ac5ee4`). ORACC Ur III Sumerian sequences (`data/ur3_gdl_sequences.json.gz`, CC BY-SA 3.0) are bundled locally for Suite 5, `X7`, and v0.9.1.
+Requires Python 3.9+ (standard library only) and network access on the first run to fetch and checksum-verify Raj’s Zenodo deposits (v0.7 `24383779`, v0.9.1 `24811580`) and the pinned `yajnadevam/lipi` corpus (`fc8813a`, SHA-256 `b8dcb325a2e2cd3cde12ac12e7a418b0348e45713c9ee28aad81b645d2ac5ee4`). ORACC Ur III Sumerian sequences (`data/ur3_gdl_sequences.json.gz`, CC BY-SA 3.0) are bundled locally for Suite 5, `X7`, v0.9.1, and Typology T1–T5.
 
 ```bash
 # Run Test 1B, REP-1, REP-3, X-MUNDA-CONTEST, exact punmax=0, open synthetic gibberish & Ur III (~3–5 min)
@@ -16,8 +16,11 @@ python3 scripts/reproduce.py --with-x7
 # Run only the v0.9.1 Pattern Match Test audit (Zenodo 24811580 ~23 MB)
 python3 scripts/reproduce.py --only-v09
 
-# Run everything (v0.7 + §8.3 X7 + v0.9.1)
-python3 scripts/reproduce.py --with-x7 --with-v09
+# Run only the 5-test typology & geographic site-holdout suite (T1–T5)
+python3 scripts/reproduce.py --only-typology
+
+# Run everything (v0.7 + §8.3 X7 + v0.9.1 + Typology/Holdout T1–T5)
+python3 scripts/reproduce.py --with-x7 --with-v09 --with-typology
 
 # Or run only the extended audit suites (skipping pair_test.py and contest_controls.py)
 python3 scripts/reproduce.py --skip-initial
@@ -33,7 +36,7 @@ python3 scripts/reproduce.py --hurrian /path/to/monti_2017.jsonl
 ```bash
 python3 -c "
 import json, pathlib
-for name in ('audit_controls_summary.json', 'x7_audit_summary.json', 'v09_pattern_match_summary.json'):
+for name in ('audit_controls_summary.json', 'x7_audit_summary.json', 'v09_pattern_match_summary.json', 'typology_holdout_summary.json'):
     assert pathlib.Path('data', name).read_bytes() == pathlib.Path('docs', name).read_bytes(), f'docs/{name} out of sync'
 if pathlib.Path('work/audit_controls_summary.reproduced.json').is_file():
     ref = json.load(open('data/audit_controls_summary.json'))
@@ -46,6 +49,8 @@ if pathlib.Path('work/x7_audit_summary.reproduced.json').is_file():
     assert json.load(open('data/x7_audit_summary.json')) == json.load(open('work/x7_audit_summary.reproduced.json')), 'Mismatch in X7'
 if pathlib.Path('work/v09_pattern_match_summary.reproduced.json').is_file():
     assert json.load(open('data/v09_pattern_match_summary.json')) == json.load(open('work/v09_pattern_match_summary.reproduced.json')), 'Mismatch in v0.9.1'
+if pathlib.Path('work/typology_holdout_summary.reproduced.json').is_file():
+    assert json.load(open('data/typology_holdout_summary.json')) == json.load(open('work/typology_holdout_summary.reproduced.json')), 'Mismatch in typology'
 print('ALL PRESENT REPRODUCED OUTPUTS MATCH COMMITTED BASELINES BIT-FOR-BIT')
 "
 ```
@@ -72,6 +77,12 @@ python3 -I scripts/v09_pattern_match_audit.py \
     --lipi work/inscriptions.csv \
     --sumerian data/ur3_gdl_sequences.json.gz \
     --out work/v09_pattern_match_summary.reproduced.json
+python3 -I scripts/typology_and_holdout_audit.py \
+    --pmt work/tests_archive_v09/pattern_match_test \
+    --v09-zip work/tests_archive_v09.zip \
+    --lipi work/inscriptions.csv \
+    --sumerian data/ur3_gdl_sequences.json.gz \
+    --out work/typology_holdout_summary.reproduced.json
 ```
 
 ## Guardrails

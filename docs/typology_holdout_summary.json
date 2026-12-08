@@ -1,0 +1,1393 @@
+{
+  "provenance": {
+    "target_paper": "Raj (2026), Indus Script Read as Early Dravidian, with AI Assistance, v0.9.1",
+    "zenodo_doi": "10.5281/zenodo.24811580",
+    "concept_doi": "10.5281/zenodo.23717285",
+    "lipi_commit": "fc8813a52e183d19c441631dc26c33a4dccbea39",
+    "sign_readings_source": "tests_archive_v09.zip -> MEAN-UNIFORM_meaning_round/inputs/sign_readings_v0.6.csv + 3 v0.9 updates (370/371 katir, 072 kaṭampu)",
+    "indus_complete_texts": 1975,
+    "raj_readings_count": 151,
+    "raj_distinct_words": 105
+  },
+  "test1_entropy_partition": {
+    "n_texts": 1975,
+    "n_tokens": 8908,
+    "n_unique_signs": 585,
+    "position_slots": [
+      "I",
+      "M",
+      "F"
+    ],
+    "max_h_pos_bits": 1.585,
+    "core_signs_ge15": 96,
+    "core_coverage_pct": 82.9,
+    "raj_distinct_words": 105,
+    "regimes": {
+      "high_entropy_phonogram_like": {
+        "signs": 19,
+        "tokens": 1363,
+        "token_pct": 15.3,
+        "raj_assigned_signs": 19
+      },
+      "edge_locked_marker": {
+        "signs": 13,
+        "tokens": 2093,
+        "token_pct": 23.5,
+        "raj_assigned_signs": 13
+      },
+      "selective_logogram_like": {
+        "signs": 64,
+        "tokens": 3928,
+        "token_pct": 44.1,
+        "raj_assigned_signs": 60
+      }
+    },
+    "high_entropy_numsign_count": 4,
+    "high_entropy_non_numsign_count": 15,
+    "top_high_entropy_raj_signs": [
+      {
+        "sign": "032",
+        "count": 229,
+        "h_left": 4.58,
+        "h_right": 4.74,
+        "h_pos": 1.14,
+        "i_pct": 23.6,
+        "m_pct": 69.0,
+        "f_pct": 7.4,
+        "regime": "high_entropy_phonogram_like",
+        "is_numsign": true,
+        "raj_word": "iru"
+      },
+      {
+        "sign": "390",
+        "count": 168,
+        "h_left": 4.42,
+        "h_right": 3.15,
+        "h_pos": 1.31,
+        "i_pct": 7.7,
+        "m_pct": 49.4,
+        "f_pct": 42.9,
+        "regime": "high_entropy_phonogram_like",
+        "is_numsign": false,
+        "raj_word": "aṉ"
+      },
+      {
+        "sign": "031",
+        "count": 138,
+        "h_left": 4.54,
+        "h_right": 5.65,
+        "h_pos": 1.38,
+        "i_pct": 29.7,
+        "m_pct": 56.5,
+        "f_pct": 13.8,
+        "regime": "high_entropy_phonogram_like",
+        "is_numsign": true,
+        "raj_word": "oru"
+      },
+      {
+        "sign": "590",
+        "count": 119,
+        "h_left": 4.45,
+        "h_right": 3.5,
+        "h_pos": 1.17,
+        "i_pct": 21.8,
+        "m_pct": 68.9,
+        "f_pct": 9.2,
+        "regime": "high_entropy_phonogram_like",
+        "is_numsign": false,
+        "raj_word": "muruku"
+      },
+      {
+        "sign": "003",
+        "count": 107,
+        "h_left": 3.81,
+        "h_right": 4.66,
+        "h_pos": 1.2,
+        "i_pct": 33.6,
+        "m_pct": 60.7,
+        "f_pct": 5.6,
+        "regime": "high_entropy_phonogram_like",
+        "is_numsign": true,
+        "raj_word": "mū"
+      },
+      {
+        "sign": "368",
+        "count": 76,
+        "h_left": 4.71,
+        "h_right": 3.96,
+        "h_pos": 1.21,
+        "i_pct": 7.9,
+        "m_pct": 64.5,
+        "f_pct": 27.6,
+        "regime": "high_entropy_phonogram_like",
+        "is_numsign": false,
+        "raj_word": "koṭi"
+      },
+      {
+        "sign": "550",
+        "count": 70,
+        "h_left": 3.61,
+        "h_right": 3.28,
+        "h_pos": 1.32,
+        "i_pct": 38.6,
+        "m_pct": 52.9,
+        "f_pct": 8.6,
+        "regime": "high_entropy_phonogram_like",
+        "is_numsign": false,
+        "raj_word": "tuṭi"
+      },
+      {
+        "sign": "140",
+        "count": 64,
+        "h_left": 3.44,
+        "h_right": 5.03,
+        "h_pos": 1.27,
+        "i_pct": 42.2,
+        "m_pct": 51.6,
+        "f_pct": 6.2,
+        "regime": "high_entropy_phonogram_like",
+        "is_numsign": false,
+        "raj_word": "āy"
+      },
+      {
+        "sign": "004",
+        "count": 56,
+        "h_left": 3.33,
+        "h_right": 3.17,
+        "h_pos": 1.18,
+        "i_pct": 26.8,
+        "m_pct": 66.1,
+        "f_pct": 7.1,
+        "regime": "high_entropy_phonogram_like",
+        "is_numsign": true,
+        "raj_word": "nāl"
+      },
+      {
+        "sign": "700",
+        "count": 56,
+        "h_left": 3.81,
+        "h_right": 3.14,
+        "h_pos": 1.53,
+        "i_pct": 28.6,
+        "m_pct": 25.0,
+        "f_pct": 46.4,
+        "regime": "high_entropy_phonogram_like",
+        "is_numsign": false,
+        "raj_word": "kalam"
+      },
+      {
+        "sign": "125",
+        "count": 44,
+        "h_left": 3.88,
+        "h_right": 4.43,
+        "h_pos": 1.2,
+        "i_pct": 29.5,
+        "m_pct": 63.6,
+        "f_pct": 6.8,
+        "regime": "high_entropy_phonogram_like",
+        "is_numsign": false,
+        "raj_word": "vēḷ"
+      },
+      {
+        "sign": "142",
+        "count": 41,
+        "h_left": 3.69,
+        "h_right": 3.06,
+        "h_pos": 1.18,
+        "i_pct": 26.8,
+        "m_pct": 65.9,
+        "f_pct": 7.3,
+        "regime": "high_entropy_phonogram_like",
+        "is_numsign": false,
+        "raj_word": "kāvalaṉ"
+      }
+    ]
+  },
+  "test2_heaps_vocabulary_growth": {
+    "corpora": {
+      "indus_all_complete": {
+        "n_texts": 1975,
+        "n_tokens": 8908,
+        "v_types": 585,
+        "mean_len": 4.51,
+        "heaps_beta_to_1500": 0.538,
+        "heaps_beta_to_2500": 0.523,
+        "v_at_1500": 275.2,
+        "v_at_2500": 349.9,
+        "top69_cov_pct": 77.0,
+        "top150_cov_pct": 88.8,
+        "hapax_type_pct": 36.2,
+        "curve": {
+          "200": 93.1,
+          "500": 157.2,
+          "1000": 224.7,
+          "1500": 275.2,
+          "2000": 314.6,
+          "2500": 349.9
+        }
+      },
+      "indus_seals_only": {
+        "n_texts": 1351,
+        "n_tokens": 6541,
+        "v_types": 506,
+        "mean_len": 4.84,
+        "heaps_beta_to_1500": 0.547,
+        "heaps_beta_to_2500": 0.53,
+        "v_at_1500": 269.1,
+        "v_at_2500": 340.6,
+        "top69_cov_pct": 77.9,
+        "top150_cov_pct": 89.5,
+        "hapax_type_pct": 37.4,
+        "curve": {
+          "200": 89.5,
+          "500": 151.7,
+          "1000": 218.9,
+          "1500": 269.1,
+          "2000": 307.9,
+          "2500": 340.6
+        }
+      },
+      "indus_projected_raj_151_words": {
+        "n_texts": 1975,
+        "n_tokens": 8908,
+        "v_types": 540,
+        "mean_len": 4.51,
+        "heaps_beta_to_1500": 0.538,
+        "heaps_beta_to_2500": 0.527,
+        "v_at_1500": 243.2,
+        "v_at_2500": 313.1,
+        "top69_cov_pct": 82.4,
+        "top150_cov_pct": 91.4,
+        "hapax_type_pct": 38.1,
+        "curve": {
+          "200": 82.3,
+          "500": 138.2,
+          "1000": 198.0,
+          "1500": 243.2,
+          "2000": 279.9,
+          "2500": 313.1
+        }
+      },
+      "ur3_sumerian_indus_lengths_head": {
+        "n_texts": 1975,
+        "n_tokens": 8908,
+        "v_types": 483,
+        "mean_len": 4.51,
+        "heaps_beta_to_1500": 0.488,
+        "heaps_beta_to_2500": 0.464,
+        "v_at_1500": 252.5,
+        "v_at_2500": 307.3,
+        "top69_cov_pct": 75.0,
+        "top150_cov_pct": 90.1,
+        "hapax_type_pct": 31.5,
+        "curve": {
+          "200": 95.0,
+          "500": 154.8,
+          "1000": 214.8,
+          "1500": 252.5,
+          "2000": 282.6,
+          "2500": 307.3
+        }
+      },
+      "ur3_sumerian_indus_lengths_random": {
+        "n_texts": 1975,
+        "n_tokens": 8908,
+        "v_types": 557,
+        "mean_len": 4.51,
+        "heaps_beta_to_1500": 0.505,
+        "heaps_beta_to_2500": 0.476,
+        "v_at_1500": 312.2,
+        "v_at_2500": 377.6,
+        "top69_cov_pct": 64.8,
+        "top150_cov_pct": 83.2,
+        "hapax_type_pct": 25.9,
+        "curve": {
+          "200": 113.7,
+          "500": 189.8,
+          "1000": 266.5,
+          "1500": 312.2,
+          "2000": 350.6,
+          "2500": 377.6
+        }
+      },
+      "ur3_sumerian_full_corpus": {
+        "n_texts": 4994,
+        "n_tokens": 361019,
+        "v_types": 1112,
+        "mean_len": 72.29,
+        "heaps_beta_to_1500": 0.525,
+        "heaps_beta_to_2500": 0.5,
+        "v_at_1500": 290.6,
+        "v_at_2500": 356.8,
+        "top69_cov_pct": 61.2,
+        "top150_cov_pct": 80.7,
+        "hapax_type_pct": 12.3,
+        "curve": {
+          "200": 100.5,
+          "500": 175.3,
+          "1000": 240.5,
+          "1500": 290.6,
+          "2000": 331.0,
+          "2500": 356.8
+        }
+      },
+      "raj_old_tamil_clean_len_ge2": {
+        "n_texts": 882,
+        "n_tokens": 2364,
+        "v_types": 773,
+        "mean_len": 2.68,
+        "heaps_beta_to_1500": 0.709,
+        "heaps_beta_to_2500": null,
+        "v_at_1500": 584.8,
+        "v_at_2500": null,
+        "top69_cov_pct": 49.9,
+        "top150_cov_pct": 65.1,
+        "hapax_type_pct": 59.4,
+        "curve": {
+          "200": 140.8,
+          "500": 279.2,
+          "1000": 451.6,
+          "1500": 584.8,
+          "2000": 700.2
+        }
+      },
+      "raj_old_tamil_morphemes": {
+        "n_texts": 1174,
+        "n_tokens": 2764,
+        "v_types": 921,
+        "mean_len": 2.35,
+        "heaps_beta_to_1500": 0.734,
+        "heaps_beta_to_2500": 0.711,
+        "v_at_1500": 630.6,
+        "v_at_2500": 867.6,
+        "top69_cov_pct": 46.5,
+        "top150_cov_pct": 61.4,
+        "hapax_type_pct": 60.5,
+        "curve": {
+          "200": 144.2,
+          "500": 293.6,
+          "1000": 482.1,
+          "1500": 630.6,
+          "2000": 756.9,
+          "2500": 867.6
+        }
+      },
+      "raj_old_japanese_morphemes": {
+        "n_texts": 1119,
+        "n_tokens": 2835,
+        "v_types": 691,
+        "mean_len": 2.53,
+        "heaps_beta_to_1500": 0.669,
+        "heaps_beta_to_2500": 0.644,
+        "v_at_1500": 489.2,
+        "v_at_2500": 646.6,
+        "top69_cov_pct": 56.5,
+        "top150_cov_pct": 71.9,
+        "hapax_type_pct": 51.5,
+        "curve": {
+          "200": 127.6,
+          "500": 244.2,
+          "1000": 383.1,
+          "1500": 489.2,
+          "2000": 574.1,
+          "2500": 646.6
+        }
+      },
+      "raj_finnish_morphemes": {
+        "n_texts": 1097,
+        "n_tokens": 1760,
+        "v_types": 824,
+        "mean_len": 1.6,
+        "heaps_beta_to_1500": 0.798,
+        "heaps_beta_to_2500": null,
+        "v_at_1500": 727.7,
+        "v_at_2500": null,
+        "top69_cov_pct": 45.9,
+        "top150_cov_pct": 58.6,
+        "hapax_type_pct": 75.1,
+        "curve": {
+          "200": 145.7,
+          "500": 313.4,
+          "1000": 534.4,
+          "1500": 727.7
+        }
+      },
+      "raj_akkadian_morphemes": {
+        "n_texts": 1207,
+        "n_tokens": 2405,
+        "v_types": 505,
+        "mean_len": 1.99,
+        "heaps_beta_to_1500": 0.605,
+        "heaps_beta_to_2500": null,
+        "v_at_1500": 399.6,
+        "v_at_2500": null,
+        "top69_cov_pct": 62.7,
+        "top150_cov_pct": 79.0,
+        "hapax_type_pct": 48.9,
+        "curve": {
+          "200": 118.3,
+          "500": 216.7,
+          "1000": 322.3,
+          "1500": 399.6,
+          "2000": 461.6
+        }
+      },
+      "raj_sumerian_morphemes": {
+        "n_texts": 1018,
+        "n_tokens": 2252,
+        "v_types": 365,
+        "mean_len": 2.21,
+        "heaps_beta_to_1500": 0.553,
+        "heaps_beta_to_2500": null,
+        "v_at_1500": 310.1,
+        "v_at_2500": null,
+        "top69_cov_pct": 73.5,
+        "top150_cov_pct": 87.3,
+        "hapax_type_pct": 39.2,
+        "curve": {
+          "200": 102.2,
+          "500": 178.2,
+          "1000": 256.6,
+          "1500": 310.1,
+          "2000": 348.4
+        }
+      },
+      "raj_vedic_sanskrit_morphemes": {
+        "n_texts": 1367,
+        "n_tokens": 1981,
+        "v_types": 1244,
+        "mean_len": 1.45,
+        "heaps_beta_to_1500": 0.861,
+        "heaps_beta_to_2500": null,
+        "v_at_1500": 995.0,
+        "v_at_2500": null,
+        "top69_cov_pct": 27.6,
+        "top150_cov_pct": 38.5,
+        "hapax_type_pct": 77.9,
+        "curve": {
+          "200": 176.0,
+          "500": 397.1,
+          "1000": 715.0,
+          "1500": 995.0
+        }
+      }
+    },
+    "ratios": {
+      "tamil_raw_to_indus_seals_v2500": 2.55,
+      "tamil_clean_len_ge2_to_indus_seals_v1500": 2.17
+    }
+  },
+  "test3_complement_and_substitution": {
+    "indus_all_complete": {
+      "n_texts": 1975,
+      "n_shuffles": 50,
+      "metrics": {
+        "comp_ge5": {
+          "real": 39,
+          "null_mean": 45.3,
+          "null_sd": 3.9,
+          "z": -1.6,
+          "emp_p": 0.941
+        },
+        "comp_max": {
+          "real": 34,
+          "null_mean": 33.0,
+          "null_sd": 4.1,
+          "z": 0.2,
+          "emp_p": 0.431
+        },
+        "allo_ge5": {
+          "real": 186,
+          "null_mean": 214.9,
+          "null_sd": 18.3,
+          "z": -1.6,
+          "emp_p": 0.941
+        },
+        "allo_max": {
+          "real": 15,
+          "null_mean": 24.1,
+          "null_sd": 3.1,
+          "z": -3.0,
+          "emp_p": 1.0
+        },
+        "comp_max_jaccard": {
+          "real": 0.25,
+          "null_mean": 0.089,
+          "null_sd": 0.015,
+          "z": 10.8,
+          "emp_p": 0.02
+        },
+        "allo_max_jaccard": {
+          "real": 0.5,
+          "null_mean": 0.422,
+          "null_sd": 0.175,
+          "z": 0.4,
+          "emp_p": 0.333
+        }
+      },
+      "top_complement_by_count": [
+        [
+          "740",
+          [
+            "740",
+            "400"
+          ],
+          34
+        ],
+        [
+          "740",
+          [
+            "740",
+            "090"
+          ],
+          19
+        ],
+        [
+          "740",
+          [
+            "760",
+            "740"
+          ],
+          18
+        ],
+        [
+          "740",
+          [
+            "100",
+            "740"
+          ],
+          15
+        ],
+        [
+          "740",
+          [
+            "176",
+            "740"
+          ],
+          12
+        ],
+        [
+          "002",
+          [
+            "002",
+            "803"
+          ],
+          9
+        ]
+      ],
+      "top_complement_by_jaccard": [
+        [
+          "555",
+          [
+            "231",
+            "555"
+          ],
+          3,
+          0.25
+        ],
+        [
+          "226",
+          [
+            "032",
+            "226"
+          ],
+          3,
+          0.13
+        ],
+        [
+          "100",
+          [
+            "415",
+            "100"
+          ],
+          5,
+          0.119
+        ],
+        [
+          "705",
+          [
+            "233",
+            "705"
+          ],
+          6,
+          0.107
+        ],
+        [
+          "415",
+          [
+            "798",
+            "415"
+          ],
+          5,
+          0.104
+        ],
+        [
+          "156",
+          [
+            "156",
+            "400"
+          ],
+          3,
+          0.103
+        ]
+      ],
+      "top_substitution_by_count": [
+        [
+          "151",
+          [
+            "740",
+            "400"
+          ],
+          15
+        ],
+        [
+          "235",
+          [
+            "861",
+            "002"
+          ],
+          14
+        ],
+        [
+          "176",
+          [
+            "590",
+            "390"
+          ],
+          13
+        ],
+        [
+          "235",
+          [
+            "820",
+            "002"
+          ],
+          13
+        ],
+        [
+          "240",
+          [
+            "817",
+            "002"
+          ],
+          13
+        ],
+        [
+          "235",
+          [
+            "032",
+            "220"
+          ],
+          13
+        ]
+      ],
+      "top_substitution_by_jaccard": [
+        [
+          "222",
+          [
+            "240",
+            "904"
+          ],
+          3,
+          0.5
+        ],
+        [
+          "773",
+          [
+            "017",
+            "575"
+          ],
+          5,
+          0.455
+        ],
+        [
+          "222",
+          [
+            "032",
+            "877"
+          ],
+          3,
+          0.429
+        ],
+        [
+          "773",
+          [
+            "001",
+            "760"
+          ],
+          3,
+          0.429
+        ],
+        [
+          "773",
+          [
+            "032",
+            "904"
+          ],
+          3,
+          0.375
+        ],
+        [
+          "222",
+          [
+            "017",
+            "575"
+          ],
+          4,
+          0.364
+        ]
+      ]
+    },
+    "ur3_sumerian_indus_lengths_head": {
+      "n_texts": 1975,
+      "n_shuffles": 50,
+      "metrics": {
+        "comp_ge5": {
+          "real": 57,
+          "null_mean": 24.2,
+          "null_sd": 3.1,
+          "z": 10.5,
+          "emp_p": 0.02
+        },
+        "comp_max": {
+          "real": 31,
+          "null_mean": 18.1,
+          "null_sd": 3.4,
+          "z": 3.7,
+          "emp_p": 0.02
+        },
+        "allo_ge5": {
+          "real": 215,
+          "null_mean": 132.2,
+          "null_sd": 16.5,
+          "z": 5.0,
+          "emp_p": 0.02
+        },
+        "allo_max": {
+          "real": 24,
+          "null_mean": 14.6,
+          "null_sd": 2.5,
+          "z": 3.7,
+          "emp_p": 0.02
+        },
+        "comp_max_jaccard": {
+          "real": 0.308,
+          "null_mean": 0.062,
+          "null_sd": 0.016,
+          "z": 15.3,
+          "emp_p": 0.02
+        },
+        "allo_max_jaccard": {
+          "real": 0.429,
+          "null_mean": 0.275,
+          "null_sd": 0.071,
+          "z": 2.2,
+          "emp_p": 0.059
+        }
+      }
+    },
+    "ur3_sumerian_indus_lengths_random": {
+      "n_texts": 1975,
+      "n_shuffles": 50,
+      "metrics": {
+        "comp_ge5": {
+          "real": 14,
+          "null_mean": 0.5,
+          "null_sd": 0.8,
+          "z": 16.2,
+          "emp_p": 0.02
+        },
+        "comp_max": {
+          "real": 8,
+          "null_mean": 4.2,
+          "null_sd": 0.9,
+          "z": 4.3,
+          "emp_p": 0.02
+        },
+        "allo_ge5": {
+          "real": 19,
+          "null_mean": 0.7,
+          "null_sd": 1.0,
+          "z": 17.5,
+          "emp_p": 0.02
+        },
+        "allo_max": {
+          "real": 7,
+          "null_mean": 4.6,
+          "null_sd": 0.8,
+          "z": 3.1,
+          "emp_p": 0.039
+        },
+        "comp_max_jaccard": {
+          "real": 0.15,
+          "null_mean": 0.029,
+          "null_sd": 0.017,
+          "z": 7.3,
+          "emp_p": 0.02
+        },
+        "allo_max_jaccard": {
+          "real": 0.375,
+          "null_mean": 0.114,
+          "null_sd": 0.05,
+          "z": 5.2,
+          "emp_p": 0.02
+        }
+      }
+    },
+    "raj_old_tamil_clean_len_ge2": {
+      "n_texts": 882,
+      "n_shuffles": 50,
+      "metrics": {
+        "comp_ge5": {
+          "real": 0,
+          "null_mean": 0.0,
+          "null_sd": 0.0,
+          "z": 0.0,
+          "emp_p": 1.0
+        },
+        "comp_max": {
+          "real": 3,
+          "null_mean": 1.9,
+          "null_sd": 0.6,
+          "z": 1.9,
+          "emp_p": 0.137
+        },
+        "allo_ge5": {
+          "real": 0,
+          "null_mean": 0.0,
+          "null_sd": 0.0,
+          "z": 0.0,
+          "emp_p": 1.0
+        },
+        "allo_max": {
+          "real": 2,
+          "null_mean": 2.1,
+          "null_sd": 0.4,
+          "z": -0.1,
+          "emp_p": 0.941
+        },
+        "comp_max_jaccard": {
+          "real": 0.033,
+          "null_mean": 0.003,
+          "null_sd": 0.007,
+          "z": 4.1,
+          "emp_p": 0.02
+        },
+        "allo_max_jaccard": {
+          "real": 0.0,
+          "null_mean": 0.008,
+          "null_sd": 0.027,
+          "z": -0.3,
+          "emp_p": 1.0
+        }
+      }
+    }
+  },
+  "test4_kober_vs_raj_readings": {
+    "active_raj_signs_ge10": 111,
+    "n_pairs": 6105,
+    "n_permutations": 500,
+    "identical_word_pairs_in_top100": 9,
+    "all_top100_including_variants": {
+      "onset_phoneme_match_pct": {
+        "raj": 18.0,
+        "null_mean": 9.7,
+        "null_sd": 3.2,
+        "p": 0.018
+      },
+      "final_phoneme_match_pct": {
+        "raj": 24.0,
+        "null_mean": 13.6,
+        "null_sd": 3.8,
+        "p": 0.012
+      },
+      "nphon_clipped_similarity": {
+        "raj": 0.09,
+        "null_mean": 0.007,
+        "null_sd": 0.008,
+        "p": 0.002
+      },
+      "unclipped_phoneme_similarity": {
+        "raj": 0.171,
+        "null_mean": 0.111,
+        "null_sd": 0.017,
+        "p": 0.002
+      },
+      "tamil_category_match_pct": {
+        "raj": 28.8,
+        "null_mean": 7.8,
+        "null_sd": 3.6,
+        "p": 0.002
+      }
+    },
+    "distinct_word_top100_global_perm": {
+      "onset_phoneme_match_pct": {
+        "raj": 10.0,
+        "null_mean": 9.3,
+        "null_sd": 3.2,
+        "p": 0.419
+      },
+      "final_phoneme_match_pct": {
+        "raj": 16.0,
+        "null_mean": 13.1,
+        "null_sd": 3.8,
+        "p": 0.25
+      },
+      "nphon_clipped_similarity": {
+        "raj": 0.0,
+        "null_mean": 0.003,
+        "null_sd": 0.004,
+        "p": 1.0
+      },
+      "unclipped_phoneme_similarity": {
+        "raj": 0.094,
+        "null_mean": 0.107,
+        "null_sd": 0.016,
+        "p": 0.778
+      },
+      "tamil_category_match_pct": {
+        "raj": 16.9,
+        "null_mean": 7.1,
+        "null_sd": 3.4,
+        "p": 0.008
+      }
+    },
+    "distinct_word_top100_pos_stratified_perm": {
+      "onset_phoneme_match_pct": {
+        "raj": 10.0,
+        "null_mean": 9.5,
+        "null_sd": 2.7,
+        "p": 0.483
+      },
+      "final_phoneme_match_pct": {
+        "raj": 16.0,
+        "null_mean": 15.8,
+        "null_sd": 3.7,
+        "p": 0.495
+      },
+      "nphon_clipped_similarity": {
+        "raj": 0.0,
+        "null_mean": 0.006,
+        "null_sd": 0.006,
+        "p": 1.0
+      },
+      "unclipped_phoneme_similarity": {
+        "raj": 0.094,
+        "null_mean": 0.106,
+        "null_sd": 0.014,
+        "p": 0.794
+      },
+      "tamil_category_match_pct": {
+        "raj": 16.9,
+        "null_mean": 7.3,
+        "null_sd": 3.3,
+        "p": 0.016
+      }
+    },
+    "top10_interchangeable_pairs": [
+      {
+        "cosine": 0.989,
+        "sign_a": "817",
+        "reading_a": "potu",
+        "sign_b": "861",
+        "reading_b": "nāl",
+        "same_word": false
+      },
+      {
+        "cosine": 0.972,
+        "sign_a": "090",
+        "reading_a": "ār",
+        "sign_b": "679",
+        "reading_b": "kavalai",
+        "same_word": false
+      },
+      {
+        "cosine": 0.968,
+        "sign_a": "692",
+        "reading_a": "kūṭal",
+        "sign_b": "920",
+        "reading_b": "vil",
+        "same_word": false
+      },
+      {
+        "cosine": 0.961,
+        "sign_a": "390",
+        "reading_a": "aṉ",
+        "sign_b": "405",
+        "reading_b": "aṉ",
+        "same_word": true
+      },
+      {
+        "cosine": 0.96,
+        "sign_a": "151",
+        "reading_a": "poṟai",
+        "sign_b": "740",
+        "reading_b": "kuṭi",
+        "same_word": false
+      },
+      {
+        "cosine": 0.959,
+        "sign_a": "705",
+        "reading_a": "kol",
+        "sign_b": "706",
+        "reading_b": "kol",
+        "same_word": true
+      },
+      {
+        "cosine": 0.957,
+        "sign_a": "817",
+        "reading_a": "potu",
+        "sign_b": "820",
+        "reading_b": "valai",
+        "same_word": false
+      },
+      {
+        "cosine": 0.954,
+        "sign_a": "752",
+        "reading_a": "ēṉam",
+        "sign_b": "760",
+        "reading_b": "kuṭam",
+        "same_word": false
+      },
+      {
+        "cosine": 0.948,
+        "sign_a": "760",
+        "reading_a": "kuṭam",
+        "sign_b": "923",
+        "reading_b": "piṟai",
+        "same_word": false
+      },
+      {
+        "cosine": 0.946,
+        "sign_a": "400",
+        "reading_a": "atu",
+        "sign_b": "565",
+        "reading_b": "kai",
+        "same_word": false
+      }
+    ]
+  },
+  "test5_site_holdout_pos_null": {
+    "split": "Mohenjo-daro (train) -> Provenanced Non-Mohenjo-daro sites (held-out test; Unknown excluded; L/R preserved)",
+    "n_train_mohenjo_daro": 608,
+    "n_test_other_provenanced_sites": 341,
+    "n_excluded_unknown_site": 11,
+    "cross_split_masked_template_overlap": 9,
+    "top_other_sites": [
+      [
+        "Harappa",
+        174
+      ],
+      [
+        "Dholavira",
+        47
+      ],
+      [
+        "Lothal",
+        34
+      ],
+      [
+        "Chanhu-daro",
+        20
+      ],
+      [
+        "Kalibangan",
+        19
+      ],
+      [
+        "Banawali",
+        7
+      ],
+      [
+        "Nausharo",
+        7
+      ],
+      [
+        "Allahdino",
+        4
+      ]
+    ],
+    "arms": {
+      "v09_full_cats_numsign_puns": {
+        "old_tamil": {
+          "uniform_null_mean": 169.1,
+          "uniform_null_pos": 20,
+          "pos_pres_null_mean": 66.2,
+          "pos_pres_null_pos": 20,
+          "mean_signs_selected": 29.3,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "old_japanese": {
+          "uniform_null_mean": 32.7,
+          "uniform_null_pos": 15,
+          "pos_pres_null_mean": 15.1,
+          "pos_pres_null_pos": 16,
+          "mean_signs_selected": 46.8,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "finnish": {
+          "uniform_null_mean": 31.6,
+          "uniform_null_pos": 19,
+          "pos_pres_null_mean": 8.7,
+          "pos_pres_null_pos": 18,
+          "mean_signs_selected": 9.3,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "akkadian": {
+          "uniform_null_mean": 14.3,
+          "uniform_null_pos": 9,
+          "pos_pres_null_mean": -7.4,
+          "pos_pres_null_pos": 4,
+          "mean_signs_selected": 8.6,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "sumerian": {
+          "uniform_null_mean": 18.9,
+          "uniform_null_pos": 14,
+          "pos_pres_null_mean": -1.7,
+          "pos_pres_null_pos": 11,
+          "mean_signs_selected": 15.6,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "vedic_sanskrit": {
+          "uniform_null_mean": 8.4,
+          "uniform_null_pos": 13,
+          "pos_pres_null_mean": 4.6,
+          "pos_pres_null_pos": 14,
+          "mean_signs_selected": 17.1,
+          "n_deals": 20,
+          "n_seeds": 10
+        }
+      },
+      "no_numsign_cats_puns": {
+        "old_tamil": {
+          "uniform_null_mean": 103.8,
+          "uniform_null_pos": 19,
+          "pos_pres_null_mean": 20.7,
+          "pos_pres_null_pos": 18,
+          "mean_signs_selected": 29.9,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "old_japanese": {
+          "uniform_null_mean": 60.1,
+          "uniform_null_pos": 16,
+          "pos_pres_null_mean": 15.6,
+          "pos_pres_null_pos": 16,
+          "mean_signs_selected": 48.4,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "finnish": {
+          "uniform_null_mean": 14.3,
+          "uniform_null_pos": 16,
+          "pos_pres_null_mean": 0.3,
+          "pos_pres_null_pos": 12,
+          "mean_signs_selected": 8.7,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "akkadian": {
+          "uniform_null_mean": 41.1,
+          "uniform_null_pos": 19,
+          "pos_pres_null_mean": 2.0,
+          "pos_pres_null_pos": 16,
+          "mean_signs_selected": 8.9,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "sumerian": {
+          "uniform_null_mean": 14.1,
+          "uniform_null_pos": 14,
+          "pos_pres_null_mean": 3.4,
+          "pos_pres_null_pos": 11,
+          "mean_signs_selected": 16.4,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "vedic_sanskrit": {
+          "uniform_null_mean": 14.1,
+          "uniform_null_pos": 14,
+          "pos_pres_null_mean": 0.0,
+          "pos_pres_null_pos": 10,
+          "mean_signs_selected": 14.8,
+          "n_deals": 20,
+          "n_seeds": 10
+        }
+      },
+      "no_cats_no_numsign_puns": {
+        "old_tamil": {
+          "uniform_null_mean": 74.3,
+          "uniform_null_pos": 20,
+          "pos_pres_null_mean": 4.0,
+          "pos_pres_null_pos": 14,
+          "mean_signs_selected": 25.5,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "old_japanese": {
+          "uniform_null_mean": 42.8,
+          "uniform_null_pos": 16,
+          "pos_pres_null_mean": 0.5,
+          "pos_pres_null_pos": 8,
+          "mean_signs_selected": 43.9,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "finnish": {
+          "uniform_null_mean": 16.2,
+          "uniform_null_pos": 16,
+          "pos_pres_null_mean": 0.3,
+          "pos_pres_null_pos": 13,
+          "mean_signs_selected": 8.9,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "akkadian": {
+          "uniform_null_mean": 32.1,
+          "uniform_null_pos": 20,
+          "pos_pres_null_mean": -0.6,
+          "pos_pres_null_pos": 5,
+          "mean_signs_selected": 8.2,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "sumerian": {
+          "uniform_null_mean": 26.0,
+          "uniform_null_pos": 16,
+          "pos_pres_null_mean": 4.2,
+          "pos_pres_null_pos": 14,
+          "mean_signs_selected": 14.8,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "vedic_sanskrit": {
+          "uniform_null_mean": 9.6,
+          "uniform_null_pos": 12,
+          "pos_pres_null_mean": 0.1,
+          "pos_pres_null_pos": 10,
+          "mean_signs_selected": 13.8,
+          "n_deals": 20,
+          "n_seeds": 10
+        }
+      },
+      "clean_exact_no_cats_no_numsign": {
+        "old_tamil": {
+          "uniform_null_mean": 19.1,
+          "uniform_null_pos": 18,
+          "pos_pres_null_mean": -0.3,
+          "pos_pres_null_pos": 6,
+          "mean_signs_selected": 12.2,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "old_japanese": {
+          "uniform_null_mean": 51.5,
+          "uniform_null_pos": 18,
+          "pos_pres_null_mean": -1.4,
+          "pos_pres_null_pos": 9,
+          "mean_signs_selected": 24.5,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "finnish": {
+          "uniform_null_mean": 16.7,
+          "uniform_null_pos": 17,
+          "pos_pres_null_mean": 0.1,
+          "pos_pres_null_pos": 11,
+          "mean_signs_selected": 7.9,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "akkadian": {
+          "uniform_null_mean": 18.5,
+          "uniform_null_pos": 19,
+          "pos_pres_null_mean": 0.0,
+          "pos_pres_null_pos": 9,
+          "mean_signs_selected": 4.6,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "sumerian": {
+          "uniform_null_mean": 27.3,
+          "uniform_null_pos": 17,
+          "pos_pres_null_mean": 3.5,
+          "pos_pres_null_pos": 10,
+          "mean_signs_selected": 13.1,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "vedic_sanskrit": {
+          "uniform_null_mean": 13.1,
+          "uniform_null_pos": 14,
+          "pos_pres_null_mean": 0.1,
+          "pos_pres_null_pos": 13,
+          "mean_signs_selected": 10.3,
+          "n_deals": 20,
+          "n_seeds": 10
+        }
+      },
+      "pos_null_in_training_no_cats_no_numsign": {
+        "old_tamil": {
+          "uniform_null_mean": 0.0,
+          "uniform_null_pos": 0,
+          "pos_pres_null_mean": 0.0,
+          "pos_pres_null_pos": 0,
+          "mean_signs_selected": 0.0,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "old_japanese": {
+          "uniform_null_mean": 0.0,
+          "uniform_null_pos": 0,
+          "pos_pres_null_mean": 0.0,
+          "pos_pres_null_pos": 0,
+          "mean_signs_selected": 0.0,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "finnish": {
+          "uniform_null_mean": 0.0,
+          "uniform_null_pos": 0,
+          "pos_pres_null_mean": 0.0,
+          "pos_pres_null_pos": 0,
+          "mean_signs_selected": 0.0,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "akkadian": {
+          "uniform_null_mean": 0.0,
+          "uniform_null_pos": 0,
+          "pos_pres_null_mean": 0.0,
+          "pos_pres_null_pos": 0,
+          "mean_signs_selected": 0.0,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "sumerian": {
+          "uniform_null_mean": 0.0,
+          "uniform_null_pos": 0,
+          "pos_pres_null_mean": 0.0,
+          "pos_pres_null_pos": 0,
+          "mean_signs_selected": 0.0,
+          "n_deals": 20,
+          "n_seeds": 10
+        },
+        "vedic_sanskrit": {
+          "uniform_null_mean": 0.0,
+          "uniform_null_pos": 0,
+          "pos_pres_null_mean": 0.0,
+          "pos_pres_null_pos": 0,
+          "mean_signs_selected": 0.0,
+          "n_deals": 20,
+          "n_seeds": 10
+        }
+      }
+    }
+  }
+}

@@ -5,7 +5,7 @@
 **Target:** Siva Raj, with Claude (Anthropic), *Indus Script Read as Early Dravidian, with AI Assistance*, v0.7 (19 Nov 2026), Zenodo DOI `10.5281/zenodo.24383779` (`tests_archive.zip` → `REP-1_tamil_vs_sanskrit/`, `REP-3_akkadian/`, `X-MUNDA-CONTEST_tamil_vs_munda/`; and `statistics.zip` → `v06_lines/`).  
 **Corpus policy:** Counts and aggregate statistics only; no raw ICIT/lipi sign sequences are reproduced.
 
-> **Version note (Dec 2026):** This report audits **v0.7** (`19 Nov 2026`). In **v0.8–v0.9.1** (`2–3 Dec 2026`, DOI `10.5281/zenodo.24811580`), Raj withdrew the picture-match claim from §6 and replaced `REP-1`/`REP-3` with the 6-language shuffled-picture **Pattern Match Test**, while leaving §8.3 `X7` (`statistics.zip`) unchanged. For the v0.7 → v0.9.1 diff and the v0.9.1 Pattern Match Test audit, see [V07_TO_V091_CHANGES.md](V07_TO_V091_CHANGES.md) and [V09_PATTERN_MATCH_AUDIT.md](V09_PATTERN_MATCH_AUDIT.md).
+> **Version note (Dec 2026):** This report audits **v0.7** (`19 Nov 2026`). In **v0.8–v0.9.1** (`2–3 Dec 2026`, DOI `10.5281/zenodo.24811580`), Raj withdrew the picture-match claim from §6 and replaced `REP-1`/`REP-3` with the 6-language shuffled-picture **Pattern Match Test**, while leaving §8.3 `X7` (`statistics.zip`) unchanged. For the v0.7 → v0.9.1 diff, the v0.9.1 Pattern Match Test audit, and the 5-test Typology & Geographic Site-Holdout suite (`T1–T5`), see [V07_TO_V091_CHANGES.md](V07_TO_V091_CHANGES.md), [V09_PATTERN_MATCH_AUDIT.md](V09_PATTERN_MATCH_AUDIT.md), and [TYPOLOGY_AND_HOLDOUT_AUDIT.md](TYPOLOGY_AND_HOLDOUT_AUDIT.md).
 
 ---
 
@@ -302,20 +302,24 @@ python3 scripts/reproduce.py --with-x7
 # Run only the v0.9.1 Pattern Match Test audit (Zenodo 24811580 ~23 MB):
 python3 scripts/reproduce.py --only-v09
 
-# Run everything (v0.7 + §8.3 X7 + v0.9.1):
-python3 scripts/reproduce.py --with-x7 --with-v09
+# Run only the 5-test typology & geographic site-holdout suite (Tests T1–T5):
+python3 scripts/reproduce.py --only-typology
+
+# Run everything (v0.7 + §8.3 X7 + v0.9.1 + Typology/Holdout T1–T5):
+python3 scripts/reproduce.py --with-x7 --with-v09 --with-typology
 
 # To also run Suite 4 with a local Monti 2017 Hurrian JSONL:
 python3 scripts/reproduce.py --hurrian /path/to/monti_2017.jsonl
 ```
 
-*Note on supplementary offline checks:* All rows in `data/audit_controls_summary.json`, `data/x7_audit_summary.json`, and `data/v09_pattern_match_summary.json` are reproduced directly by `scripts/reproduce.py`. Three supplementary v0.7 sensitivity notes in this report—the 8.1% mean derangement overlap (§4), the position-preserving scramble row (§5), and the clean ICIT corpus cross-check (§9.1, which requires a non-redistributable local ICIT dump)—were run offline and are not emitted by `reproduce.py`.
+*Note on supplementary offline checks:* All rows in `data/audit_controls_summary.json`, `data/x7_audit_summary.json`, `data/v09_pattern_match_summary.json`, and `data/typology_holdout_summary.json` are reproduced directly by `scripts/reproduce.py`. Three supplementary v0.7 sensitivity notes in this report—the 8.1% mean derangement overlap (§4), the position-preserving scramble row (§5), and the clean ICIT corpus cross-check (§9.1, which requires a non-redistributable local ICIT dump)—were run offline and are not emitted by `reproduce.py`.
 
 ### 10.3 Files in This Repository
 
 - [AUDIT_REPORT.md](AUDIT_REPORT.md)—this full v0.7 & §8.3 `X7` evidence report
 - [V09_PATTERN_MATCH_AUDIT.md](V09_PATTERN_MATCH_AUDIT.md)—v0.9.1 Pattern Match Test technical addendum (Slides 10–11)
 - [V07_TO_V091_CHANGES.md](V07_TO_V091_CHANGES.md)—concise change map from v0.7 to v0.9.1
+- [TYPOLOGY_AND_HOLDOUT_AUDIT.md](TYPOLOGY_AND_HOLDOUT_AUDIT.md) & `tests/T1–T5*.md`—5-test typology & geographic site-holdout master index and individual reference docs
 - [README.md](README.md)—concise overview and quick-start replication guide
 - [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md), [GEMINI.md](GEMINI.md)—exact agent replication & verification guides
 - [docs/index.html](docs/index.html)—interactive static documentation site (GitHub Pages)
@@ -325,8 +329,10 @@ python3 scripts/reproduce.py --hurrian /path/to/monti_2017.jsonl
 - [scripts/contest_audit_controls.py](scripts/contest_audit_controls.py)—extended 7-suite language-contest audit script
 - [scripts/x7_structural_fit_audit.py](scripts/x7_structural_fit_audit.py)—§8.3 `X6`/`X7` Structural Fit replication and circularity audit
 - [scripts/v09_pattern_match_audit.py](scripts/v09_pattern_match_audit.py)—v0.9.1 Pattern Match Test replication and negative-control audit
+- [scripts/typology_and_holdout_audit.py](scripts/typology_and_holdout_audit.py)—5-test typology, Ventris–Kober alignment & geographic site-holdout audit (`T1–T5`)
 - [data/audit_controls_summary.json](data/audit_controls_summary.json)—complete aggregate JSON output from all 7 v0.7 contest suites
 - [data/x7_audit_summary.json](data/x7_audit_summary.json)—complete aggregate JSON output from the §8.3 `X7` Structural Fit audit
 - [data/v09_pattern_match_summary.json](data/v09_pattern_match_summary.json)—complete aggregate JSON output from the v0.9.1 Pattern Match Test audit
+- [data/typology_holdout_summary.json](data/typology_holdout_summary.json)—complete aggregate JSON output from Tests T1–T5
 - [data/ur3_gdl_sequences.json.gz](data/ur3_gdl_sequences.json.gz)—compact Ur III Sumerian GDL sign sequences (ORACC ePSD2 `admin/ur3`, CC BY-SA 3.0)
 - [docs/cards/](docs/cards/)—4-card v0.7 `REP-1` visual summary series (`2000 × 1125` PNGs)

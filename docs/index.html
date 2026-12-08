@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Indus Script Audit—Replication &amp; Controls on Raj 2026 (v0.7, §8.3 X7 &amp; v0.9.1 Pattern Match Test)</title>
-<meta name="description" content="Bit-for-bit replication, negative-control suites, §8.3 Structural Fit circularity audit, and v0.9.1 Pattern Match Test audit of Raj 2026's Indus script language contests.">
+<title>Indus Script Audit—Replication, Controls &amp; Typology on Raj 2026 (v0.7, §8.3 X7, v0.9.1 &amp; T1–T5)</title>
+<meta name="description" content="Bit-for-bit replication, negative-control suites, §8.3 Structural Fit circularity audit, v0.9.1 Pattern Match Test audit, and 5-test typology &amp; site-holdout audit (T1–T5) of Raj 2026.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='4' fill='%230f1012'/%3E%3Crect x='3' y='3' width='22' height='22' rx='2' fill='none' stroke='%23eaeaea' stroke-width='2'/%3E%3Cline x1='7' y1='9' x2='21' y2='9' stroke='%23eaeaea' stroke-width='1.8'/%3E%3Cline x1='9' y1='14' x2='9' y2='21' stroke='%23eaeaea' stroke-width='1.8'/%3E%3Cline x1='14' y1='14' x2='14' y2='21' stroke='%23eaeaea' stroke-width='1.8'/%3E%3Cline x1='19' y1='14' x2='19' y2='21' stroke='%23eaeaea' stroke-width='1.8'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tdimino.github.io/raj-2026-indus-audit/">
-<meta property="og:title" content="Audit of Raj 2026’s Indus Script Contests (v0.7, §8.3 X7 &amp; v0.9.1 Pattern Match Test)">
-<meta property="og:description" content="Exact reproduction across 80 v0.7 files, 203,732 X7 scores, and 6 v0.9.1 means: shuffled pictures (+238), backwards seals (+307 / +203), Hurrian (+120), Ur III Sumerian picking Tamil #1 (+60 vs Sumerian +6), and v0.9.1 Tamil dropping 88% (+269 → +32, #3) once confounds are stripped.">
+<meta property="og:title" content="Audit of Raj 2026’s Indus Script Contests (v0.7, §8.3 X7, v0.9.1 &amp; Typology T1–T5)">
+<meta property="og:description" content="Exact reproduction across 80 v0.7 files, 203,732 X7 scores, and 6 v0.9.1 means: shuffled pictures (+238), backwards seals (+307 / +203), Hurrian (+120), Ur III Sumerian picking Tamil #1 (+60), Heaps’ Law 2.55× Old Tamil mismatch, and site holdout collapsing Tamil to −0.3 under a position-preserving null.">
 <meta property="og:image" content="https://indus.knossot.org/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -286,17 +286,17 @@ footer {
 
 <main id="top" class="wrap">
   <header class="hero">
-    <div class="kicker">Independent Replication &amp; Negative Controls · Raj 2026 (v0.7 · §8.3 X7 · v0.9.1 Pattern Match Test)</div>
+    <div class="kicker">Independent Replication, Negative Controls &amp; Typology · Raj 2026 (v0.7 · §8.3 X7 · v0.9.1 · T1–T5)</div>
     <h1>Does Raj 2026’s statistical pipeline show the Indus script is Dravidian?</h1>
     <p class="lede">
       We reproduced Raj, with Claude (2026, v0.7 DOI <code>10.5281/zenodo.24383779</code> and v0.9.1 DOI <code>10.5281/zenodo.24811580</code>)
       <strong>to 0.00 error across all 80 deposited REP-1/REP-3 files and all 203,732 §8.3 X7 scores, and to 0.0 across all 6 v0.9.1 baseline means</strong>, then
-      ran negative-control suites across both versions. <strong>Neither version supports Dravidian affiliation:</strong>
-      in v0.7 pictures add nothing and reversed seals score higher; in v0.9.1 unrelated Ur III Sumerian accounting tablets still rank Old Tamil #1 (+60 vs Sumerian +6, where low Sumerian scores are partly expected on genre grounds but Tamil’s #1 false positive is decisive), and stripping loose puns, hand-fixed numbers, and 40%-weighted category tags cuts Old Tamil 88% (+269 → +32, 3rd) while Old Japanese stays at +87.
+      ran negative-control and typological suites across both versions. <strong>Neither version supports Dravidian affiliation:</strong>
+      in v0.7 pictures add nothing and reversed seals score higher; in v0.9.1 unrelated Ur III Sumerian accounting tablets still rank Old Tamil #1 (+60 vs Sumerian +6, where low Sumerian scores are partly expected on genre grounds but Tamil’s #1 false positive is decisive), stripping loose puns, hand-fixed numbers, and 40%-weighted category tags cuts Old Tamil 88% (+269 → +32, 3rd), and our T1–T5 typology/site-holdout tests show Indus’s Heaps’ Law scaling matches logo-syllabic Ur III (2.55× fewer types than Raj’s Old Tamil morphemes) while out-of-site clean scoring under a position-preserving null leaves Old Tamil at −0.3.
     </p>
     <div class="pill-row">
       <span class="pill strong">Exact match: 80 v0.7 files (0.00), 203,732 X7 scores &amp; 6 v0.9.1 means (0.0)</span>
-      <span class="pill">v0.7 REP-1/REP-3/Munda · §8.3 X7 · v0.9.1 Pattern Match</span>
+      <span class="pill">v0.7 REP-1/REP-3/Munda · §8.3 X7 · v0.9.1 · Typology T1–T5</span>
       <span class="pill">1,026 Hurrian names (Monti 2017)</span>
       <span class="pill">576–1,827 Ur III tablets (ORACC ePSD2)</span>
     </div>
@@ -305,8 +305,10 @@ footer {
       <a class="btn" href="https://indus.knossot.org/" target="_blank" rel="noopener">Companion Slide Deck ↗</a>
       <a class="btn" href="https://github.com/tdimino/raj-2026-indus-audit/blob/main/V09_PATTERN_MATCH_AUDIT.md" target="_blank" rel="noopener">v0.9.1 Addendum</a>
       <a class="btn" href="https://github.com/tdimino/raj-2026-indus-audit/blob/main/V07_TO_V091_CHANGES.md" target="_blank" rel="noopener">v0.7 → v0.9.1 Diff</a>
+      <a class="btn" href="https://github.com/tdimino/raj-2026-indus-audit/blob/main/TYPOLOGY_AND_HOLDOUT_AUDIT.md" target="_blank" rel="noopener">Typology &amp; Holdout (T1–T5)</a>
       <a class="btn" href="https://github.com/tdimino/raj-2026-indus-audit/blob/main/AUDIT_REPORT.md" target="_blank" rel="noopener">Full v0.7 Report</a>
       <a class="btn" href="v09_pattern_match_summary.json" download>Download v0.9.1 JSON</a>
+      <a class="btn" href="typology_holdout_summary.json" download>Download Typology JSON</a>
       <a class="btn" href="audit_controls_summary.json" download>Download v0.7 JSON</a>
       <a class="btn" href="x7_audit_summary.json" download>Download X7 JSON</a>
     </div>
@@ -376,7 +378,7 @@ footer {
     </ol>
 
     <div class="callout">
-      <strong>Epistemic boundary:</strong> Auditing Raj 2026’s v0.7 language contests (<code>REP-1</code>, <code>REP-3</code>, <code>X-MUNDA-CONTEST</code>), §8.3 <code>X7</code> Structural Fit scorer, and v0.9.1 Pattern Match Test does <em>not</em> refute the Dravidian hypothesis for the Indus Valley Civilization. Early Dravidian remains a serious working hypothesis on historical, archaeological, genetic, and Meluhha substrate grounds (Parpola, Mahadevan, Krishnamurti)—but it remains unproven and receives zero statistical support from these pipelines.
+      <strong>Epistemic boundary:</strong> Auditing Raj 2026’s v0.7 language contests (<code>REP-1</code>, <code>REP-3</code>, <code>X-MUNDA-CONTEST</code>), §8.3 <code>X7</code> Structural Fit scorer, v0.9.1 Pattern Match Test, and word-per-sign logographic assumption (Tests T1–T5) does <em>not</em> refute the Dravidian hypothesis for the Indus Valley Civilization. Early Dravidian remains a serious working hypothesis on historical, archaeological, genetic, and Meluhha substrate grounds (Parpola, Mahadevan, Krishnamurti)—but it remains unproven and receives zero statistical support from these pipelines.
     </div>
   </section>
 
@@ -454,7 +456,7 @@ footer {
   <section id="tables">
     <div class="kicker">Section 04 · Complete Evidence Tables</div>
     <h2>All suites, ablations &amp; seed-by-seed verification</h2>
-    <p class="sec-intro">Exact figures from <code>data/audit_controls_summary.json</code>, <code>data/x7_audit_summary.json</code>, and <code>data/v09_pattern_match_summary.json</code> (plus supplementary offline checks noted in <code>AUDIT_REPORT.md §10.2</code>). Switch tabs to inspect each suite.</p>
+    <p class="sec-intro">Exact figures from <code>data/audit_controls_summary.json</code>, <code>data/x7_audit_summary.json</code>, <code>data/v09_pattern_match_summary.json</code>, and <code>data/typology_holdout_summary.json</code> (plus supplementary offline checks noted in <code>AUDIT_REPORT.md §10.2</code>). Switch tabs to inspect each suite.</p>
 
     <div class="tabs" role="tablist">
       <button type="button" role="tab" aria-selected="true" aria-controls="t-s1" class="tab-btn active" data-tab="t-s1">Suite 1 · Ablations</button>
@@ -466,6 +468,7 @@ footer {
       <button type="button" role="tab" aria-selected="false" aria-controls="t-s7" class="tab-btn" data-tab="t-s7">Suite 7 · REP-3 &amp; Munda</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="t-x7" class="tab-btn" data-tab="t-x7">§8.3 X7 Structural Fit</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="t-v09" class="tab-btn" data-tab="t-v09">v0.9.1 Pattern Match Test</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="t-typo" class="tab-btn" data-tab="t-typo">Typology &amp; Holdout (T1–T5)</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="t-seeds" class="tab-btn" data-tab="t-seeds">Exact 10-Seed Match</button>
     </div>
 
@@ -633,6 +636,23 @@ footer {
       </div>
     </div>
 
+    <div id="t-typo" class="tab-panel" role="tabpanel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Typology &amp; Zero-Leakage Holdout (T1–T5 · <code>typology_holdout_summary.json</code>)</th><th class="num">Key Metric</th><th class="num">Control / Null</th><th>Interpretation &amp; Reference Doc</th></tr></thead>
+          <tbody>
+            <tr><td class="hi">T1 · Entropy partition (96 core signs c≥15, 82.9% of tokens, {I, M, F})</td><td class="num">19 high-H · 13 edge</td><td class="num">64 selective (44.1%)</td><td>38.8% of tokens sit outside selective roots (4 stroke NUMSIGNs + 15 non-numerals incl. suffix <code>-aṉ</code> and multi-syllabic nouns) (<a href="https://github.com/tdimino/raj-2026-indus-audit/blob/main/tests/T1_entropy_partition.md" target="_blank" rel="noopener">T1 ref</a>)</td></tr>
+            <tr class="emph"><td class="hi">T2 · Heaps’ Law vocabulary growth (matched N=2,500 &amp; N=1,500)</td><td class="num hi">Indus 340.6 (β=0.530)</td><td class="num hi">Tamil 867.6 (β=0.711)</td><td>Indus seals sit between deduplicated Ur III head (307.3, β=0.464) and random windows (377.6, β=0.476); Raj’s Old Tamil proper-name morphemes need <strong>2.55× more types</strong> (and cleaned <code>len≥2</code> Tamil still needs 584.8 at N=1,500, <strong>2.17×</strong> Indus’s 269.1) (<a href="https://github.com/tdimino/raj-2026-indus-audit/blob/main/tests/T2_heaps_vocabulary_growth.md" target="_blank" rel="noopener">T2 ref</a>)</td></tr>
+            <tr><td class="hi">T3 · Optional complement (L ↔ L+C) &amp; 1↔2 substitution</td><td class="num">comp maxJ 0.250 (p=0.020)</td><td class="num">allo ge5 z=−1.6 (null)</td><td>Significant <code>comp_max_jaccard</code> (z=+10.8, pair <code>555↔231+555</code>), alongside null raw counts (<code>comp_max=34</code> z=+0.2, <code>allo_max_jaccard</code> p=0.333) (<a href="https://github.com/tdimino/raj-2026-indus-audit/blob/main/tests/T3_complement_substitution.md" target="_blank" rel="noopener">T3 ref</a>)</td></tr>
+            <tr class="emph"><td class="hi">T4 · Ventris–Kober paradigmatic check (top-100 distinct-word pairs)</td><td class="num hi">unclip 0.094 (p=0.778)</td><td class="num hi">cat 16.9% (p=0.008 / 0.016)</td><td>Excluding 9 identical-word variants, onset (p=0.419), word-final (p=0.250), unclipped phoneme sim (p=0.778), and clipped <code>nphon</code> (0.000, p=1.000) are pure chance; only <code>parts.jsonl</code> category match survives (<a href="https://github.com/tdimino/raj-2026-indus-audit/blob/main/tests/T4_ventris_kober_alignment.md" target="_blank" rel="noopener">T4 ref</a>)</td></tr>
+            <tr class="emph"><td class="hi">T5A · Training-time pos-preserving null (<code>fixed={}, info={}</code>, 20×10)</td><td class="num hi">0.0 signs selected</td><td class="num hi">+0.0 (0/20) all 6 langs</td><td>Algebraic consequence of <code>GAP</code>-initialized Sweep 1: without <code>NUMSIGN</code> or uniform-scramble edge contrast, <code>select()</code> cannot bootstrap a single sign (<a href="https://github.com/tdimino/raj-2026-indus-audit/blob/main/tests/T5_site_holdout_pos_null.md" target="_blank" rel="noopener">T5 ref</a>)</td></tr>
+            <tr><td class="hi">T5B · Site holdout (MD 608 → Provenanced Other 341), no cats/NUMSIGN</td><td class="num">Tamil +4.0 (pos-null)</td><td class="num">vs +66.2 full / +74.3 uni</td><td>11 <code>Unknown</code>-site seals excluded; removing <code>NUMSIGN</code> + 40% categories cuts cross-site pos-preserving Tamil <strong>94.0%</strong> (+66.2→+4.0, behind Sumerian +4.2)</td></tr>
+            <tr class="emph"><td class="hi">T5C · Site holdout (MD 608 → Other 341), clean exact (<code>punmax=0</code>)</td><td class="num hi">Tamil −0.3 (6/20)</td><td class="num hi">vs +19.1 (#3) uniform</td><td>Under a position-preserving held-out null, all 6 languages collapse to noise around zero (Japanese −1.4, Finnish +0.1, Akkadian 0.0, Sumerian +3.5, Sanskrit +0.1)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
     <div id="t-seeds" class="tab-panel" role="tabpanel">
       <div class="table-wrap">
         <table>
@@ -660,7 +680,7 @@ footer {
     <div class="kicker">Section 05 · Open Replication</div>
     <h2>Reproduce every figure on your own machine</h2>
     <p class="sec-intro">
-      Standard Python 3 library only—zero third-party dependencies. <code>scripts/reproduce.py</code> fetches and checksum-verifies Raj 2026’s Zenodo deposits (CC BY 4.0) and pins <code>yajnadevam/lipi</code>’s <code>inscriptions.csv</code> against its exact SHA-256 checksum, then runs Test 1B, the initial controls, and Suites 1–3 and 5–7 (using the bundled CC BY-SA 3.0 Ur III Sumerian sequences from ORACC ePSD2), plus optional <code>--with-x7</code> (§8.3 X7) and <code>--with-v09</code> / <code>--only-v09</code> (v0.9.1 Pattern Match Test).
+      Standard Python 3 library only—zero third-party dependencies. <code>scripts/reproduce.py</code> fetches and checksum-verifies Raj 2026’s Zenodo deposits (CC BY 4.0) and pins <code>yajnadevam/lipi</code>’s <code>inscriptions.csv</code> against its exact SHA-256 checksum, then runs Test 1B, the initial controls, and Suites 1–3 and 5–7 (using the bundled CC BY-SA 3.0 Ur III Sumerian sequences from ORACC ePSD2), plus optional <code>--with-x7</code> (§8.3 X7), <code>--with-v09</code> / <code>--only-v09</code> (v0.9.1 Pattern Match Test), and <code>--with-typology</code> / <code>--only-typology</code> (Tests T1–T5).
     </p>
 
     <div class="code-box">
@@ -677,8 +697,11 @@ python3 scripts/reproduce.py --with-x7
 # Run only the v0.9.1 Pattern Match Test audit (Slides 10–11, Zenodo 24811580 ~23 MB)
 python3 scripts/reproduce.py --only-v09
 
-# Run everything (v0.7 + §8.3 X7 + v0.9.1)
-python3 scripts/reproduce.py --with-x7 --with-v09
+# Run only the 5-test typology &amp; geographic site-holdout suite (T1–T5, ~50s)
+python3 scripts/reproduce.py --only-typology
+
+# Run everything (v0.7 + §8.3 X7 + v0.9.1 + Typology/Holdout T1–T5)
+python3 scripts/reproduce.py --with-x7 --with-v09 --with-typology
 
 # Optional: include Suite 4 using a local Monti 2017 Hurrian JSONL
 python3 scripts/reproduce.py --hurrian /path/to/monti_2017.jsonl</pre>
@@ -691,11 +714,11 @@ python3 scripts/reproduce.py --hurrian /path/to/monti_2017.jsonl</pre>
         <tbody>
           <tr><td class="hi">Raj 2026 (v0.7) <code>tests_archive.zip</code></td><td>Zenodo DOI <code>10.5281/zenodo.24383779</code> · REP-1 plan SHA-256 <code>50a6ecf0…c985</code></td><td>Fetched on run (CC BY 4.0)</td></tr>
           <tr><td class="hi">Raj 2026 (v0.7) <code>statistics.zip</code></td><td>Zenodo DOI <code>10.5281/zenodo.24383779</code> · <code>v06_lines/</code> (§8.3 X6/X7)</td><td>Fetched on <code>--with-x7</code> (CC BY 4.0)</td></tr>
-          <tr><td class="hi">Raj 2026 (v0.9.1) <code>tests_archive.zip</code></td><td>Zenodo DOI <code>10.5281/zenodo.24811580</code> (concept DOI <code>10.5281/zenodo.23717285</code>) · <code>pattern_match_test/</code></td><td>Fetched on <code>--with-v09</code> / <code>--only-v09</code> (CC BY 4.0)</td></tr>
+          <tr><td class="hi">Raj 2026 (v0.9.1) <code>tests_archive.zip</code></td><td>Zenodo DOI <code>10.5281/zenodo.24811580</code> (concept DOI <code>10.5281/zenodo.23717285</code>) · <code>pattern_match_test/</code> &amp; <code>sign_readings_v0.6.csv</code></td><td>Fetched on <code>--with-v09</code> / <code>--only-v09</code> / <code>--with-typology</code> / <code>--only-typology</code> (CC BY 4.0)</td></tr>
           <tr><td class="hi">Indus corpus (<code>inscriptions.csv</code>)</td><td><code>yajnadevam/lipi</code> @ <code>fc8813a</code> · SHA-256 <code>b8dcb325…5ee4</code></td><td>Fetched on run; never redistributed</td></tr>
           <tr><td class="hi">Ur III Sumerian control</td><td>ORACC ePSD2 <code>admin/ur3</code> (4,994 texts, GDL sign sequences)</td><td>Bundled in <code>data/ur3_gdl_sequences.json.gz</code> (CC BY-SA 3.0)</td></tr>
           <tr><td class="hi">Hurrian personal names</td><td>Monti 2017 (1,026 distinct clean names)</td><td>All rights reserved; pass locally via <code>--hurrian</code></td></tr>
-          <tr><td class="hi">Audit scripts &amp; reports</td><td>di Mino &amp; Claude (2026-11-30; v0.9.1 addendum 2026-12-08)</td><td>Scripts MIT · Prose &amp; figures CC BY 4.0</td></tr>
+          <tr><td class="hi">Audit scripts &amp; reports</td><td>di Mino &amp; Claude (2026-11-30; v0.9.1 &amp; T1–T5 addenda 2026-12-08)</td><td>Scripts MIT · Prose &amp; figures CC BY 4.0</td></tr>
         </tbody>
       </table>
     </div>
